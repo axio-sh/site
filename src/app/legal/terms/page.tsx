@@ -78,10 +78,11 @@ export default function TermsPage() {
       <p>
         <code>axio.sh/install</code>{" "}and <code>axio.sh/install.ps1</code>{" "}are
         served as plain text so that you can read them before running them, and
-        you should. They check for a Rust toolchain, build the agent from its
-        public source on your machine as your own user, and install it into
-        your cargo binary directory. They use no elevated privileges and change
-        no shell profile. They are provided under the same Apache-2.0 licence as
+        you should. They download the agent’s release binary for your machine,
+        install it as your own user only when its SHA-256 is the one the
+        release publishes, and build it from its public source instead where
+        no binary is published. They use no elevated privileges and change no
+        shell profile. They are provided under the same Apache-2.0 licence as
         the agent, and on the same as-is basis. You run them at your own
         discretion.
       </p>

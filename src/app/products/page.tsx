@@ -92,10 +92,10 @@ export default function ProductsPage() {
             </table>
           </div>
           <p className="ts-text ts-note" data-tone="muted">
-            The agent is the only tool that compiles from source today: no
-            binary is published yet, so{" "}
-            <a href="/install">the install script</a> builds the current{" "}
-            <code>main</code> and needs a Rust toolchain at 1.88 or newer.
+            <a href="/install">The agent’s install script</a> downloads a
+            release binary and checks it against the release’s{" "}
+            <code>SHA256SUMS</code>. It builds from source only where no
+            binary is published for a platform.
           </p>
         </div>
       </section>

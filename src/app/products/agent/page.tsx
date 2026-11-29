@@ -218,12 +218,13 @@ $ axio cost --diagnose   «what each parser skipped»
         <div className="ts-container">
           <div className="site-head">
             <p className="ts-eyebrow" data-mono="">Install</p>
-            <h2 className="ts-display" data-size="section">Build it from main.</h2>
+            <h2 className="ts-display" data-size="section">Install a release.</h2>
             <p>
-              There is no published binary yet. Releases are built by tag and
-              none has been cut, so every route below compiles the current{" "}
-              <code>main</code>. Needs a Rust toolchain at 1.88 or newer; the
-              binary lands in <code>~/.cargo/bin</code>.
+              Each release publishes a binary for macOS, Linux and Windows
+              beside a <code>SHA256SUMS</code> file. The installer downloads
+              the one for your machine and installs it only when its SHA-256
+              matches. The binary lands in <code>~/.local/bin</code>, or in{" "}
+              <code>%LOCALAPPDATA%\Programs\axio</code> on Windows.
             </p>
           </div>
           <div className="install">
@@ -233,15 +234,20 @@ curl -fsSL https://axio.sh/install | sh
             <Terminal title="Windows · PowerShell" wrap copy="Windows PowerShell install">{environmentText(`
 irm https://axio.sh/install.ps1 | iex
 `)}</Terminal>
-            <Terminal title="or drive cargo yourself" wrap copy="cargo install">{`
+            <Terminal title="or with Homebrew" wrap copy="Homebrew install">{`
+brew tap umbra-me/axio ${AGENT_INSTALL_REPO}
+brew install umbra-me/axio/axio
+`}</Terminal>
+            <Terminal title="or build it yourself with cargo" wrap copy="cargo install">{`
 cargo install --git ${AGENT_INSTALL_REPO} --locked axio
 `}</Terminal>
           </div>
           <p className="ts-text ts-note" data-tone="muted">
-            The installer checks for a toolchain, refuses politely if it is
-            missing or older than 1.88, and installs into your cargo bin as your
-            own user: no sudo, nothing written outside <code>CARGO_HOME</code>,
-            no changes to your shell profile.{" "}
+            The installer runs as your own user: no sudo, nothing written
+            outside the install folder, no changes to your <code>PATH</code>{" "}
+            or shell profile. It says so when another <code>axio</code>{" "}
+            comes first on your <code>PATH</code>. Where no binary is
+            published for a platform, it builds from source with cargo.{" "}
             <a href="/install">Read it first</a>. That advice applies to every
             script anyone asks you to pipe into a shell, including this one.
           </p>

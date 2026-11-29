@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/umbra-me/axio",
+  "commit": "caaf404c54c458676ae49d7f2a2708871461bd6a",
+  "files": {
+    "install.sh": {
+      "from": "scripts/get.sh",
+      "sha256": "a6195b61823f9f222b9d9820739356633b603cc2deabaed53f7ef452ce2a1ab3"
+    },
+    "install.ps1": {
+      "from": "scripts/get.ps1",
+      "sha256": "e52c42d5d5219d278e16a12ec7250fb179f5e6896a6b1d8b6e85b0cdd80b626f"
+    }
+  }
+}
