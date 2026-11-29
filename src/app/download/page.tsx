@@ -74,7 +74,8 @@ export default function DownloadPage() {
               Each release publishes a binary for macOS, Linux and Windows.
               The installer downloads the one for your machine and installs
               it only when its SHA-256 is the one in the release’s{" "}
-              <code>SHA256SUMS</code>. No Rust toolchain is needed.
+              <code>SHA256SUMS</code>. No Rust toolchain is needed. The desktop
+              app is in development and has no download yet.
             </p>
           </div>
           <div className="install">

@@ -42,9 +42,10 @@ export default function AboutPage() {
           <h2>One brand, separate tools</h2>
           <p>
             Each product has its own repository, its own toolchain and its own
-            release cadence. The coding agent is Rust across nine crates, and
-            Axio Local is a Rust launcher for it and the other agents you
-            already run. Axio Capture and Deck are Rust behind Tauri. Analyst
+            release cadence. The coding agent is one Rust binary, and its
+            desktop app, which is in development, is a Rust server with a web
+            interface. Axio Local is a Rust launcher for the agent and the
+            other agents you already run. Axio Capture and Deck are Rust behind Tauri. Analyst
             is Python inside Binary Ninja. Polaris is native Swift for macOS.
             Nothing is shared at runtime; what is shared is a set of rules
             about behaviour, and the name.

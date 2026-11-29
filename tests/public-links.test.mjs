@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PRIVATE_REPO = 'https://github.com/umbra-me/axio';
-// Public product repositories share this prefix and continue with a hyphen.
-const PRIVATE_REPO_PATTERN = /https:\/\/github\.com\/umbra-me\/axio(?![-A-Za-z0-9])/;
-const INSTALL_CONSTANT = `export const AGENT_INSTALL_REPO = "${PRIVATE_REPO}";`;
+// The agent's repository is public and linked. The desktop app and the
+// earlier app are private: GitHub answers a private repository with 404, so a
+// link to one is a dead link for every visitor.
+const PRIVATE_REPOS = /github\.com\/umbra-me\/axio-(desktop|atrium|deck|polaris)\b/;
 
 function sourceFiles(directory) {
   const found = [];
@@ -18,23 +18,15 @@ function sourceFiles(directory) {
   return found;
 }
 
-test('pages do not link the private agent repository', () => {
-  const root = fileURL(new URL('../src', import.meta.url));
+test('pages do not link a private repository', () => {
+  const root = decodeURIComponent(new URL('../src', import.meta.url).pathname);
   for (const file of sourceFiles(root)) {
-    let text = readFileSync(file, 'utf8');
-    if (file.endsWith('/products.ts') || file.endsWith('\\products.ts')) {
-      assert.ok(text.includes(INSTALL_CONSTANT), 'the install remote stays one named constant');
-      text = text.replace(INSTALL_CONSTANT, '');
-    }
-    assert.doesNotMatch(text, PRIVATE_REPO_PATTERN, file);
-    assert.doesNotMatch(text, /href=\{[^}\n]*AGENT_INSTALL_REPO/);
-    assert.doesNotMatch(text, /href=\{`[^`]*AGENT_INSTALL_REPO/);
+    assert.doesNotMatch(readFileSync(file, 'utf8'), PRIVATE_REPOS, file);
   }
-  const footer = readFileSync(join(root, 'lib/site.ts'), 'utf8');
-  assert.match(footer, /label: "Install script", href: "\/install"/);
-  assert.doesNotMatch(footer, PRIVATE_REPO_PATTERN);
 });
 
-function fileURL(url) {
-  return decodeURIComponent(url.pathname);
-}
+test('the footer links the install script and the agent repository', () => {
+  const footer = readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8');
+  assert.match(footer, /label: "Install script", href: "\/install"/);
+  assert.match(footer, /label: "Repository", href: AGENT_REPO\b/);
+});

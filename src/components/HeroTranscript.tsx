@@ -2,23 +2,27 @@
 
 import { TranscriptPlayer } from "@tessera/mocks";
 import ReadableMock from "./ReadableMock";
-import { HERO } from "@/content/transcripts";
+import { TURN } from "@/content/transcripts";
 
-/** A turn, played once: two tool calls, an answer typed out, the prompt resting. */
+const tool = (name: string, path: string) => <><span className="ts-terminal__acc">●</span>{` ${name} ${path}\n`}</>;
+
+/** A turn, played once: a read, an edit asked about first, its diff, the reply, the prompt resting. */
 export default function HeroTranscript() {
-  const typedAt = 1080;
-  const doneAt = typedAt + HERO.answer.length * 16 + 260;
+  const typedAt = 2300;
+  const doneAt = typedAt + TURN.reply.length * 16 + 260;
   return (
     <ReadableMock>
       <TranscriptPlayer
       label="An example axio turn"
       title="a turn, played once"
       head={<><span className="ts-terminal__dim">{"$ "}</span>{"axio\n\n"}</>}
-      idle={{ frame: { title: HERO.model, meter: HERO.meter, row: HERO.prompt, width: HERO.boxWidth }, hint: `  ${"· thinking".padEnd(32)}ctrl-c to interrupt` }}
       steps={[
-        ...HERO.tools.map((line, i) => ({ at: i === 0 ? 500 : 840, kind: "line" as const, key: line.name, node: <>{"  "}<span className="ts-terminal__acc">⏺</span>{` ${line.name.padEnd(8)}${line.arg}`}{line.delta ? <span className="ts-terminal__dim">{`  ${line.delta}`}</span> : ""}<span className="ts-terminal__dim">{" ".repeat(Math.max(1, 38 - line.arg.length - (line.delta ? line.delta.length + 2 : 0)))}{line.ms}</span>{"\n"}</> })),
-        { at: typedAt, kind: "typed", key: "answer", text: HERO.answer, indent: "\n  " },
-        { at: doneAt, kind: "frame", key: "done", frame: { title: HERO.model, meter: HERO.meter, row: HERO.prompt, width: HERO.boxWidth }, hint: `  ${"".padEnd(32)}/ for commands` },
+        { at: 400, kind: "line", key: "prompt", node: <><span className="ts-terminal__dim">{"› "}</span>{`${TURN.prompt}\n`}</> },
+        { at: 900, kind: "line", key: "read", node: <>{tool(TURN.read.tool, TURN.read.path)}<span className="ts-terminal__dim">{`  ${TURN.read.result}\n`}</span></> },
+        { at: 1400, kind: "line", key: "ask", node: <><span className="warn">?</span>{` ${TURN.question} `}<span className="ts-terminal__dim">{`${TURN.answer}\n`}</span></> },
+        { at: 1800, kind: "line", key: "edit", node: <>{tool(TURN.edit.tool, TURN.edit.path)}{TURN.diff.map((line) => <span key={line.text} className={`diff-${line.kind}`}>{`  ${line.text}\n`}</span>)}</> },
+        { at: typedAt, kind: "typed", key: "reply", text: TURN.reply, indent: "\n" },
+        { at: doneAt, kind: "line", key: "rest", node: <>{"\n\n"}<span className="ts-terminal__dim">{"› "}</span>{"\n"}<span className="ts-terminal__dim">{`${TURN.footer}\n`}</span></> },
       ]}
       />
     </ReadableMock>

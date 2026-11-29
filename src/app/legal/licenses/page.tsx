@@ -6,18 +6,18 @@ import { COMPANY, SOCIAL_IMAGE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Licences and attributions",
   description:
-    "The licence each Axio product ships under, the third-party work it acknowledges, and what the licences do not cover.",
+    "The licence each Axio product ships under, the third-party software it depends on, and what the licences do not cover.",
   alternates: { canonical: "/legal/licenses" },
   openGraph: {
     title: "Licences and attributions",
-    description: "The licence each Axio product ships under, the third-party work it acknowledges, and what the licences do not cover.",
+    description: "The licence each Axio product ships under, the third-party software it depends on, and what the licences do not cover.",
     url: "./",
     images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Licences and attributions",
-    description: "The licence each Axio product ships under, the third-party work it acknowledges, and what the licences do not cover.",
+    description: "The licence each Axio product ships under, the third-party software it depends on, and what the licences do not cover.",
     images: [SOCIAL_IMAGE],
   },
 };
@@ -26,7 +26,7 @@ export default function LicensesPage() {
   return (
     <LegalPage
       title="Licences and attributions"
-      summary="What each product is licensed under, whose work it acknowledges, and the one thing the open-source licences do not grant."
+      summary="What each product is licensed under, what third-party software it depends on, and the one thing the open-source licences do not grant."
       current="/legal/licenses"
     >
       <h2>Product licences</h2>
@@ -71,39 +71,12 @@ export default function LicensesPage() {
         <code>NOTICE</code>.
       </p>
 
-      <h2>Third-party acknowledgements</h2>
+      <h2>Third-party software</h2>
       <p>
-        Two parts of the coding agent were written after reading someone
-        else’s work, and say so. No source from either project is included;
-        each crate is an independent Rust implementation that shares no lines
-        with them. The attribution is recorded because the knowledge, not the
-        code, was the expensive part.
-      </p>
-      <ul>
-        <li>
-          <strong>axio-quota</strong>{" "}derives its provider protocol knowledge,
-          which file each vendor’s CLI writes its credentials to, which
-          endpoint reports usage and how to parse it defensively, from{" "}
-          <a href="https://github.com/steipete/codexbar" rel="noopener">
-            CodexBar
-          </a>{" "}
-          by Peter Steinberger, MIT licensed.
-        </li>
-        <li>
-          <strong>axio-cost</strong>{" "}derives which file each coding agent
-          writes its transcripts to, and what they contain, from{" "}
-          <a href="https://github.com/junhoyeo/tokscale" rel="noopener">
-            tokscale
-          </a>{" "}
-          by Junho Yeo, MIT licensed. Every token-accounting rule was
-          additionally verified against real transcripts, and several differ
-          from what a reading of tokscale alone would give.
-        </li>
-      </ul>
-      <p>
-        Each product’s compiled dependencies carry their own licences,
-        recorded in its lockfile and, for the agent, checked by{" "}
-        <code>cargo-deny</code>{" "}in CI.
+        The coding agent has three direct dependencies: <code>serde</code>{" "}
+        and <code>serde_json</code>{" "}for JSON, and <code>ureq</code>{" "}for
+        HTTPS. Each product’s compiled dependencies carry their own
+        licences, recorded in its lockfile.
       </p>
 
       <h2>This website</h2>

@@ -24,16 +24,17 @@ test('product navigation uses unique named product paths', () => {
     if (product.status === 'private') assert.equal(product.repo, null);
   }
 });
-test('public repositories stay linked and the private agent repository does not', () => {
+test('public repositories are linked and private ones are not', () => {
   const byId = Object.fromEntries(PRODUCT_LIST.map(product => [product.id, product]));
   assert.equal(byId.agent.status, 'prerelease');
-  assert.equal(byId.agent.repo, null);
+  assert.match(byId.agent.statusLabel, /^\d+\.\d+\.\d+ public beta$/);
+  assert.equal(byId.agent.repo, 'https://github.com/umbra-me/axio');
   assert.equal(byId.capture.repo, 'https://github.com/umbra-me/axio-capture');
   assert.equal(byId.analyst.repo, 'https://github.com/umbra-me/axio-analyst');
   assert.equal(byId.local.repo, 'https://github.com/umbra-me/axio-local');
   assert.equal(byId.deck.repo, null);
   assert.equal(byId.polaris.repo, null);
-  assert.equal(AGENT_INSTALL_REPO, 'https://github.com/umbra-me/axio');
+  assert.equal(AGENT_INSTALL_REPO, byId.agent.repo);
 });
 test('Polaris customer release is listed while source remains private', () => {
   const polaris = PRODUCT_LIST.find(product => product.id === 'polaris');

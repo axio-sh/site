@@ -109,58 +109,54 @@ export default function PrivacyPage() {
           <tr>
             <th scope="row">Model providers</th>
             <td>
-              During a turn the agent sends your prompt, the parts of your
-              workspace it reads, and its own tool results directly to the
-              provider you configured: Anthropic, Ollama, an OpenAI Codex
-              subscription, or any host you name that speaks the
-              OpenAI-compatible dialect. That data is handled under that
-              provider’s terms, not ours. There is no relay.
+              During a turn the agent sends your conversation, the files and
+              command output its tools read, and your <code>AGENTS.md</code>{" "}
+              files directly to the provider you chose: Anthropic, an
+              OpenAI-compatible endpoint you name, or OpenAI through a ChatGPT
+              sign-in. That data is handled under that provider’s terms,
+              not ours. There is no relay.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Tools that reach out</th>
+            <td>
+              MCP servers you configure receive the calls the model makes to
+              them, and the web fetch tool fetches the addresses the model
+              asks for. Each asks you first unless you have allowed it.
             </td>
           </tr>
           <tr>
             <th scope="row">Credentials</th>
             <td>
-              Stored locally at <code>~/.axio/auth.json</code>, mode 0600 on
-              Unix, or taken from an environment variable. Never printed, never
-              sent anywhere except to the provider they belong to, and stripped
-              from the environment of every child process.
+              Kept in <code>~/.axio/agent/auth.json</code>, or taken from an
+              environment variable. On macOS and Linux the file is readable
+              only by you; on Windows it takes your profile folder’s
+              permissions.
             </td>
           </tr>
           <tr>
             <th scope="row">Sessions</th>
             <td>
-              Transcripts are written to disk under <code>~/.axio</code>{" "}so a
-              session can be resumed. <code>--ephemeral</code>{" "}records nothing.
-              A built-in deny list keeps <code>.env</code>, private keys, and
-              similar files out of both the answer and the transcript.
+              Sessions, prompt history and command logs are written under{" "}
+              <code>~/.axio/agent/</code>{" "}so that a session can be resumed.{" "}
+              <code>--no-session</code>{" "}does not save one. They hold whatever
+              the tools saw, secrets included, so treat them like the files
+              themselves.
             </td>
           </tr>
           <tr>
-            <th scope="row">Quota</th>
+            <th scope="row">Updates</th>
             <td>
-              <code>axio quota</code>{" "}reads credentials that other tools already
-              wrote to your machine and contacts each vendor’s usage
-              endpoint with them. It never reads axio’s own credential
-              store. In the desktop app, signing in to a vendor opens that
-              vendor’s own page in a window; the credential goes only to the
-              vendor.
+              Nothing checks for updates in the background.{" "}
+              <code>axio update</code>{" "}downloads the release binary and its
+              checksum list from GitHub when you run it.
             </td>
           </tr>
           <tr>
-            <th scope="row">Cost</th>
+            <th scope="row">Desktop app</th>
             <td>
-              <code>axio cost</code>{" "}reads the session transcripts that other
-              coding agents keep on your machine. It makes no network request.
-              Importing a price list is a manual step you run yourself.
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Attachments</th>
-            <td>
-              Importing a Capture export into the desktop app copies it into
-              the app’s storage. Sending the first prompt that carries it
-              supplies the image to the provider you configured, like any
-              other part of a turn.
+              In development and not distributed. This policy will describe it
+              before it is offered for download.
             </td>
           </tr>
           <tr>

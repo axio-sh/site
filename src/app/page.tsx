@@ -1,12 +1,13 @@
-import { CtaBand, Ledger, SectionHeader } from "@tessera/marketing";
-import { Button } from "@tessera/ui";
+import { CtaBand, FeatureGrid, Ledger, SectionHeader } from "@tessera/marketing";
+import { Button, StatusBadge as Badge } from "@tessera/ui";
 import type { CSSProperties } from "react";
 import ApprovalTranscript from "@/components/ApprovalTranscript";
 import NetworkTable from "@/components/NetworkTable";
 import PolarisVideo from "@/components/PolarisVideo";
 import ProductRail from "@/components/ProductRail";
 import Surface from "@/components/Surface";
-import { PRODUCTS } from "@/lib/products";
+import { WAYS } from "@/content/ways";
+import { FAMILY, PRODUCTS } from "@/lib/products";
 import { UMBRA } from "@/lib/site";
 
 // The rules every product keeps, each keyed by something a product actually
@@ -15,9 +16,9 @@ import { UMBRA } from "@/lib/site";
 // product pages carry the same strings beside the behaviour they name.
 const RULES = [
   {
-    key: "allow?  y once",
+    key: "? Run `cargo test`?",
     title: "Ask before acting",
-    body: "The agent lands the diff or the exact command in scrollback, then asks. Deck records the previous state before its first change. Analyst shows the snapshot before a byte is sent.",
+    body: "The agent shows the exact command, or names the file, and asks before it runs or changes anything. Deck records the previous state before its first change. Analyst shows the snapshot before a byte is sent.",
   },
   {
     key: "~/.axio",
@@ -30,14 +31,14 @@ const RULES = [
     body: "None of the products reports usage. What leaves the machine is what you pointed the tool at: a model provider, an online feature, licensing, or an update check.",
   },
   {
-    key: "exit 5",
+    key: "not run:",
     title: "Refusals are visible",
-    body: "A one-shot agent run that had to refuse something exits 5, so a pipeline sees it. Deck refuses the changes that break machines at apply time and says which.",
+    body: "A one-shot agent run has no one to ask, so a call that needs permission is refused, and the refusal says how to allow it. Deck refuses the changes that break machines at apply time and says which.",
   },
   {
-    key: "not met",
+    key: "0.x",
     title: "Honest about status",
-    body: "A version is cut when real use stops turning things up. Until then the page says pre-release, and each verification table records what has actually been run, including what has not.",
+    body: "The agent is a public beta and its version says so. Its desktop app is in development and has no download. Each verification table records what has actually been run, including what has not.",
   },
   {
     key: "LICENSE",
@@ -49,33 +50,33 @@ const RULES = [
 export default function Page() {
   return (
     <>
-      {/* The hero is the agent's approval prompt: the promise every product
-          keeps ("ask before acting"), shown as the product's own interface
-          rather than described. The text beside it says what the family is. */}
+      {/* The hero is the agent asking before it acts: the promise every
+          product keeps, shown as the product's own interface rather than
+          described. The text beside it says what Axio is. */}
       <section className="hero">
         <div className="ts-container hero__grid">
           <div>
-            <p className="ts-eyebrow" data-mono="" data-dot="">Developer tools by Umbra
+            <p className="ts-eyebrow" data-mono="" data-dot="">A coding agent by Umbra
             </p>
             <h1 className="display">
-              Developer tools that{" "}
-              <span className="grad">stay on your machine.</span>
+              A coding agent that{" "}
+              <span className="grad">stays on your machine.</span>
             </h1>
             <p className="ts-lede">
-              Axio is a family of six: coding agents, capture and analysis tools,
-              a Windows control surface, and Polaris, a native Mac utility for
-              the rest of your day. Local work stays local, and there is no
-              product telemetry.
+              Axio is a minimal, fast coding agent in one small Rust binary,
+              with no runtime and no daemon. It asks before it runs a command
+              or changes a file. Use it as one command, as a session in your
+              terminal, or in a desktop app that is in development.
             </p>
             <div className="hero__actions">
               <Button asChild size="lg" variant="primary">
-<a href="/download">
-                Download
+<a href="/products/agent#install">
+                Install
               </a>
 </Button>
               <Button asChild size="lg" variant="secondary">
-<a href="/products">
-                See all six products
+<a href="/products/agent">
+                About Axio
               </a>
 </Button>
             </div>
@@ -88,65 +89,68 @@ export default function Page() {
         </div>
       </section>
 
-      {/* The proof of the headline comes first: what each tool sends, from the
-          same registry field the privacy policy is written from. */}
-      <section className="ts-section" id="network">
+      <section
+        className="ts-section"
+        id="ways"
+        style={{ "--ts-product-color": PRODUCTS.agent.color } as CSSProperties}
+      >
         <div className="ts-container">
-          <SectionHeader size="page" scramble={false} reveal={false} title={<>What leaves your machine.</>} description={<>Nothing reports usage, so it is worth stating exactly what each tool does talk to. The{" "} <a href="/legal/privacy#software">privacy policy</a> has the same list with the endpoints named.</>} />
-          <NetworkTable />
-        </div>
-      </section>
-
-      <section className="ts-section" data-ruled="" id="products">
-        <div className="ts-container">
-          <SectionHeader size="page" scramble={false} reveal={false} title={<>Six tools. One set of rules.</>} description={<>Each one has its own repository, its own release and its own colour. What they share is how they behave.</>} />
-          <ProductRail />
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>Three ways in. One agent.</>} description={<>The same agent and the same permission rules, whichever way you start it.</>} />
+          <FeatureGrid variant="bordered" items={WAYS} />
         </div>
       </section>
 
       <section
         className="ts-section" data-ruled=""
-        id="agent"
+        id="app"
         style={{ "--ts-product-color": PRODUCTS.agent.color } as CSSProperties}
       >
         <div className="ts-container">
           <div className="ts-split">
             <div className="ts-split__text">
-              <h2 className="ts-display" data-size="section">Many agents. One queue.</h2>
+              <p style={{ margin: "0 0 0.75rem" }}><Badge tone="private" dot>In development</Badge></p>
+              <h2 className="ts-display" data-size="section">Many threads. One place to answer.</h2>
               <p className="ts-lede">
-                Every supervised session gets its own git worktree and branch,
-                so an agent edits an isolated checkout rather than the one you
-                are working in. Every approval they need arrives in one place.
+                The desktop app runs the agent in several projects at once and
+                brings every question it asks to one list. It is being built
+                and cannot be downloaded yet.
               </p>
               <ul>
                 <li>
-                  Reads never ask. Writes and shell commands do, with the diff
-                  or the exact command shown first.
+                  Each turn leaves a checkpoint of the files, with a diff and
+                  a way back.
                 </li>
                 <li>
-                  Claude, Codex or Pi can run inside it, each in a terminal the
-                  supervisor owns, each wearing its own colour.
+                  A terminal sits beside each thread, and Git goes through to
+                  a pull request.
                 </li>
                 <li>
-                  A refused action exits 5 in a one-shot run, so a pipeline sees
-                  it.
+                  It runs on your machine: one local database, and a server
+                  that listens on loopback only.
                 </li>
               </ul>
               <div className="ts-split-hero__actions">
                 <Button asChild size="lg" variant="primary" tone="product">
 <a href="/products/agent">
-                  About the agent
+                  About Axio
                 </a>
 </Button>
                 <Button asChild size="lg" variant="secondary">
 <a href="/products/agent#install">
-                  Install
+                  Install the agent
                 </a>
 </Button>
               </div>
             </div>
             <Surface />
           </div>
+        </div>
+      </section>
+
+      <section className="ts-section" data-ruled="" id="products">
+        <div className="ts-container">
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>More from Axio.</>} description={<>Five more tools, each with its own repository, its own release and its own colour. What they share with the agent is how they behave.</>} />
+          <ProductRail products={FAMILY} />
         </div>
       </section>
 
@@ -190,6 +194,15 @@ export default function Page() {
               duration="20 seconds"
             />
           </div>
+        </div>
+      </section>
+
+      {/* What each tool sends, from the same registry field the privacy
+          policy is written from. */}
+      <section className="ts-section" data-ruled="" id="network">
+        <div className="ts-container">
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>What leaves your machine.</>} description={<>Nothing reports usage, so it is worth stating exactly what each tool does talk to. The{" "} <a href="/legal/privacy#software">privacy policy</a> has the same list with the endpoints named.</>} />
+          <NetworkTable />
         </div>
       </section>
 
