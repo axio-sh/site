@@ -37,7 +37,7 @@ export const CONTACT = {
 };
 
 /** Default visible legal date; pages with newer policy text override it. */
-export const LEGAL_UPDATED = "10 September 2026";
+export const LEGAL_UPDATED = "29 November 2026";
 
 export const NAV = {
   main: [

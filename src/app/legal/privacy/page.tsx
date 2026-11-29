@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       summary="The tools keep their core data on your machine. Purchases, licence activation and support use the limited personal information described below."
-      updated="3 November 2026"
+      updated="29 November 2026"
       current="/legal/privacy"
       contents={[{ id: "who", label: "Who we are" }, { id: "scope", label: "What this policy covers" }, { id: "site", label: "This website" }, { id: "software", label: "The software" }, { id: "third", label: "Third parties" }, { id: "rights", label: "Your rights" }, { id: "children", label: "Children" }, { id: "changes", label: "Changes" }, { id: "contact", label: "Contact" }]}
     >
@@ -86,8 +86,8 @@ export default function PrivacyPage() {
       <p>
         <code>axio.sh/install</code>{" "}and <code>axio.sh/install.ps1</code>{" "}are
         static files. Fetching one is a page load like any other. The scripts
-        themselves build the agent from source on your machine using your own
-        toolchain; they send nothing back to us.
+        themselves download the agent’s release binary from GitHub and check
+        it on your machine; they send nothing back to us.
       </p>
       <h3>Administration</h3>
       <p>
@@ -166,9 +166,11 @@ export default function PrivacyPage() {
           <tr>
             <th scope="row">Installer</th>
             <td>
-              The install scripts and <code>cargo install</code>{" "}fetch source
-              from GitHub and dependencies from crates.io. Those services see
-              the requests under their own policies.
+              The install scripts fetch the release binary and its checksum
+              list from GitHub. Where no binary is published for a platform,
+              and with <code>cargo install</code>, source comes from GitHub
+              and dependencies from crates.io. Those services see the
+              requests under their own policies.
             </td>
           </tr>
         </tbody>

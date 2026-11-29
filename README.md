@@ -225,26 +225,28 @@ a sentence cannot deliver. If the headline changes, change it in both places.
 
 `scripts/install.sh` and `scripts/install.ps1` are served at `/install` and
 `/install.ps1` by route handlers that read them from disk at build time. They
-are real files rather than strings inside a module, so they stay shellcheck-able
-and readable here.
+are real files rather than strings inside a module, so they stay readable
+here.
 
 Both are served as `text/plain` with `nosniff`, so a browser shows the source
 instead of downloading it — anyone about to pipe a script into their shell
 should be able to read it first.
 
-Both build from source with cargo, because there is nothing else to do: no
-release is tagged, so there is no binary to download and no checksum to verify.
-They are shaped so a released-binary path can be added ahead of the source build
-when that changes.
+Both are copies. The scripts are owned and tested in the agent's repository,
+`umbra-me/axio`, as `scripts/get.sh` and `scripts/get.ps1`.
+`scripts/installers.json` records the commit they came from and each copy's
+SHA-256, and `tests/installers.test.mjs` fails when a copy differs from its
+record. A change is made there and brought here:
 
-Two things in them are easy to get wrong and expensive to find later:
+```sh
+node scripts/sync-installers.mjs ../axio
+```
 
-- The version check compares major and minor **numerically**. A string compare
-  ranks `1.100` below `1.88`, so a naive check would start rejecting every
-  toolchain the day Rust reaches 1.100.
-- Success is reported from the binary that was just installed, not from whatever
-  `axio` resolves to. An older copy earlier on `PATH` would otherwise let the
-  script confirm a build that never took effect.
+Each downloads the release binary for the machine and installs it only when
+its SHA-256 is the one in the release's `SHA256SUMS`. `install.sh` builds
+from source with cargo only where no binary is published. Success is reported
+by the binary that was just installed, not by whatever `axio` resolves to,
+and the script says so when another copy comes first on `PATH`.
 
 ## Content rule
 

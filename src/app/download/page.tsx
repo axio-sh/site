@@ -71,8 +71,10 @@ export default function DownloadPage() {
               <StatusBadge product={agent} />
             </div>
             <p>
-              No published binary yet, so every route compiles the current{" "}
-              <code>main</code>. Needs a Rust toolchain at 1.88 or newer.
+              Each release publishes a binary for macOS, Linux and Windows.
+              The installer downloads the one for your machine and installs
+              it only when its SHA-256 is the one in the release’s{" "}
+              <code>SHA256SUMS</code>. No Rust toolchain is needed.
             </p>
           </div>
           <div className="install">
@@ -85,7 +87,7 @@ less ./axio-install.sh
 Invoke-WebRequest https://axio.sh/install.ps1 -OutFile axio-install.ps1
 Get-Content .\\axio-install.ps1
 `)}</Terminal>
-            <p className="ts-text" data-tone="muted">After reviewing, run <code>&amp; .\axio-install.ps1</code>.</p>
+            <p className="ts-text" data-tone="muted">After reviewing, run <code>powershell -ExecutionPolicy Bypass -File .\axio-install.ps1</code>.</p>
             <details>
               <summary>One-line alternatives, after inspecting the script</summary>
               <div className="install">
@@ -97,7 +99,11 @@ irm https://axio.sh/install.ps1 | iex
 `)}</Terminal>
               </div>
             </details>
-            <Terminal title="or drive cargo yourself" wrap copy="cargo install">{`
+            <Terminal title="or with Homebrew" wrap copy="Homebrew install">{`
+brew tap umbra-me/axio ${AGENT_INSTALL_REPO}
+brew install umbra-me/axio/axio
+`}</Terminal>
+            <Terminal title="or build it yourself with cargo" wrap copy="cargo install">{`
 cargo install --git ${AGENT_INSTALL_REPO} --locked axio
 `}</Terminal>
           </div>
