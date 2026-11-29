@@ -18,7 +18,7 @@ const RULES = [
   {
     key: "? Run `cargo test`?",
     title: "Ask before acting",
-    body: "The agent shows the exact command, or names the file, and asks before it runs or changes anything. Deck records the previous state before its first change. Analyst shows the snapshot before a byte is sent.",
+    body: "The agent shows the exact command, or the change it would make to a file, and asks before it runs or makes it. Deck records the previous state before its first change. Analyst shows the snapshot before a byte is sent.",
   },
   {
     key: "~/.axio",
