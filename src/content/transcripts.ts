@@ -1,5 +1,5 @@
 // Every string here is one axio prints. They were taken from real sessions of
-// axio 0.7.0 in its default permission mode, run against a stand-in model:
+// axio 0.8.0 in its default permission mode, run against a stand-in model:
 // the question is built in the agent's src/permissions.rs, the answers in
 // src/agent.rs, the hint in src/ui.rs. tests/approval pins them. The picker
 // also draws an empty filter row under the question, which is left out.
@@ -18,15 +18,17 @@ export const ASK = {
 };
 
 /**
- * A whole turn: a read, an edit that is asked about first, the numbered diff
- * the agent prints once it has run, and the reply. An edit is asked about by
- * the path the model gave, which is absolute; the diff follows the answer.
+ * A whole turn: a read, an edit shown as the numbered diff it would make and
+ * then asked about, and the reply. The question names the file from the
+ * working directory. `order` is the order the agent prints them in, which the
+ * page follows.
  */
 export const TURN = {
   model: "configured model",
   prompt: "make status read the saved exit",
   read: { tool: "Read", path: "src/session.rs", result: "read 6 lines" },
-  question: "Edit /home/dev/parser/src/session.rs?",
+  order: ["read", "edit", "ask", "reply"],
+  question: "Edit src/session.rs?",
   answer: "Yes",
   edit: { tool: "Edit", path: "src/session.rs" },
   diff: [

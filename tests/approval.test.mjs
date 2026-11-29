@@ -25,8 +25,10 @@ test('the approval prompt is the one the agent prints', () => {
   ]);
 });
 
-test('an edit is asked about by its path, and its diff follows the answer', () => {
-  assert.match(TURN.question, /^Edit \/.+\/src\/session\.rs\?$/);
+test('an edit is shown as its change, then asked about by its path in the project', () => {
+  assert.equal(TURN.question, 'Edit src/session.rs?');
   assert.equal(TURN.answer, 'Yes');
   assert.deepEqual(TURN.diff.map((line) => line.kind), ['ctx', 'del', 'add', 'ctx']);
+  // The page plays them in the order the agent prints them since 0.8.0.
+  assert.deepEqual(TURN.order, ['read', 'edit', 'ask', 'reply']);
 });

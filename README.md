@@ -98,9 +98,9 @@ the page cannot answer for you. Every string is one axio prints: they were
 taken from a real session run against a stand-in model, and
 `tests/approval.test.mjs` pins them, so a change to the question in the agent
 (`src/permissions.rs`, `src/agent.rs`, `src/ui.rs` in `umbra-me/axio`) is a
-change here. The agent's own page plays a whole turn the same way. An edit
-is asked about by its path and its diff is printed after the answer, so the
-transcripts show that order and do not claim a preview. The text beside the
+change here. The agent's own page plays a whole turn the same way: since
+0.8.0 an edit's change is printed above its question, and the transcript
+follows that order. The text beside the
 hero says what Axio is; a stats strip is left out, because "0 telemetry" is
 a claim, not a measurement, and the privacy policy and each product page say
 what actually leaves the machine.

@@ -45,7 +45,7 @@ export interface Product {
   network: string;
 }
 
-export const AXIO_VERSION = "0.7.0";
+export const AXIO_VERSION = "0.8.0";
 export const CAPTURE_VERSION = "0.1.0";
 export const ANALYST_VERSION = "0.9.0";
 export const POLARIS_VERSION = "0.3.5";
