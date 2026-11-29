@@ -273,6 +273,9 @@ code {
 /* Site adapters for the shared drawings: preserve code columns, expose the
    scrollers, and remove each fade once that end of the line is reached. */
 .readable-mock { min-width: 0; max-width: 100%; }
+/* A transcript in a split: its pre must not set the column's minimum, or the
+   text beside it overflows a phone with it. The same trap as .hero__grid. */
+.ts-split > * { min-width: 0; }
 .readable-mock :is(.ts-terminal pre, .ts-app-frame__diff, .ts-app-frame__prompt, .ts-mock-analyst__il) {
   overflow-x: auto;
   scrollbar-width: thin;

@@ -28,7 +28,7 @@ export default function SecurityPage() {
     <LegalPage
       title="Security"
       summary="How to report a vulnerability, what each product does to protect you, and what it deliberately does not do. The second half matters as much as the first."
-      updated="3 November 2026"
+      updated="29 November 2026"
       current="/legal/security"
       contents={[{ id: "report", label: "Reporting a vulnerability" }, { id: "supported", label: "Supported versions" }, { id: "agent", label: "The coding agent" }, { id: "capture", label: "Axio Capture" }, { id: "analyst", label: "Axio Analyst" }, { id: "deck", label: "Axio Deck" }, { id: "polaris", label: "Axio Polaris" }, { id: "site", label: "This website" }]}
     >
@@ -65,8 +65,9 @@ export default function SecurityPage() {
           <tr>
             <th scope="row">Coding agent</th>
             <td>
-              Nothing is tagged; the current <code>main</code>{" "}is the only
-              supported version.
+              The latest release, while the agent is a public beta on{" "}
+              <code>0.x</code>{" "}versions. <code>axio update</code>{" "}installs
+              it.
             </td>
           </tr>
           <tr>
@@ -127,56 +128,64 @@ export default function SecurityPage() {
       <h3>What it does</h3>
       <ul>
         <li>
-          File reads and writes are confined to the workspace root. Every path
-          goes through one constructor that rejects <code>..</code>, absolute
-          paths and drive-relative spellings, then canonicalises to close the
-          symlink escape.
+          It asks before it runs a command, changes a file, fetches a page or
+          uses an MCP tool. Reading and searching do not ask.
         </li>
         <li>
-          Writes, edits and shell commands require approval. Reads, globs and
-          greps do not.
+          Deny rules win over every permission mode, including the one that
+          never asks.
         </li>
         <li>
-          A built-in deny list is evaluated before read-only auto-approval, so
-          a rule cannot expose <code>.env</code>, private keys,{" "}
-          <code>~/.ssh</code>, <code>~/.aws</code>{" "}or the credential store. It
-          cannot be overridden by an allow rule or by <code>--yes</code>, and
-          it is tested against a shell command’s arguments as well as
-          against file paths.
+          A “don’t ask again” answer is saved in your own folder,
+          never in the repository, so a cloned project cannot grant itself
+          anything. A project’s own configuration can start programs, so
+          it loads only after you trust that project.
         </li>
         <li>
-          Every provider’s credential variable, and everything named{" "}
-          <code>AXIO_*</code>, is stripped from the environment of any child
-          process.
+          On macOS and Linux, keys, sessions and logs under{" "}
+          <code>~/.axio/agent/</code>{" "}are readable only by you.
         </li>
         <li>
-          On Linux, <code>--sandbox</code>{" "}applies a Landlock allow-list to the
-          agent before its runtime starts and every command inherits it: the
-          workspace is writable, the system is readable, and <code>$HOME</code>{" "}
-          is not there at all.
+          The <code>sandbox</code>{" "}module confines commands to the project
+          and temporary folders with no network, using Seatbelt on macOS and
+          bubblewrap on Linux.
+        </li>
+        <li>
+          <code>axio update</code>{" "}and the install scripts install a release
+          binary only when its SHA-256 matches the release’s{" "}
+          <code>SHA256SUMS</code>.
         </li>
       </ul>
       <h3>What it does not do</h3>
       <ul>
         <li>
-          <strong>There is no sandbox by default.</strong>{" "}Without{" "}
-          <code>--sandbox</code>, a command you approve can do anything your
-          user account can do.
+          <strong>There is no sandbox by default</strong>, and none on
+          Windows. Without it, a command you approve can do anything your user
+          account can do.
         </li>
         <li>
-          The deny list guards against accident, not against a determined agent
-          with a shell. A path a shell computes rather than states plainly is
-          not seen by it.
+          Deny rules for commands see the command line, not what a program
+          does. A script, an interpreter or a build tool can run a denied
+          command, so treat them as a guard against mistakes and not as a
+          hard boundary.
         </li>
         <li>
-          <code>--yes</code>{" "}disables the approval prompt. With the shell tool
-          it gives a model unattended access to your account. It exists because
-          automation needs it; it is not a mode to leave on.
+          Path rules are checked before a file is written. Another process
+          that swaps a symlink between the check and the write can redirect
+          it.
         </li>
         <li>
-          The sandbox says nothing about the network, does nothing on macOS or
-          Windows (it warns, never silently), and does not protect the
-          credential store, which the deny list covers instead.
+          <code>--dangerously-skip-permissions</code>{" "}never asks. With the
+          shell tool it gives a model unattended access to your account. It
+          exists because automation needs it; it is not a mode to leave on.
+        </li>
+        <li>
+          Sessions and logs hold whatever the tools saw, secrets included.
+          Treat them like the files themselves.
+        </li>
+        <li>
+          The checksum guards against a damaged or swapped download, not
+          against a compromised release.
         </li>
       </ul>
 

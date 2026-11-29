@@ -45,6 +45,7 @@ export interface Product {
   network: string;
 }
 
+export const AXIO_VERSION = "0.7.0";
 export const CAPTURE_VERSION = "0.1.0";
 export const ANALYST_VERSION = "0.9.0";
 export const POLARIS_VERSION = "0.3.5";
@@ -55,10 +56,7 @@ export const POLARIS_DOWNLOAD = `/downloads/polaris/Axio-Polaris-${POLARIS_VERSI
 export const POLARIS_BUY = "https://buy.stripe.com/dRm8wQ6GA7MWfcF4V73gk00";
 export const POLARIS_PRICE = "A$59";
 
-/**
- * Git remote for `cargo install` of the coding agent. The repository is
- * private, so this is an install command only and must not be used as a link.
- */
+/** The coding agent's public repository, and the remote its install commands name. */
 export const AGENT_INSTALL_REPO = "https://github.com/umbra-me/axio";
 
 export const PRODUCTS: Record<ProductId, Product> = {
@@ -66,24 +64,24 @@ export const PRODUCTS: Record<ProductId, Product> = {
     id: "agent",
     name: "Axio",
     short: "Agent",
-    tagline: "A local-first coding agent in Rust",
+    tagline: "A minimal, fast coding agent in one Rust binary",
     description:
-      "Run many supervised coding sessions at once, each in its own git worktree, and answer every approval they raise from one queue. A one-shot CLI, an inline terminal interface and a desktop window drive the same supervisor.",
+      "No runtime and no daemon. It asks before it runs a command or changes a file, and keeps its sessions on your machine. Start it as one command in a script or as a session in your terminal; a desktop app is in development.",
     status: "prerelease",
-    statusLabel: "Pre-release",
-    repo: null,
+    statusLabel: `${AXIO_VERSION} public beta`,
+    repo: AGENT_INSTALL_REPO,
     license: "Apache-2.0",
-    platforms: ["macOS", "Linux", "WSL", "Windows"],
-    stack: "Rust, nine crates",
+    platforms: ["macOS", "Linux", "Windows"],
+    stack: "Rust, one binary",
     features: [
-      "A worktree and branch per session",
-      "Reads never ask. Writes and commands do.",
-      "Four providers over three wire dialects",
-      "Quota and cost across the agents you already run",
+      "Asks before commands and file changes",
+      "Anthropic, OpenAI-compatible endpoints, or a ChatGPT sign-in",
+      "Sub-agents as separate small processes",
+      "Hooks, skills and MCP servers in the formats you already use",
     ],
     color: "var(--ts-product-agent)",
     network:
-      "Talks directly to the model provider you configure, and to nothing else during a turn.",
+      "Sends your conversation and what its tools read to the model provider you chose, and calls the MCP servers and web addresses a turn uses. It contacts GitHub only when you run its update.",
   },
   capture: {
     id: "capture",
@@ -189,6 +187,9 @@ export const PRODUCTS: Record<ProductId, Product> = {
   },
 };
 
+/** The agent's release page for the advertised version. */
+export const AXIO_RELEASE = `${AGENT_INSTALL_REPO}/releases/tag/v${AXIO_VERSION}`;
+
 export const PRODUCT_LIST: Product[] = [
   PRODUCTS.agent,
   PRODUCTS.capture,
@@ -199,6 +200,9 @@ export const PRODUCT_LIST: Product[] = [
 ];
 
 export const productHref = (id: ProductId) => `/products/${id}`;
+
+/** The rest of the family, for pages that lead with the agent. */
+export const FAMILY: Product[] = PRODUCT_LIST.filter((p) => p.id !== "agent");
 
 /**
  * The products a visitor can obtain today, and the ones still private. Pages

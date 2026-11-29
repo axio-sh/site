@@ -20,5 +20,5 @@ test('legal dates use the owner’s day, full month and year format', () => {
     assert.doesNotMatch(pageSource, /updated=/, `${page} must use the shared date`);
   }
   assert.match(source('app/legal/privacy/page.tsx'), /updated="29 November 2026"/);
-  assert.match(source('app/legal/security/page.tsx'), /updated="3 November 2026"/);
+  assert.match(source('app/legal/security/page.tsx'), /updated="29 November 2026"/);
 });

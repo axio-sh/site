@@ -1,13 +1,13 @@
 import { environmentUrl } from "../../public-environment.mjs";
 // Site-wide facts. Everything a page or the metadata repeats lives here once.
 
-import { PRODUCT_LIST, productHref } from "./products";
+import { AGENT_INSTALL_REPO, PRODUCT_LIST, productHref } from "./products";
 
 export const SITE = environmentUrl("https://axio.sh");
 export const SITE_NAME = "Axio";
 export const TAGLINE = "Developer tools that stay on your machine.";
 export const DESCRIPTION =
-  "Axio is Umbra's family of local-first coding, capture, analysis and workstation tools for macOS, Windows and Linux. No product telemetry.";
+  "Axio is a minimal coding agent in one Rust binary, and Umbra's family of local-first capture, analysis and workstation tools. No product telemetry.";
 
 // A subpage's Open Graph object replaces the layout's object, including its
 // file-generated image. Keep that image explicit when giving a page its title.
@@ -19,6 +19,7 @@ export const SOCIAL_IMAGE = {
 };
 
 export const ORG = "https://github.com/umbra-me";
+const AGENT_REPO = AGENT_INSTALL_REPO;
 export const UMBRA = environmentUrl("https://umbra.me");
 
 /** The company behind the brand, as the legal pages state it. */
@@ -55,7 +56,7 @@ export const NAV = {
 
 /** The footer's one-line description of the family. */
 export const TAGLINE_LONG =
-  "Local-first coding, capture, analysis and workstation tools for macOS, Windows and Linux, built by Umbra.";
+  "A minimal coding agent, and local-first capture, analysis and workstation tools for macOS, Windows and Linux, built by Umbra.";
 
 /** Footer columns, in the shape Tessera's SiteFooter takes. */
 export const FOOTER_COLUMNS = [
@@ -68,10 +69,11 @@ export const FOOTER_COLUMNS = [
   },
   {
     title: "Resources",
-    // The agent repository is private, so its docs, changelog and security
-    // files 404 for anonymous visitors. Do not link them until it is public.
     links: [
       { label: "Install script", href: "/install" },
+      { label: "Repository", href: AGENT_REPO },
+      { label: "Changelog", href: `${AGENT_REPO}/blob/main/CHANGELOG.md` },
+      { label: "Security policy", href: `${AGENT_REPO}/blob/main/SECURITY.md` },
     ],
   },
   {

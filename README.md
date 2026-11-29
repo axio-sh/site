@@ -48,12 +48,14 @@ Axio cloud, and has no standalone Admin site.
 
 ## What the site is
 
-The brand site for the Axio family, not the agent's page alone. Since the
-2026-09-03 redesign it has these routes:
+The site for Axio and its family. Since 2026-11-29 it leads with Axio, the
+coding agent, and its three ways in: one command, a session in a terminal,
+and a desktop app that is in development and has no download. The other five
+products follow as the family. It has these routes:
 
 | Route | Is |
 | --- | --- |
-| `/` | The landing page: the hero with the agent's approval prompt, the network table, the six products as a rail, the agent's drawn surface, Polaris's film, the rules ledger, and the Umbra attribution |
+| `/` | The landing page: the hero with the agent's approval prompt, the three ways in, the desktop app in development, the other five products as a rail, Polaris's film, the network table, the rules ledger, and the Umbra attribution |
 | `/products` | The product index and a status table |
 | `/products/agent`, `/products/capture`, `/products/analyst`, `/products/deck`, `/products/local`, `/products/polaris` | One page per product: drawn interface, behaviours, verification ledger, install, download or private-development status |
 | `/products/polaris/licence` | The paid product's licence, delivery and refund terms |
@@ -75,8 +77,9 @@ rather than neutral, because the accents are blue-leaning and a neutral ground
 behind them reads as a colour cast.
 
 **Each section of the landing page has its own shape**, and a hairline says
-where one ends: a network table, a rail of product rows, a split with a drawn
-surface, a split with a film, a ledger of rules, a band. The page used to be
+where one ends: a grid of three ways in, a split with a drawn surface, a rail
+of product rows, a split with a film, a network table, a ledger of rules, a
+band. The page used to be
 four centred heads over four card grids, one shape repeated; a visitor
 scrolling it could not tell where they were. Section heads are left-aligned
 and stand without an eyebrow: the heading carries the section.
@@ -88,16 +91,19 @@ carried nothing the heading did not. An eyebrow is kept only where it names
 something the heading cannot; the external-link glyph stays on links that
 leave the site.
 
-**The hero is the approval prompt.** `ApprovalTranscript` plays one turn of the
-agent and stops at the question: a read, the diff it proposes, then the frame
-turning into `approve  edit:…` over `allow?  y once   a this session   n no,
-and say why   esc no`, with `the change above is what runs` beneath. It never
-answers, because the page cannot answer for you. Every string is one the TUI
-paints (`crates/axio/src/tui/paint.rs`), and `tests/approval.test.mjs` pins
-them, so a change to the prompt in the agent is a change here. The text beside
-it says what the family is; the stats strip that used to sit under the hero is
-gone, because "0 telemetry" is a claim, not a measurement; the privacy policy
-and each product page say what actually leaves the machine.
+**The hero is the approval prompt.** `ApprovalTranscript` plays the start of
+one turn and stops at the question: a prompt, then `? Run `cargo test`?`
+with the four answers the agent offers under it. It never answers, because
+the page cannot answer for you. Every string is one axio prints: they were
+taken from a real session run against a stand-in model, and
+`tests/approval.test.mjs` pins them, so a change to the question in the agent
+(`src/permissions.rs`, `src/agent.rs`, `src/ui.rs` in `umbra-me/axio`) is a
+change here. The agent's own page plays a whole turn the same way. An edit
+is asked about by its path and its diff is printed after the answer, so the
+transcripts show that order and do not claim a preview. The text beside the
+hero says what Axio is; a stats strip is left out, because "0 telemetry" is
+a claim, not a measurement, and the privacy policy and each product page say
+what actually leaves the machine.
 
 **Every product owns a colour**, declared once as `--p-agent`, `--p-capture`,
 `--p-analyst`, `--p-deck`, `--p-local` and `--p-polaris` in `globals.css` and threaded through as `--pc` on
@@ -112,8 +118,9 @@ Mono carries labels, artifacts and anything a product actually prints. Both are
 self-hosted through `next/font`; the page makes no external request. The
 earlier site set its headline in Geist Mono, and it paid for it in characters.
 
-**Product visuals.** The agent, Capture, Analyst and Deck use responsive drawn
-interfaces (`Surface.tsx` and their `*Mock.tsx` components). These illustrations
+**Product visuals.** The agent's desktop app, Capture, Analyst and Deck use
+responsive drawn interfaces (`Surface.tsx` and their `*Mock.tsx` components).
+The app is drawn because it is in development and has no released interface. These illustrations
 are `aria-hidden`, their labels are spans rather than headings, and their facts
 are stated in adjacent text. Polaris uses four real-app demos in the site's
 `.film` frame (`PolarisVideo.tsx`): separate landscape and portrait edits,
@@ -219,7 +226,9 @@ search result into a page whose entire content is a script.
 
 The card carries the mark, the headline, the install command and representative
 product colours as pills. At that size the palette is the part of the identity
-a sentence cannot deliver. If the headline changes, change it in both places.
+a sentence cannot deliver. The card's headline is the site's tagline
+(`TAGLINE` in `src/lib/site.ts`), not the home page's, which is about the
+agent; if the tagline changes, change the card with it.
 
 ## Install scripts
 
@@ -253,8 +262,8 @@ and the script says so when another copy comes first on `PATH`.
 Every claim on the site is in the product's README, `SECURITY.md` or code.
 Where the two disagreed, the code won. The legal pages follow the same rule:
 the privacy policy's per-product tables were written from each product's
-dependencies and source (no telemetry anywhere; the agent talks only to the
-provider you configure; Capture's only outbound call is its signed updater;
+dependencies and source (no telemetry anywhere; the agent talks to the
+provider you configure and to the MCP servers and addresses a turn uses; Capture's only outbound call is its signed updater;
 Analyst goes through the CLI you chose plus one catalogue call to ollama.com;
 Deck makes no network requests of its own; Polaris keeps core utility and focus
 state local while requested online features, licensing and future updates may

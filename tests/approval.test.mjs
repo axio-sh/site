@@ -3,31 +3,30 @@ import assert from 'node:assert/strict';
 import { loadSource } from './load-source.mjs';
 
 // The hero's argument is that the agent asks before it acts, made with the
-// agent's own strings. These are the strings the TUI paints during an
-// approval (crates/axio/src/tui/paint.rs: `title`, `prompt_row`,
-// `status_row`), so a change there is a change here.
-const { FRAME, TITLE, PROMPT, HINT, RUNNING_FRAME, HERO } = loadSource(
-  new URL('../src/content/transcripts.ts', import.meta.url),
-);
+// agent's own strings. These are what axio prints when a command needs
+// permission (umbra-me/axio: the question from src/permissions.rs, the
+// answers from src/agent.rs, the hint from src/ui.rs), so a change there is a
+// change here.
+const { ASK, TURN } = loadSource(new URL('../src/content/transcripts.ts', import.meta.url));
 
 test('example transcripts use a generic model label', () => {
-  assert.equal(RUNNING_FRAME.title, 'configured model');
-  assert.equal(HERO.model, 'configured model');
+  assert.equal(TURN.model, 'configured model');
+  assert.match(TURN.footer, /^configured model · /);
 });
 
 test('the approval prompt is the one the agent prints', () => {
-  assert.equal(TITLE, 'approve  edit:crates/axio-pty/src/session.rs');
-  assert.equal(PROMPT, 'allow?  y once   a this session   n no, and say why   esc no');
-  assert.equal(HINT, 'the change above is what runs');
+  assert.equal(ASK.question, 'Run `cargo test`?');
+  assert.equal(ASK.hint, '↑↓ move · Enter choose · Esc means no');
+  assert.deepEqual(ASK.options, [
+    'Yes',
+    "Yes, and don't ask again for Bash(cargo test:*) in this project",
+    'Yes, for the rest of this session',
+    'No',
+  ]);
 });
 
-test('the frame closes: every rule is the same width as the prompt row', () => {
-  const rows = [FRAME.top, FRAME.mid, FRAME.bottom];
-  const widths = rows.map((row) => [...row].length);
-  assert.equal(new Set(widths).size, 1, `rows differ in width: ${widths.join(', ')}`);
-  assert.ok(FRAME.top.startsWith('╭') && FRAME.top.endsWith('╮'));
-  assert.ok(FRAME.bottom.startsWith('╰') && FRAME.bottom.endsWith('╯'));
-  assert.ok(FRAME.mid.startsWith('│') && FRAME.mid.endsWith('│'));
-  assert.ok(FRAME.top.includes(TITLE));
-  assert.ok(FRAME.mid.includes(PROMPT));
+test('an edit is asked about by its path, and its diff follows the answer', () => {
+  assert.match(TURN.question, /^Edit \/.+\/src\/session\.rs\?$/);
+  assert.equal(TURN.answer, 'Yes');
+  assert.deepEqual(TURN.diff.map((line) => line.kind), ['ctx', 'del', 'add', 'ctx']);
 });
