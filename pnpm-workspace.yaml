@@ -9,7 +9,7 @@ overrides:
   '@types/react-dom': 19.3.0
   sharp: 0.35.5
   source-map-js: 1.2.2
-  next: 16.4.3
+  next: 16.4.6
   '@tessera/token-build': 0.1.5
   '@tessera/tokens': 0.1.5
   '@tessera/contracts': 0.1.5
