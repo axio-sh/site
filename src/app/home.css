@@ -626,9 +626,3 @@ code {
 .ts-split-hero[data-center] .ts-split-hero__facts { justify-content: center; }
 .ts-split-hero[data-center] .ts-split-hero__lede { margin-inline: auto; max-width: 34rem; }
 .ts-split-hero[data-center] .ts-split-hero__facts li + li::before { content: "·"; margin-right: 1.5rem; color: var(--ts-text-muted); }
-
-/* Docs and the changelog set Tessera's Markdown inside its document frame.
-   The inner prose takes the frame's measure and type, and a table keeps the
-   one border its scrolling wrapper draws. */
-.ts-legal .ts-prose .ts-prose { max-width: none; font-size: inherit; line-height: inherit; }
-.ts-legal .ts-prose__table table { margin: 0; border: 0; border-radius: 0; }

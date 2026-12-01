@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DOC_PAGES, docHref } from "@/lib/docs";
+import { DOCS, DOC_PAGES } from "@/lib/docs";
 import { PRODUCT_LIST, productHref } from "@/lib/products";
 import { NAV, SITE } from "@/lib/site";
 
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     ...DOC_PAGES.map((page) => ({
-      url: `${SITE}${docHref(page.slug)}`,
+      url: `${SITE}${DOCS.href(page.slug)}`,
       changeFrequency: "weekly" as const,
       priority: page.slug ? 0.6 : 0.8,
     })),
