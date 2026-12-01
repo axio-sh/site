@@ -32,12 +32,13 @@ export default function TermsPage() {
 
       <h2 id="agreement">1. Agreement</h2>
       <p>
-        This website, axio.sh, is operated by {COMPANY.name},{" "}
-        {COMPANY.description} based in {COMPANY.location}. By using the site you
-        agree to these terms. If you do not agree, do not use the site. The
-        terms apply to the website and to the install scripts it serves; they do
-        not replace or override the licence of any software you obtain through
-        it.
+        This website, axio.sh, is published by {COMPANY.name},{" "}
+        {COMPANY.description} based in {COMPANY.location}. {COMPANY.name} is
+        operated by {COMPANY.operator}, {COMPANY.operatorLocation}. By using
+        the site you agree to these terms. If you do not agree, do not use the
+        site. The terms apply to the website and to the install scripts it
+        serves; they do not replace or override the licence of any software you
+        obtain through it.
       </p>
 
       <h2 id="software">2. The software is licensed separately</h2>

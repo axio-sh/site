@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       summary="The tools keep their core data on your machine. Purchases, licence activation and support use the limited personal information described below."
-      updated="29 November 2026"
+      updated="2 December 2026"
       current="/legal/privacy"
       contents={[{ id: "who", label: "Who we are" }, { id: "scope", label: "What this policy covers" }, { id: "site", label: "This website" }, { id: "software", label: "The software" }, { id: "third", label: "Third parties" }, { id: "rights", label: "Your rights" }, { id: "children", label: "Children" }, { id: "changes", label: "Changes" }, { id: "contact", label: "Contact" }]}
     >
@@ -34,7 +34,8 @@ export default function PrivacyPage() {
       <h2 id="who">1. Who we are</h2>
       <p>
         Axio is a product family of {COMPANY.name}, {COMPANY.description} based
-        in {COMPANY.location}. {COMPANY.name} operates this website,{" "}
+        in {COMPANY.location}. {COMPANY.name} is operated by {COMPANY.operator},{" "}
+        {COMPANY.operatorLocation}, which runs this website,{" "}
         <strong>axio.sh</strong>, and publishes the Axio software. For anything
         in this policy, write to{" "}
         <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a>.
