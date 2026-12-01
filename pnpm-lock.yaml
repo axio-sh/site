@@ -14,40 +14,40 @@ overrides:
   sharp: 0.35.5
   source-map-js: 1.2.2
   next: 16.4.6
-  '@tessera/token-build': 0.1.6
-  '@tessera/tokens': 0.1.6
-  '@tessera/contracts': 0.1.6
-  '@tessera/css': 0.1.6
-  '@tessera/themes': 0.1.6
-  '@tessera/ui': 0.1.6
-  '@tessera/marketing': 0.1.6
-  '@tessera/patterns': 0.1.6
-  '@tessera/shells': 0.1.6
-  '@tessera/mocks': 0.1.6
-  '@tessera/next': 0.1.6
+  '@tessera/token-build': 0.1.7
+  '@tessera/tokens': 0.1.7
+  '@tessera/contracts': 0.1.7
+  '@tessera/css': 0.1.7
+  '@tessera/themes': 0.1.7
+  '@tessera/ui': 0.1.7
+  '@tessera/marketing': 0.1.7
+  '@tessera/patterns': 0.1.7
+  '@tessera/shells': 0.1.7
+  '@tessera/mocks': 0.1.7
+  '@tessera/next': 0.1.7
 
 importers:
 
   .:
     dependencies:
       '@tessera/marketing':
-        specifier: 0.1.6
-        version: 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.1.7
+        version: 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tessera/mocks':
-        specifier: 0.1.6
-        version: 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.1.7
+        version: 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tessera/next':
-        specifier: 0.1.6
-        version: 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.1.7
+        version: 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tessera/patterns':
-        specifier: 0.1.6
-        version: 0.1.6(@tanstack/react-query@5.104.2(react@19.3.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.1.7
+        version: 0.1.7(@tanstack/react-query@5.104.2(react@19.3.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tessera/themes':
-        specifier: 0.1.6
-        version: 0.1.6
+        specifier: 0.1.7
+        version: 0.1.7
       '@tessera/ui':
-        specifier: 0.1.6
-        version: 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.1.7
+        version: 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       geist:
         specifier: ^1.7.2
         version: 1.7.2(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
@@ -997,46 +997,46 @@ packages:
   '@tanstack/virtual-core@3.17.11':
     resolution: {integrity: sha512-+ILjvtHup6Y2hzQ6YzwMgX1Q+oQpxEGOXCEsCNaPoIP0VxMbizIBTmYTDtkerkIQS8/CbP1BRuyt8V/8BCsy1g==}
 
-  '@tessera/contracts@0.1.6':
-    resolution: {integrity: sha512-smWa2MCaidD/zckqmvl0drw3xZVako6tq+9193gqOJarWQfddLoifXVe90WtLvj16oZKjBi7oYyyaDYOFxa2qg==}
+  '@tessera/contracts@0.1.7':
+    resolution: {integrity: sha512-as4iqSB5r7oBgkkmGXHn6ksaGDdsmsOCatu9GCnPHhIwRPDhZgToCcuLH5azZQJDhu56YSuXykUzTzWL75j0DQ==}
 
-  '@tessera/css@0.1.6':
-    resolution: {integrity: sha512-hCdATQoaXhgB+x2zAed5MkandFUvDRBQuvD/Me0S6wRzX0CYYcs0u+C71yMzCY3l56L0L11V/xJlNATc4HFU4w==}
+  '@tessera/css@0.1.7':
+    resolution: {integrity: sha512-cezQu55ga9nZ8Ro8FygmBJ9EcQ4Zq8U5TaX+uA6JvJGxVkjLYJytjuCg9uuqWg3/vR5H4i1SY9W4+xe7NCFvlw==}
 
-  '@tessera/marketing@0.1.6':
-    resolution: {integrity: sha512-R+tQvR8fOKXUWUTf/E+wDRbS4LcOhtLKB4Vtbu1f4iYpiJHOeAKk4g2mP8D1Vi8xKqLgZ//YzzqdBGOU87nKog==}
+  '@tessera/marketing@0.1.7':
+    resolution: {integrity: sha512-dIo41brLL5Vi5WmvlhPB2cmO6ZZkmXnlioIYr8K76qgLkrkB/TO9RiG8Xec5y7sNBLTf1DBbEdJ2s0RnuFxZsA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@tessera/mocks@0.1.6':
-    resolution: {integrity: sha512-WGIkHoJzuTf55FHJv4k0SFZG/j2+ZXGnmKjeGjzBhRW3OidVmFneZVTwiDH0XXyCS58o4au6a4ieQ9qkb7Iygw==}
+  '@tessera/mocks@0.1.7':
+    resolution: {integrity: sha512-zPhvvcsWRWz9me/B52cDxct+/xBagt2unPhfcUHIfa6E8zpDTn1fWt74iqV0JWuiBfy5JtJtUWNxe7rCETO4yw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@tessera/next@0.1.6':
-    resolution: {integrity: sha512-PDqF9L7C64x0XwapQ5dbvk908n2Yr53uHOP538JweLtlCF2tLbwDq/HXfndaT/DDSp0AKi4m3jHt2UwwL0aLIQ==}
+  '@tessera/next@0.1.7':
+    resolution: {integrity: sha512-rgaawb5fUWgia3wb1OsvQ2CTrvqBXJVG+0o0p4v0cA8ddAvLWnYfwa1QuimYOrF9ML3EqTAdZYWXd9t3DMsoeg==}
     peerDependencies:
       next: 16.4.6
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@tessera/patterns@0.1.6':
-    resolution: {integrity: sha512-phYp+Yt7iFLMLF+N3g1FDzjGqJ1krWmi+dtOgxMLCjxFHU3W+/mMiVrHvVtnLsDJKlSn0IxlimhJWWb1XPBZCA==}
+  '@tessera/patterns@0.1.7':
+    resolution: {integrity: sha512-qU39wyW4j8Z/quiQHaNpWNO/wZRIVhEK70fxlohqnQl08OMY//FxdDBAEJTSmmiHrowUiNNgLlyZ/599qBtwEA==}
     peerDependencies:
       '@tanstack/react-query': ^5.0.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@tessera/themes@0.1.6':
-    resolution: {integrity: sha512-eLDVRe7qTsC5Ot1xEGCCXWirpAmwBUEShQw4bzjDcfqdvpg14MZrfSWVqTFSH7Al0eqv88KCYanHQg6AvA3WOg==}
+  '@tessera/themes@0.1.7':
+    resolution: {integrity: sha512-ScBwTW38W46Ee9hkG6EjQA3JoSCtPCWq8UBwwKBsK79A9642zTO06rxssniuvnBYgK06kRnveSdJm7o1rByTJg==}
 
-  '@tessera/tokens@0.1.6':
-    resolution: {integrity: sha512-ygHtqQI/4FrWIQWtvGhIK32dbZpuWE7EAddD2zK/yIzpZgIHL8g4C/CdMEedxPUotKz6rKs7KM02Lq8xEKniGg==}
+  '@tessera/tokens@0.1.7':
+    resolution: {integrity: sha512-I1lYwv63gol4ClL7kJVqKUcpUtxUb4C48Agai7t/ppHjWpL4g6PFMybCtrypNmJi4SAdHiDE7AhQnug5YBo4aw==}
 
-  '@tessera/ui@0.1.6':
-    resolution: {integrity: sha512-Y9iU53ooG2sbnq0XeDNTcD2pm/XXvMXv54GjW+ebRIh9JADy1n7Y0MStmjx9VdXcgSbkXnuja4PtKsV3tFo3lA==}
+  '@tessera/ui@0.1.7':
+    resolution: {integrity: sha512-xcGHzAgN2z5Ia7eaL1DqxTm1+gaSBn03RVIhsRPSUCtBZUe1Hq77rnjXkGwSXbaKw+TcKUMyACXeJvEeG13GVA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -3379,38 +3379,38 @@ snapshots:
 
   '@tanstack/virtual-core@3.17.11': {}
 
-  '@tessera/contracts@0.1.6':
+  '@tessera/contracts@0.1.7':
     dependencies:
       zod: 4.6.7
 
-  '@tessera/css@0.1.6':
+  '@tessera/css@0.1.7':
     dependencies:
-      '@tessera/tokens': 0.1.6
+      '@tessera/tokens': 0.1.7
 
-  '@tessera/marketing@0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tessera/marketing@0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@tessera/ui': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/ui': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-  '@tessera/mocks@0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tessera/mocks@0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@tessera/marketing': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@tessera/ui': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/marketing': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/ui': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-  '@tessera/next@0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tessera/next@0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@tessera/contracts': 0.1.6
-      '@tessera/marketing': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@tessera/ui': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/contracts': 0.1.7
+      '@tessera/marketing': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/ui': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -3418,26 +3418,26 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@tessera/patterns@0.1.6(@tanstack/react-query@5.104.2(react@19.3.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tessera/patterns@0.1.7(@tanstack/react-query@5.104.2(react@19.3.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@tanstack/react-query': 5.104.2(react@19.3.0)
       '@tanstack/react-table': 9.2.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@tessera/contracts': 0.1.6
-      '@tessera/marketing': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@tessera/ui': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/contracts': 0.1.7
+      '@tessera/marketing': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tessera/ui': 0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-  '@tessera/themes@0.1.6':
+  '@tessera/themes@0.1.7':
     dependencies:
-      '@tessera/tokens': 0.1.6
+      '@tessera/tokens': 0.1.7
 
-  '@tessera/tokens@0.1.6': {}
+  '@tessera/tokens@0.1.7': {}
 
-  '@tessera/ui@0.1.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tessera/ui@0.1.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@radix-ui/react-alert-dialog': 1.1.23(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@radix-ui/react-checkbox': 1.3.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -3453,9 +3453,9 @@ snapshots:
       '@radix-ui/react-toast': 1.2.23(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@radix-ui/react-tooltip': 1.2.16(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tanstack/react-virtual': 3.14.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@tessera/contracts': 0.1.6
-      '@tessera/css': 0.1.6
-      '@tessera/tokens': 0.1.6
+      '@tessera/contracts': 0.1.7
+      '@tessera/css': 0.1.7
+      '@tessera/tokens': 0.1.7
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:

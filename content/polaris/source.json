@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/umbra-me/axio-polaris",
+  "ref": "263687deca6bb8d8b3326c7da931a529017eaed0",
+  "commit": "263687deca6bb8d8b3326c7da931a529017eaed0",
+  "committed": "2026-11-11",
+  "files": {
+    "README.md": {
+      "from": "README.md",
+      "sha256": "6a298fda725903085e43f133fd2af06c9a59a78227a7f8c1996c6c1a993b9b0f"
+    },
+    "CHANGELOG.md": {
+      "from": "apps/macos/CHANGELOG.md",
+      "sha256": "c427e79745676bb008a987fa5a16c38f889320684b481a783602d48b085a42e5"
+    }
+  }
+}

@@ -70,6 +70,8 @@ products follow as the family. It has these routes:
 | `/products/polaris/licence` | The paid product's licence, delivery and refund terms |
 | `/docs`, `/docs/<page>` | The agent's documentation: the README its release was tagged with, a section to a page |
 | `/changelog`, `/changelog/feed.xml` | Every release of the agent with its notes, and the same as an Atom feed |
+| `/products/<product>/docs` | Each other product's README on one page: Capture, Analyst, Local, Polaris and Deck |
+| `/products/<product>/changelog` | Capture's, Analyst's and Polaris's releases; Capture and Analyst also have `feed.xml` |
 | `/download` | Every product's install route on one page |
 | `/about` | What the brand is, the rules, licensing, how the site is operated, who builds it |
 | `/legal/privacy`, `/legal/terms`, `/legal/security`, `/legal/licenses` | The legal pages, written for what the products actually do |
@@ -83,28 +85,48 @@ navigation.
 
 ## Docs and changelog
 
-The docs pages and the changelog are not written here. `content/axio/` holds
-copies of the agent's `README.md` and `CHANGELOG.md` as a release tagged
-them, with the tag, the commit and each file's digest in `source.json`.
-Tessera's product-docs pattern (`@tessera/patterns/product-docs`) does the
-rest: it places each `##` section of the README on a page, turns the
-README's own links into ones that work from this site, reads the releases
-out of the changelog and writes the feed. `src/lib/docs.ts` holds only what
-is this site's: which section goes on which page, and where a link leads.
-So the pages say what that release's documents say, which is the site's
-content rule kept by construction.
+The docs pages and the changelogs are not written here. `content/<product>/`
+holds copies of a product's `README.md` and changelog as a commit of its
+repository holds them. `source.json` beside them records the repository, the
+tag or commit, its date, and each file's path there and digest. Tessera's
+product-docs pattern (`@tessera/patterns/product-docs`) does the rest: it
+turns the README's own links into ones that work from this site, reads the
+releases out of the changelog and writes the feed. `src/lib/docs.ts` holds
+only what is this site's. So the pages say what those documents say, which
+is the site's content rule kept by construction.
 
-After an agent release, with `AXIO_VERSION` moved in `src/lib/products.ts`:
+The agent's README is long, so `DOC_PAGES` places each `##` section on a
+page under `/docs`. The other five products each get one page, at
+`/products/<product>/docs`, with the whole README on it. `FAMILY` in
+`src/lib/docs.ts` says which of them are open source. For an open product a
+link to a file leads to that file at the copied commit. Polaris and Deck are
+private, so a link into their repository becomes plain words.
+
+| Product | Copied at | Changelog |
+| --- | --- | --- |
+| Axio | the tag of `AXIO_VERSION` | `/changelog`, with a feed |
+| Capture | the tag of `CAPTURE_VERSION` | yes, with a feed |
+| Analyst | a commit of `main` | yes, with a feed |
+| Local | a commit of `main` | none: nothing of it is released |
+| Polaris | a commit of `main` | yes, read from `apps/macos/CHANGELOG.md`; no feed, because most entries carry no date |
+| Deck | a commit of `main` | none: it keeps no changelog file |
+
+After a release, with the product's version moved in `src/lib/products.ts`:
 
 ```sh
-node scripts/sync-docs.mjs <path to a checkout of umbra-me/axio> v<version>
+node scripts/sync-docs.mjs <path to a checkout of the product> <tag or commit> [product]
 ```
 
-`tests/docs.test.mjs` fails when the copies are not the recorded ones, when
-their tag is not the version the site advertises, and when the README has a
-section no page holds. A new section is placed in `DOC_PAGES`, and a new
-page gets a `page.tsx` under `src/app/docs/` with its own title and
-description.
+The product is `axio` unless named: `capture`, `analyst`, `local`, `polaris`
+or `deck`.
+
+`tests/docs.test.mjs` and `tests/docs-copies.test.mjs` fail when a copy is
+not the recorded one, when the agent's or Capture's tag is not the version
+the site advertises, when a changelog's newest release is not that version,
+when the agent's README has a section no page holds, when a family page's
+words are not its README's, and when a page links into a private
+repository. A new section of the agent's README is placed in `DOC_PAGES`,
+and a new page gets a `page.tsx` with its own title and description.
 
 ## Design
 

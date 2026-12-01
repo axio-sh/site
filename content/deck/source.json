@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/umbra-me/axio-deck",
+  "ref": "32e6aaca29c2cf973014390b08a23f279a73504b",
+  "commit": "32e6aaca29c2cf973014390b08a23f279a73504b",
+  "committed": "2026-11-11",
+  "files": {
+    "README.md": {
+      "from": "README.md",
+      "sha256": "6e120f91aa7112660dbba93449cdbcdac9b8e8fcade875f49a807ec7d993fbd6"
+    }
+  }
+}

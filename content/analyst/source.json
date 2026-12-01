@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/umbra-me/axio-analyst",
+  "ref": "55f91f32d419be8633a7f74d0aacc82ebf44b91f",
+  "commit": "55f91f32d419be8633a7f74d0aacc82ebf44b91f",
+  "committed": "2026-11-11",
+  "files": {
+    "README.md": {
+      "from": "README.md",
+      "sha256": "69019d6028bda2ee26c558faa5f56f977e142d4d6a9284af475850f372af88de"
+    },
+    "CHANGELOG.md": {
+      "from": "CHANGELOG.md",
+      "sha256": "65233d368868f0b04fd52fbe0ce13da0c8b491cfa4222950b6f327758ceb1520"
+    }
+  }
+}

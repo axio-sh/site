@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { DOCS, DOC_PAGES } from "@/lib/docs";
-import { PRODUCT_LIST, productHref } from "@/lib/products";
+import { FAMILY, PRODUCT_LIST, productHref } from "@/lib/products";
 import { NAV, SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: page.slug ? 0.6 : 0.8,
     })),
     { url: `${SITE}/changelog`, changeFrequency: "weekly", priority: 0.6 },
+    // Each other product's own README and changelog as pages.
+    ...FAMILY.flatMap((p) => [p.docs, ...(p.changelog ? [p.changelog] : [])]).map((path) => ({
+      url: `${SITE}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     { url: `${SITE}/download`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.5 },
     ...NAV.legal.map((item) => ({

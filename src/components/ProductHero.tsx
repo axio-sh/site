@@ -22,7 +22,23 @@ export default function ProductHero({ product, headline, lede, actions, visual, 
       title={headline}
       lede={lede}
       actions={actions}
-      facts={facts ?? [<b key="stack">{product.stack}</b>, product.platforms.join(" · "), product.license ?? "not yet distributed"]}
+      facts={
+        facts ?? [
+          <b key="stack">{product.stack}</b>,
+          product.platforms.join(" · "),
+          product.license ?? "not yet distributed",
+          // The product's own README and changelog, as pages here.
+          <span key="documents">
+            <a href={product.docs}>Docs</a>
+            {product.changelog ? (
+              <>
+                {" · "}
+                <a href={product.changelog}>Changelog</a>
+              </>
+            ) : null}
+          </span>,
+        ]
+      }
       visual={visual}
     />
   );
