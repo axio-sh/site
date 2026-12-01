@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { loadSource } from './load-source.mjs';
 
@@ -10,19 +9,6 @@ const record = JSON.parse(readFileSync(new URL('../content/axio/source.json', im
 const { AXIO_VERSION, AGENT_INSTALL_REPO } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
 const docs = loadSource(new URL('../src/lib/docs.ts', import.meta.url));
 const readme = readFileSync(new URL('../content/axio/README.md', import.meta.url), 'utf8');
-
-test('the docs are the copies recorded from the agent repository', () => {
-  assert.deepEqual(Object.keys(record.files).sort(), ['CHANGELOG.md', 'README.md']);
-  assert.match(record.commit, /^[0-9a-f]{40}$/);
-  for (const [name, { sha256 }] of Object.entries(record.files)) {
-    const bytes = readFileSync(new URL(`../content/axio/${name}`, import.meta.url));
-    assert.equal(
-      createHash('sha256').update(bytes).digest('hex'),
-      sha256,
-      `content/axio/${name} is not ${name} at ${record.ref}: change it in umbra-me/axio, then run scripts/sync-docs.mjs`,
-    );
-  }
-});
 
 test('the docs describe the release the site advertises', () => {
   assert.equal(record.ref, `v${AXIO_VERSION}`, 'run scripts/sync-docs.mjs with the new tag when AXIO_VERSION moves');

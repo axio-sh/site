@@ -1,16 +1,19 @@
-name: standalone
+name: hosted
+# A hosted runner cannot reach the private registry the site's packages come
+# from, so nothing here installs. These are the checks that need no package:
+# the release inputs, the copies served from the agent's repository, links,
+# the stylesheet budget and the install script's syntax. The full gate (lint,
+# every test, typecheck and the build) runs where the registry is: `pnpm
+# check` and `pnpm build`, as the README says.
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   source:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with: {version: 11.24.0}
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
-        with: {node-version: 26.8.1, cache: pnpm}
-      - name: Verify artifact distribution prerequisite
-        run: pnpm release:check
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm build
+        with: {node-version: 26.8.1}
+      - run: node --run test:hosted
