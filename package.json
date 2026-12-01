@@ -16,12 +16,12 @@
     "release:test": "node --test scripts/check-release-inputs.node-test.mjs"
   },
   "dependencies": {
-    "@tessera/marketing": "0.1.6",
-    "@tessera/mocks": "0.1.6",
-    "@tessera/next": "0.1.6",
-    "@tessera/patterns": "0.1.6",
-    "@tessera/themes": "0.1.6",
-    "@tessera/ui": "0.1.6",
+    "@tessera/marketing": "0.1.7",
+    "@tessera/mocks": "0.1.7",
+    "@tessera/next": "0.1.7",
+    "@tessera/patterns": "0.1.7",
+    "@tessera/themes": "0.1.7",
+    "@tessera/ui": "0.1.7",
     "geist": "^1.7.2",
     "next": "16.4.6",
     "react": "19.3.0",

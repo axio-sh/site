@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/umbra-me/axio-capture",
+  "ref": "v0.1.0",
+  "commit": "4180fa2b4aae0f9d2dda1d25e479331a8371c94b",
+  "committed": "2026-09-02",
+  "files": {
+    "README.md": {
+      "from": "README.md",
+      "sha256": "8e65cf5540f530005014861b18f0969ea6b3ee880a7fdd240d5459691bf8f318"
+    },
+    "CHANGELOG.md": {
+      "from": "CHANGELOG.md",
+      "sha256": "7423ee92fd484c2e2bc274d7ca4cbc410daba9fe62320c12f65abae68418fce7"
+    }
+  }
+}

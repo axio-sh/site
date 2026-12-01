@@ -43,6 +43,10 @@ export interface Product {
   color: string;
   /** What leaves the machine, for the privacy policy and the product page. */
   network: string;
+  /** Its documentation on this site, drawn from its own README. */
+  docs: string;
+  /** Its release notes on this site, when its repository keeps a changelog with a release in it. */
+  changelog?: string;
 }
 
 export const AXIO_VERSION = "0.8.0";
@@ -82,6 +86,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     color: "var(--ts-product-agent)",
     network:
       "Sends your conversation and what its tools read to the model provider you chose, and calls the MCP servers and web addresses a turn uses. It contacts GitHub only when you run its update.",
+    docs: "/docs",
+    changelog: "/changelog",
   },
   capture: {
     id: "capture",
@@ -105,6 +111,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     color: "var(--ts-product-capture)",
     network:
       "Captures stay on your machine. Its only outbound request is the update check against GitHub Releases.",
+    docs: "/products/capture/docs",
+    changelog: "/products/capture/changelog",
   },
   analyst: {
     id: "analyst",
@@ -128,6 +136,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     color: "var(--ts-product-analyst)",
     network:
       "Sends the snapshot you previewed through the provider CLI you selected. Never reads that CLI's credentials.",
+    docs: "/products/analyst/docs",
+    changelog: "/products/analyst/changelog",
   },
   local: {
     id: "local", name: "Axio Local", short: "Local",
@@ -139,6 +149,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     features: ["Five supported coding agents", "Separate orchestrator and worker models", "Isolated agent configuration", "Configuration snapshots and verified recovery"],
     color: "var(--ts-product-local)",
     network: "Connects to the model server you configure. Launched agents retain their own network behaviour and tool permissions; configuration isolation is not a network sandbox.",
+    docs: "/products/local/docs",
   },
   deck: {
     id: "deck",
@@ -161,6 +172,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     ],
     color: "var(--ts-product-deck)",
     network: "Makes no network requests of its own.",
+    docs: "/products/deck/docs",
   },
   polaris: {
     id: "polaris",
@@ -184,6 +196,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     color: "var(--ts-product-polaris)",
     network:
       "Core utility and focus state stays local. Requested online features, licensing and update checks use the network; the current Chromium companion stores its rules and usage only in the browser.",
+    docs: "/products/polaris/docs",
+    changelog: "/products/polaris/changelog",
   },
 };
 

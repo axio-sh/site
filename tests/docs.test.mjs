@@ -6,7 +6,7 @@ import { loadSource } from './load-source.mjs';
 // The docs pages and the changelog are drawn from copies of the agent's
 // README and CHANGELOG, as the advertised release tagged them.
 const record = JSON.parse(readFileSync(new URL('../content/axio/source.json', import.meta.url), 'utf8'));
-const { AXIO_VERSION, AGENT_INSTALL_REPO } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
+const { AXIO_VERSION, AGENT_INSTALL_REPO, CAPTURE_VERSION, ANALYST_VERSION, POLARIS_VERSION, PRODUCT_LIST } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
 const docs = loadSource(new URL('../src/lib/docs.ts', import.meta.url));
 
 test('the docs describe the release the site advertises', () => {
@@ -87,4 +87,66 @@ test('the site links the docs and the changelog', () => {
   const sitemap = readFileSync(new URL('../src/app/sitemap.ts', import.meta.url), 'utf8');
   assert.match(sitemap, /DOC_PAGES/);
   assert.match(sitemap, /\/changelog/);
+});
+
+// ---- The rest of the family: one page of docs each, release notes where there are releases.
+
+const family = Object.entries(docs.FAMILY_DOCS);
+const linksIn = (markdown) => [...markdown.matchAll(/\]\(([^)\s]+)\)/g)].map((match) => match[1]);
+// What a document says, apart from where its links lead and how its lines are spaced.
+const words = (markdown) => markdown.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+
+test('every product names where its docs are, and its changelog when it has releases', () => {
+  for (const product of PRODUCT_LIST) {
+    for (const path of [product.docs, product.changelog].filter(Boolean)) {
+      const file = new URL(`../src/app${path}/page.tsx`, import.meta.url);
+      assert.ok(existsSync(file), `${product.id}: no page at ${path}`);
+      assert.match(readFileSync(file, 'utf8'), new RegExp(`canonical: "${path}"`), path);
+    }
+  }
+  for (const [id, product] of family) {
+    const listed = PRODUCT_LIST.find((p) => p.id === id);
+    assert.equal(listed.docs, `/products/${id}/docs`);
+    assert.equal(Boolean(listed.changelog), product.releases.length > 0, `${id}: a changelog page needs releases, and releases need a page`);
+  }
+});
+
+test('a family page says what the product\u2019s README says, only its links changed', () => {
+  for (const [id, product] of family) {
+    const readme = readFileSync(new URL(`../content/${id}/README.md`, import.meta.url), 'utf8').replace(/^\s*# .*\n/, '');
+    assert.equal(words(product.page), words(readme), `${id}: the page's words are not the README's`);
+    assert.ok(product.contents.length > 1, `${id}: no sections to list`);
+  }
+});
+
+test('a family page links only where a visitor can go', () => {
+  for (const [id, product] of family) {
+    for (const href of [...linksIn(product.page), ...product.releases.flatMap((release) => linksIn(release.source))]) {
+      assert.match(href, /^(https:\/\/|\/|#|mailto:)/, `${id}: ${href}`);
+      assert.doesNotMatch(href, docs.PRIVATE_REPO, `${id}: ${href} is a repository a visitor cannot open`);
+      // A product whose own repository is private links none of its files.
+      if (!product.open) assert.ok(!href.startsWith(product.repo), `${id}: ${href}`);
+    }
+  }
+});
+
+test('the family\u2019s documents are the ones for the versions the site advertises', () => {
+  assert.equal(docs.FAMILY_DOCS.capture.ref, `v${CAPTURE_VERSION}`);
+  assert.equal(docs.FAMILY_DOCS.capture.releases[0].version, CAPTURE_VERSION);
+  assert.equal(docs.FAMILY_DOCS.analyst.releases[0].version, ANALYST_VERSION);
+  // Polaris heads a release with its version and build, and has no dates.
+  assert.ok(docs.FAMILY_DOCS.polaris.releases[0].label.startsWith(`${POLARIS_VERSION} (`));
+  assert.equal(new Set(docs.FAMILY_DOCS.polaris.releases.map((release) => release.version)).size, docs.FAMILY_DOCS.polaris.releases.length, 'two releases share an address');
+});
+
+test('a product has a feed when its newest release has a date', () => {
+  for (const [id, product] of family) {
+    const feedRoute = existsSync(new URL(`../src/app/products/${id}/changelog/feed.xml/route.ts`, import.meta.url));
+    assert.equal(feedRoute, Boolean(product.feed), `${id}: the feed route and the feed disagree`);
+    if (!product.feed) continue;
+    const xml = product.feed('https://axio.sh', id);
+    assert.equal(xml.match(/<entry>/g).length, product.releases.filter((release) => release.date).length);
+    assert.match(xml, new RegExp(`<id>https://axio\\.sh/products/${id}/changelog</id>`));
+  }
+  assert.deepEqual(family.filter(([, product]) => product.feed).map(([id]) => id), ['capture', 'analyst']);
 });

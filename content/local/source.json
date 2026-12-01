@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/umbra-me/axio-local",
+  "ref": "0287b110dd4edbb2cfefede876a1a41a815da9e6",
+  "commit": "0287b110dd4edbb2cfefede876a1a41a815da9e6",
+  "committed": "2026-11-11",
+  "files": {
+    "README.md": {
+      "from": "README.md",
+      "sha256": "b9db71489dd54cdc7ccc5bdda7799c3bab45115ed4ef6521ff2ea7e78a7e5bfb"
+    }
+  }
+}

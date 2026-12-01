@@ -10,17 +10,17 @@ overrides:
   sharp: 0.35.5
   source-map-js: 1.2.2
   next: 16.4.6
-  '@tessera/token-build': 0.1.6
-  '@tessera/tokens': 0.1.6
-  '@tessera/contracts': 0.1.6
-  '@tessera/css': 0.1.6
-  '@tessera/themes': 0.1.6
-  '@tessera/ui': 0.1.6
-  '@tessera/marketing': 0.1.6
-  '@tessera/patterns': 0.1.6
-  '@tessera/shells': 0.1.6
-  '@tessera/mocks': 0.1.6
-  '@tessera/next': 0.1.6
+  '@tessera/token-build': 0.1.7
+  '@tessera/tokens': 0.1.7
+  '@tessera/contracts': 0.1.7
+  '@tessera/css': 0.1.7
+  '@tessera/themes': 0.1.7
+  '@tessera/ui': 0.1.7
+  '@tessera/marketing': 0.1.7
+  '@tessera/patterns': 0.1.7
+  '@tessera/shells': 0.1.7
+  '@tessera/mocks': 0.1.7
+  '@tessera/next': 0.1.7
 allowBuilds:
   esbuild: true
   sharp: true
@@ -36,17 +36,17 @@ minimumReleaseAgeExclude:
 - '@kian/db@0.1.2'
 - '@kian/ui@0.1.2'
 - '@kian/utils@0.1.2'
-- '@tessera/contracts@0.1.6'
-- '@tessera/css@0.1.6'
-- '@tessera/marketing@0.1.6'
-- '@tessera/mocks@0.1.6'
-- '@tessera/next@0.1.6'
-- '@tessera/patterns@0.1.6'
-- '@tessera/shells@0.1.6'
-- '@tessera/themes@0.1.6'
-- '@tessera/token-build@0.1.6'
-- '@tessera/tokens@0.1.6'
-- '@tessera/ui@0.1.6'
+- '@tessera/contracts@0.1.7'
+- '@tessera/css@0.1.7'
+- '@tessera/marketing@0.1.7'
+- '@tessera/mocks@0.1.7'
+- '@tessera/next@0.1.7'
+- '@tessera/patterns@0.1.7'
+- '@tessera/shells@0.1.7'
+- '@tessera/themes@0.1.7'
+- '@tessera/token-build@0.1.7'
+- '@tessera/tokens@0.1.7'
+- '@tessera/ui@0.1.7'
 - '@umbra/admin-client@0.1.2'
 - '@umbra/api-client@0.1.2'
 - '@umbra/auth-client@0.1.2'
