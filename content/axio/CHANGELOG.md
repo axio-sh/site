@@ -7,6 +7,38 @@ requests in `umbra-me/axio`. Versions follow
 
 ## Unreleased
 
+## [0.9.0] - 2026-12-01
+
+### Changed
+
+- A first run with no one signed in offers every way to sign in: a ChatGPT
+  subscription, an Anthropic, OpenAI or OpenRouter key, or another
+  endpoint, and then that provider's models. Before, it asked for an
+  Anthropic key and ended when none was given, so there was no way to
+  reach `/login chatgpt`. Leaving the list still gets a prompt (#136).
+
+### Added
+
+- `axio acp`: the answer to `_axio/options` lists the providers that have
+  a credential in `_meta.axio.signedIn`, so a client can tell that no one
+  is signed in before a first prompt fails (#136).
+- `examples/workflows/review.yml`, a GitHub Actions workflow that reviews a
+  pull request with `axio -p --output-format json` and posts the answer as
+  a comment (#135).
+- A session on OpenRouter shows what it cost, on any model: OpenRouter
+  says what each reply cost, and axio adds those up. Before, only Claude
+  models through Anthropic had a price, and the rest showed tokens (#134).
+- `examples/plugins/review`, a second plugin to copy from: a `/review`
+  command, a `commit-message` skill and a `tester` sub-agent role (#133).
+- `axio export` prints a saved session as Markdown, to read or to pass on:
+  what was said, and each tool call as one line. A call's input and output
+  are added only with `--full`, because they hold whatever the tool saw
+  (#132).
+- `axio -p --output-format json` prints the turn as one JSON object for a
+  script: the answer, the model, the session, token counts, what it cost
+  and the calls refused for want of a permission. `stream-json` prints a
+  line for each step first. A failed turn ends with an `error` object (#131).
+
 ## [0.8.0] - 2026-11-29
 
 ### Changed

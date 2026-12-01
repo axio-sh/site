@@ -29,12 +29,14 @@ with cargo. With Homebrew, upgrade with `brew upgrade axio` rather than
 ```sh
 ./install.sh               # from a checkout: axio, ax, axio-full, axio-min
 cargo install --git https://github.com/umbra-me/axio --locked   # just axio
-axio                      # interactive; asks for a key on first run
+axio                      # interactive; offers every way to sign in on first run
 axio auth set anthropic   # or set or change it here, or export ANTHROPIC_API_KEY
 axio -p "explain src/"    # one answer, then exit
 git diff | axio -p "review this"
+axio -p --output-format json "list the TODOs"   # the answer as JSON, for a script
 axio -c                   # continue the last session in this directory
 axio -r                   # pick one of this directory's recent sessions
+axio export -o session.md # the last session here as Markdown, to read or pass on
 axio update               # install the latest release (--check only looks)
 axio app                  # open the desktop app (macOS; in development, no download yet)
 ```
@@ -69,10 +71,41 @@ read-only sub-agents are held to read-only by permission rules instead.
   `CLAUDE.md`) from the filesystem root down to the working directory.
 - **Sessions**: append-only JSONL under `~/.axio/agent/sessions/`, grouped by
   directory. `-c` continues the latest; `-s <file>` opens one.
+  `axio export` prints a session as Markdown: what you and the agent said,
+  and each tool call as one line. What came before a compaction is kept,
+  and what a rewind took back is left out. It is the latest session in the
+  directory unless `-s` names one, and `-o <file>` writes it to a file.
+  A call's input and output are left out, because they hold whatever the
+  tool saw, secrets included; `--full` adds them.
 - **Compaction**: at 85% of the model's context window, the conversation is
   replaced by your recent requests (about 20k tokens, verbatim) and a summary
   of everything else. `/compact` does it on
   demand; `AXIO_CONTEXT_WINDOW` and `AXIO_COMPACT_AT` override the numbers.
+
+## In scripts
+
+`axio -p` prints the answer as text. `--output-format json` prints one
+object when the turn ends instead, and `--output-format stream-json` prints
+a line for each step first: `start`, then `text` as the answer streams,
+`tool` and `tool_end` around each call, `notice`, and the same last object.
+
+```json
+{"type": "result", "text": "…", "model": "anthropic/claude-opus-5-5",
+ "session": "/…/sessions/…jsonl", "refused": [],
+ "usage": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+ "spend": {"usd": 0.0, "unpricedTokens": 0, "onPlan": false}}
+```
+
+A turn that fails ends with `"type": "error"` and a `message` in place of
+`text`, and axio exits with a failure. `refused` lists the calls that
+needed a permission no one was there to give, each with its `name`, `input`
+and `reason`, so a script can tell an answer from one that was held back.
+`session` is null with `--no-session`. A mistake before the turn starts,
+such as an unknown option, is still a message on stderr.
+
+[`examples/workflows/review.yml`](examples/workflows/review.yml) is a GitHub
+Actions workflow built on this: it installs axio, reviews a pull request's
+diff and posts the answer as a comment.
 
 ## Profiles and modules
 
@@ -283,6 +316,8 @@ a folder in `~/.axio/agent/plugins/` (or a trusted project's
 `.axio/plugins/`) with `hooks/hooks.json`, in the Claude Code plugin layout.
 [`examples/plugins/guard`](examples/plugins/guard) blocks destructive commands
 and asks before `git push`.
+[`examples/plugins/review`](examples/plugins/review) shows the other parts
+of a plugin: a command, a skill and a sub-agent role.
 
 ```sh
 axio plugin install ./examples/plugins/guard     # a folder
@@ -404,8 +439,10 @@ Commands:
 - A dim status line under the prompt shows the model, how full the context
   is and what the session has cost so far: an estimate from each reply's
   token counts and the published prices of Claude models (fast mode, cache
-  reads and writes, side jobs and sub-agents included). A ChatGPT sign-in
-  shows "ChatGPT plan"; models without a known price show their tokens.
+  reads and writes, side jobs and sub-agents included). On OpenRouter it
+  is what OpenRouter says each reply cost, whichever model answered. A
+  ChatGPT sign-in shows "ChatGPT plan"; models without a known price show
+  their tokens.
   `/status` repeats it.
 - The line after each turn shows the output speed (output tokens a second,
   timed from each reply's first token to its end) and the wait for the first
@@ -466,7 +503,11 @@ before, in a terminal, or when the client starts `axio acp --trust`;
   with a `cwd` answers with the `configOptions` a new session there would
   start with, once the model list is in. Nothing starts for it: no session
   file, MCP server or sandbox. Clients use it to offer the options before
-  the first prompt.
+  the first prompt. Its `_meta.axio.signedIn` lists the providers that have
+  a credential, the session's own among them when it was set up through
+  the environment; when it is empty a first prompt would fail, and a client
+  can open axio in a terminal, where the first run offers every way to
+  sign in.
 - Write and Edit show a diff of the whole file; TodoWrite becomes the client's
   plan; `/compact`, your commands and skills appear as slash commands.
 - An Agent call stays open while its sub-agent works: an update names the
@@ -530,6 +571,11 @@ matters.
 
 Axio started as a Rust CLI agent in 2026. This repository is a fresh start on
 that idea; the desktop app that grew out of it is Axio Atrium.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says what axio turns down, how to run
+the checks and what a change needs.
 
 ## Licence
 

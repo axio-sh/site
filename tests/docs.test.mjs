@@ -65,8 +65,14 @@ test('the changelog lists each release, newest first, with its pull requests lin
   assert.equal(versions.at(-1), '0.1.0');
   for (const release of docs.RELEASES) assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(docs.DOCS_UPDATED, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
-  const latest = docs.RELEASES[0];
-  assert.match(latest.source, /\[#127\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/127\)/);
+  // Every pull request a release names is a link to it, in every release.
+  for (const release of docs.RELEASES) {
+    assert.doesNotMatch(release.source, /(?<!\[)#\d+\b(?!\]\()/, `${release.version} names a pull request without linking it`);
+    for (const [, shown, linked] of release.source.matchAll(/\[#(\d+)\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/(\d+)\)/g)) {
+      assert.equal(shown, linked, `${release.version}: #${shown} links pull request ${linked}`);
+    }
+  }
+  assert.match(docs.RELEASES[0].source, /\[#\d+\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/\d+\)/);
   assert.doesNotMatch(docs.RELEASES.map((r) => r.source).join('\n'), /^## /m);
 });
 
