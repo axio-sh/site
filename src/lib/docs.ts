@@ -33,6 +33,7 @@ export const DOCS_VERSION = record.ref.replace(/^v/, "");
 export const DOC_PAGES: ProductDocsPageSpec[] = [
   { slug: "", title: "Getting started", summary: "Install axio and run it for the first time.", sections: [] },
   { slug: "what-it-does", title: "What it does", summary: "The four tools, the model providers, sign-in, context files, sessions and compaction.", sections: ["What it does"] },
+  { slug: "scripts", title: "In scripts", summary: "The answer as JSON for a script, one object or a line for each step, and a workflow that reviews a pull request.", sections: ["In scripts"] },
   { slug: "profiles", title: "Profiles and modules", summary: "The three built-in profiles, the modules each one adds, and how to write your own.", sections: ["Profiles and modules"] },
   { slug: "permissions", title: "Permissions", summary: "What axio asks before it does, the four permission modes, and allow and deny rules.", sections: ["Permissions"] },
   { slug: "sub-agents", title: "Sub-agents", summary: "How the Agent tool hands work to separate small processes, and how to write a role.", sections: ["Sub-agents"] },
@@ -43,7 +44,7 @@ export const DOC_PAGES: ProductDocsPageSpec[] = [
   { slug: "keys", title: "Keys and commands", summary: "Every key and slash command in the terminal session.", sections: ["Keys"] },
   { slug: "editors", title: "Editors and clients (ACP)", summary: "Running axio as the agent of an editor or another client over the Agent Client Protocol.", sections: ["Editors and Axio Atrium (ACP)"] },
   { slug: "security", title: "Security and privacy", summary: "What leaves your machine, what stays on it, what can run, and what axio leaves out.", sections: ["Security and privacy", "What it leaves out"] },
-  { slug: "dependencies", title: "Dependencies and licence", summary: "The three crates axio is built on, and the licence it ships under.", sections: ["Dependencies", "Licence"] },
+  { slug: "dependencies", title: "Dependencies and licence", summary: "The three crates axio is built on, where to read how to contribute, and the licence it ships under.", sections: ["Dependencies", "Contributing", "Licence"] },
 ];
 
 /** The agent's documentation: its pages, their Markdown and where its links lead. */
