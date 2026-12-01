@@ -22,9 +22,14 @@ export const ORG = "https://github.com/umbra-me";
 const AGENT_REPO = AGENT_INSTALL_REPO;
 export const UMBRA = environmentUrl("https://umbra.me");
 
-/** The company behind the brand, as the legal pages state it. */
+/**
+ * Umbra is the brand. Umbral is the registered business that operates it, and
+ * the legal pages name that business once.
+ */
 export const COMPANY = {
   name: "Umbra",
+  operator: "Umbral",
+  operatorLocation: "Perth, Western Australia",
   description: "an independent product studio",
   location: "Australia",
   jurisdiction: "Victoria, Australia",
@@ -38,7 +43,7 @@ export const CONTACT = {
 };
 
 /** Default visible legal date; pages with newer policy text override it. */
-export const LEGAL_UPDATED = "29 November 2026";
+export const LEGAL_UPDATED = "2 December 2026";
 
 export const NAV = {
   main: [
