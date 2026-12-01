@@ -6,8 +6,9 @@ import type { Metadata } from "next";
 import HeroTranscript from "@/components/HeroTranscript";
 import { IconArrowUpRight } from "@/components/Icons";
 import ProductHero from "@/components/ProductHero";
-import Surface from "@/components/Surface";
+import AppShot from "@/components/AppShot";
 import { WAYS } from "@/content/ways";
+import { APP_POINTS, APP_SHOTS } from "@/lib/app";
 import { AGENT_INSTALL_REPO, AXIO_RELEASE, AXIO_VERSION, PRODUCTS } from "@/lib/products";
 import { SOCIAL_IMAGE } from "@/lib/site";
 
@@ -153,28 +154,17 @@ $ axio -r            «pick a recent one»
                 It is being built and cannot be downloaded yet.
               </p>
               <ul>
-                <li>
-                  Threads side by side, each in its project’s folder or a Git
-                  worktree of its own, with the ones that need you standing
-                  out.
-                </li>
-                <li>
-                  Approvals show the change or the command they are about.
-                  Each turn leaves a checkpoint of the files, with a diff and
-                  a way back.
-                </li>
-                <li>
-                  A terminal beside each thread, and a Git panel that commits
-                  the files you pick, pushes and opens a pull request with
-                  your own GitHub command-line tool.
-                </li>
-                <li>
-                  Everything stays on your machine: one local database, and a
-                  server that listens on loopback only.
-                </li>
+                {APP_POINTS.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
               </ul>
+              <div className="ts-split-hero__actions">
+                <Button asChild size="lg" variant="secondary">
+                  <a href="/app">More about the app</a>
+                </Button>
+              </div>
             </div>
-            <Surface />
+            <AppShot shot={APP_SHOTS.question} />
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: SITE, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE}/products`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE}/app`, changeFrequency: "monthly", priority: 0.8 },
     ...PRODUCT_LIST.map((p) => ({
       url: `${SITE}${productHref(p.id)}`,
       changeFrequency: "weekly" as const,
