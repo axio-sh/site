@@ -67,6 +67,7 @@ products follow as the family. It has these routes:
 | `/` | The landing page: the hero with the agent's approval prompt, the three ways in, the desktop app in development, the other five products as a rail, Polaris's film, the network table, the rules ledger, and the Umbra attribution |
 | `/products` | The product index and a status table |
 | `/products/agent`, `/products/capture`, `/products/analyst`, `/products/deck`, `/products/local`, `/products/polaris` | One page per product: drawn interface, behaviours, verification ledger, install, download or private-development status |
+| `/app` | The desktop app: what it does and where it stands, with pictures of the app itself. In development, no download |
 | `/products/polaris/licence` | The paid product's licence, delivery and refund terms |
 | `/docs`, `/docs/<page>` | The agent's documentation: the README its release was tagged with, a section to a page |
 | `/changelog`, `/changelog/feed.xml` | Every release of the agent with its notes, and the same as an Atom feed |
@@ -176,9 +177,23 @@ Mono carries labels, artifacts and anything a product actually prints. Both are
 self-hosted through `next/font`; the page makes no external request. The
 earlier site set its headline in Geist Mono, and it paid for it in characters.
 
-**Product visuals.** The agent's desktop app, Capture, Analyst and Deck use
-responsive drawn interfaces (`Surface.tsx` and their `*Mock.tsx` components).
-The app is drawn because it is in development and has no released interface. These illustrations
+**Product visuals.** The desktop app is shown in pictures of the app itself
+(`AppShot.tsx`, `src/lib/app.ts`), each with words for someone who cannot see
+it and a caption. They are taken from the app's demo, where a test agent plays
+a written session on a throwaway project, so no model is called and nothing
+of anyone's is in them; the app page says so. To take them again, at a clean
+checkout of `umbra-me/axio-desktop`:
+
+```sh
+node scripts/shots.mjs <folder>                              # in the app's checkout
+node scripts/app-shots.mjs <folder> <path to that checkout>  # here; needs cwebp
+```
+
+`src/content/app-shots.json` records the commit and each picture's digest,
+and `tests/app.test.mjs` fails when a picture is not the recorded one.
+
+Capture, Analyst and Deck use responsive drawn interfaces (their `*Mock.tsx`
+components). These illustrations
 are `aria-hidden`, their labels are spans rather than headings, and their facts
 are stated in adjacent text. Polaris uses four real-app demos in the site's
 `.film` frame (`PolarisVideo.tsx`): separate landscape and portrait edits,

@@ -5,8 +5,9 @@ import ApprovalTranscript from "@/components/ApprovalTranscript";
 import NetworkTable from "@/components/NetworkTable";
 import PolarisVideo from "@/components/PolarisVideo";
 import ProductRail from "@/components/ProductRail";
-import Surface from "@/components/Surface";
+import AppShot from "@/components/AppShot";
 import { WAYS } from "@/content/ways";
+import { APP_SHOTS } from "@/lib/app";
 import { FAMILY, PRODUCTS } from "@/lib/products";
 import { UMBRA } from "@/lib/site";
 
@@ -131,8 +132,8 @@ export default function Page() {
               </ul>
               <div className="ts-split-hero__actions">
                 <Button asChild size="lg" variant="primary" tone="product">
-<a href="/products/agent">
-                  About Axio
+<a href="/app">
+                  See the app
                 </a>
 </Button>
                 <Button asChild size="lg" variant="secondary">
@@ -142,7 +143,7 @@ export default function Page() {
 </Button>
               </div>
             </div>
-            <Surface />
+            <AppShot shot={APP_SHOTS.question} />
           </div>
         </div>
       </section>
