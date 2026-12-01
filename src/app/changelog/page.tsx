@@ -1,7 +1,5 @@
-import { Markdown } from "@tessera/marketing";
-import { LegalDocument } from "@tessera/patterns";
+import { ReleaseNotes } from "@tessera/patterns/product-docs";
 import type { Metadata } from "next";
-import { docLink } from "@/components/DocPage";
 import { DOCS_REPO, RELEASES } from "@/lib/docs";
 import { SOCIAL_IMAGE } from "@/lib/site";
 
@@ -26,12 +24,11 @@ export const metadata: Metadata = {
   },
 };
 
-// The agent's own CHANGELOG, a release to a section. Each release's heading
-// is written here; its notes are the changelog's words.
+// The agent's own CHANGELOG, a release to a section, in Tessera's frame.
 export default function ChangelogPage() {
   return (
     <div className="ts-container" data-width="narrow">
-      <LegalDocument
+      <ReleaseNotes
         title="Changelog"
         summary={
           <>
@@ -40,18 +37,8 @@ export default function ChangelogPage() {
             releases in a feed reader, use <a href="/changelog/feed.xml">the feed</a>.
           </>
         }
-        updated={RELEASES[0].shown}
-        contents={RELEASES.map((release) => ({ id: `v${release.version}`, label: `${release.version} · ${release.shown}` }))}
-      >
-        {RELEASES.map((release) => (
-          <section key={release.version} aria-labelledby={`v${release.version}`}>
-            <h2 id={`v${release.version}`}>
-              {release.version} <small>· {release.shown}</small>
-            </h2>
-            <Markdown source={release.source} renderLink={docLink} />
-          </section>
-        ))}
-      </LegalDocument>
+        releases={RELEASES}
+      />
     </div>
   );
 }

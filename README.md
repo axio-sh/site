@@ -86,10 +86,13 @@ navigation.
 The docs pages and the changelog are not written here. `content/axio/` holds
 copies of the agent's `README.md` and `CHANGELOG.md` as a release tagged
 them, with the tag, the commit and each file's digest in `source.json`.
-`src/lib/docs.ts` places each `##` section of the README on a page, turns
-the README's own links into ones that work from this site, and reads the
-releases out of the changelog. So the pages say what that release's
-documents say, which is the site's content rule kept by construction.
+Tessera's product-docs pattern (`@tessera/patterns/product-docs`) does the
+rest: it places each `##` section of the README on a page, turns the
+README's own links into ones that work from this site, reads the releases
+out of the changelog and writes the feed. `src/lib/docs.ts` holds only what
+is this site's: which section goes on which page, and where a link leads.
+So the pages say what that release's documents say, which is the site's
+content rule kept by construction.
 
 After an agent release, with `AXIO_VERSION` moved in `src/lib/products.ts`:
 

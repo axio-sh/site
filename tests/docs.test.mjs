@@ -8,7 +8,6 @@ import { loadSource } from './load-source.mjs';
 const record = JSON.parse(readFileSync(new URL('../content/axio/source.json', import.meta.url), 'utf8'));
 const { AXIO_VERSION, AGENT_INSTALL_REPO } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
 const docs = loadSource(new URL('../src/lib/docs.ts', import.meta.url));
-const readme = readFileSync(new URL('../content/axio/README.md', import.meta.url), 'utf8');
 
 test('the docs describe the release the site advertises', () => {
   assert.equal(record.ref, `v${AXIO_VERSION}`, 'run scripts/sync-docs.mjs with the new tag when AXIO_VERSION moves');
@@ -17,9 +16,10 @@ test('the docs describe the release the site advertises', () => {
 });
 
 test('every section of the README is on exactly one docs page', () => {
-  const headings = [...readme.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(docs.DOCS.unplaced, [], 'place a new README section on a page in src/lib/docs.ts');
+  assert.deepEqual(docs.DOCS.missing, [], 'a page names a section the README does not have');
   const placed = docs.DOC_PAGES.flatMap((page) => page.sections);
-  assert.deepEqual(placed.toSorted(), headings.toSorted(), 'place a new README section on a page in src/lib/docs.ts');
+  assert.equal(new Set(placed).size, placed.length, 'a section is on two pages');
   assert.equal(new Set(docs.DOC_PAGES.map((page) => page.slug)).size, docs.DOC_PAGES.length);
 });
 
@@ -28,45 +28,43 @@ test('every docs page has a route with its own address', () => {
     const file = new URL(`../src/app/docs/${page.slug ? `${page.slug}/` : ''}page.tsx`, import.meta.url);
     assert.ok(existsSync(file), `no page for /docs/${page.slug}`);
     const source = readFileSync(file, 'utf8');
-    assert.match(source, new RegExp(`canonical: "${docs.docHref(page.slug)}"`), page.slug);
-    assert.ok(docs.docSource(page.slug).trim().length > 0, `${page.slug} is empty`);
+    assert.match(source, new RegExp(`canonical: "${docs.DOCS.href(page.slug)}"`), page.slug);
+    assert.ok(docs.DOCS.source(page.slug).trim().length > 0, `${page.slug} is empty`);
   }
 });
 
 test('a page holds its sections and nothing from the next one', () => {
-  const permissions = docs.docSource('permissions');
+  const permissions = docs.DOCS.source('permissions');
   assert.match(permissions, /axio asks before it runs a command/);
   assert.doesNotMatch(permissions, /^## /m, 'a page of one section drops its heading: the page title carries it');
   assert.doesNotMatch(permissions, /The `Agent` tool hands/);
-  const security = docs.docSource('security');
+  const security = docs.DOCS.source('security');
   assert.match(security, /^## Security and privacy$/m);
   assert.match(security, /^## What it leaves out$/m);
 });
 
 test('links in the README lead somewhere on the site or in the repository', () => {
-  assert.equal(docs.resolveLink('#permissions'), '/docs/permissions');
-  assert.equal(docs.resolveLink('#what-it-leaves-out'), '/docs/security#what-it-leaves-out');
-  assert.equal(docs.resolveLink('CHANGELOG.md'), '/changelog');
-  assert.equal(docs.resolveLink('SECURITY.md'), `${AGENT_INSTALL_REPO}/blob/${record.ref}/SECURITY.md`);
-  assert.equal(docs.resolveLink('https://agentclientprotocol.com'), 'https://agentclientprotocol.com');
+  assert.equal(docs.DOCS.resolveLink('#permissions'), '/docs/permissions');
+  assert.equal(docs.DOCS.resolveLink('#what-it-leaves-out'), '/docs/security#what-it-leaves-out');
+  assert.equal(docs.DOCS.resolveLink('CHANGELOG.md'), '/changelog');
+  assert.equal(docs.DOCS.resolveLink('SECURITY.md'), `${AGENT_INSTALL_REPO}/blob/${record.ref}/SECURITY.md`);
+  assert.equal(docs.DOCS.resolveLink('https://agentclientprotocol.com'), 'https://agentclientprotocol.com');
   // Every link the pages render is absolute or on this site.
   for (const page of docs.DOC_PAGES) {
-    for (const [, href] of docs.docSource(page.slug).matchAll(/\]\(([^)\s]+)\)/g)) {
+    for (const [, href] of docs.DOCS.source(page.slug).matchAll(/\]\(([^)\s]+)\)/g)) {
       assert.match(href, /^(https:\/\/|\/)/, `${page.slug}: ${href}`);
     }
   }
   // A fenced example is left as it was written.
-  assert.match(docs.docSource('permissions'), /"Bash\(cargo test:\*\)"/);
+  assert.match(docs.DOCS.source('permissions'), /"Bash\(cargo test:\*\)"/);
 });
 
 test('the changelog lists each release, newest first, with its pull requests linked', () => {
   const versions = docs.RELEASES.map((release) => release.version);
   assert.ok(versions.length >= 9, `only ${versions.length} releases`);
   assert.equal(versions.at(-1), '0.1.0');
-  for (const release of docs.RELEASES) {
-    assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(release.shown, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
-  }
+  for (const release of docs.RELEASES) assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(docs.DOCS_UPDATED, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
   const latest = docs.RELEASES[0];
   assert.match(latest.source, /\[#127\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/127\)/);
   assert.doesNotMatch(docs.RELEASES.map((r) => r.source).join('\n'), /^## /m);
