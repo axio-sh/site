@@ -29,6 +29,15 @@ node scripts/private-registry.mjs -- pnpm run dev   # http://localhost:3311
 # and likewise: build, typecheck, lint, test
 ```
 
+## Hosted checks
+
+A hosted runner cannot reach the private registry, so the workflow in
+`.github/workflows/ci.yml` installs nothing. It runs `node --run
+test:hosted`: the release inputs, the copies served from the agent's
+repository, links, the stylesheet budget and the install script's syntax.
+`pnpm check` and `pnpm build`, run where the registry is, remain the gate
+for a change.
+
 ## Building
 
 The install scripts remain readable in this repository. The site builds independently with its own lockfile and exact private Tessera packages. The reader runner supplies authenticated package access.
