@@ -59,6 +59,8 @@ products follow as the family. It has these routes:
 | `/products` | The product index and a status table |
 | `/products/agent`, `/products/capture`, `/products/analyst`, `/products/deck`, `/products/local`, `/products/polaris` | One page per product: drawn interface, behaviours, verification ledger, install, download or private-development status |
 | `/products/polaris/licence` | The paid product's licence, delivery and refund terms |
+| `/docs`, `/docs/<page>` | The agent's documentation: the README its release was tagged with, a section to a page |
+| `/changelog`, `/changelog/feed.xml` | Every release of the agent with its notes, and the same as an Atom feed |
 | `/download` | Every product's install route on one page |
 | `/about` | What the brand is, the rules, licensing, how the site is operated, who builds it |
 | `/legal/privacy`, `/legal/terms`, `/legal/security`, `/legal/licenses` | The legal pages, written for what the products actually do |
@@ -69,6 +71,28 @@ platforms, colour, features, download assets — and every page reads it, so a
 release bumps one file. `src/lib/site.ts` holds the site-wide facts: origin,
 company, contact addresses, the legal pages' last-updated date, and the
 navigation.
+
+## Docs and changelog
+
+The docs pages and the changelog are not written here. `content/axio/` holds
+copies of the agent's `README.md` and `CHANGELOG.md` as a release tagged
+them, with the tag, the commit and each file's digest in `source.json`.
+`src/lib/docs.ts` places each `##` section of the README on a page, turns
+the README's own links into ones that work from this site, and reads the
+releases out of the changelog. So the pages say what that release's
+documents say, which is the site's content rule kept by construction.
+
+After an agent release, with `AXIO_VERSION` moved in `src/lib/products.ts`:
+
+```sh
+node scripts/sync-docs.mjs <path to a checkout of umbra-me/axio> v<version>
+```
+
+`tests/docs.test.mjs` fails when the copies are not the recorded ones, when
+their tag is not the version the site advertises, and when the README has a
+section no page holds. A new section is placed in `DOC_PAGES`, and a new
+page gets a `page.tsx` under `src/app/docs/` with its own title and
+description.
 
 ## Design
 

@@ -43,6 +43,7 @@ export const LEGAL_UPDATED = "29 November 2026";
 export const NAV = {
   main: [
     { name: "Products", href: "/products" },
+    { name: "Docs", href: "/docs" },
     { name: "Download", href: "/download" },
     { name: "About", href: "/about" },
   ],
@@ -70,9 +71,10 @@ export const FOOTER_COLUMNS = [
   {
     title: "Resources",
     links: [
+      { label: "Docs", href: "/docs" },
+      { label: "Changelog", href: "/changelog" },
       { label: "Install script", href: "/install" },
       { label: "Repository", href: AGENT_REPO },
-      { label: "Changelog", href: `${AGENT_REPO}/blob/main/CHANGELOG.md` },
       { label: "Security policy", href: `${AGENT_REPO}/blob/main/SECURITY.md` },
     ],
   },
