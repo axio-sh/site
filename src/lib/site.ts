@@ -32,8 +32,8 @@ export const COMPANY = {
   operatorLocation: "Perth, Western Australia",
   description: "an independent product studio",
   location: "Australia",
-  jurisdiction: "Victoria, Australia",
-  courts: "Melbourne, Australia",
+  jurisdiction: "Western Australia",
+  courts: "Western Australia",
 };
 
 export const CONTACT = {
