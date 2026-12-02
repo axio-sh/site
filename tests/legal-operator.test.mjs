@@ -21,3 +21,15 @@ test('the legal pages name Umbral as the business that operates Umbra', () => {
     );
   }
 });
+
+// The business is in Western Australia, so that state's law and courts are
+// the ones the terms name.
+test('the terms are governed by the law of Western Australia', () => {
+  const site = source('lib/site.ts');
+  assert.match(site, /jurisdiction: "Western Australia",/);
+  assert.match(site, /courts: "Western Australia",/);
+  assert.doesNotMatch(site, /Victoria|Melbourne/);
+  const terms = source('app/legal/terms/page.tsx');
+  assert.match(terms, /governed by the laws of \{COMPANY\.jurisdiction\}/);
+  assert.match(terms, /courts of \{COMPANY\.courts\}/);
+});
