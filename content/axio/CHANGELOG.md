@@ -7,6 +7,14 @@ requests in `umbra-me/axio`. Versions follow
 
 ## Unreleased
 
+## [0.11.0] - 2026-12-03
+
+### Changed
+
+- `axio acp` says what each mode does on the values of its `mode` session
+  option, as it already did in `modes`, so a client that draws the option
+  can show it (#142).
+
 ## [0.10.0] - 2026-12-02
 
 ### Changed
