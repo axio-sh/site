@@ -264,21 +264,22 @@ lives in this repository and no dependency was added for them.
 
 | File | Emits | Is |
 | --- | --- | --- |
-| `icon.tsx` | `/icon` | 32×32 tab icon |
+| `icon.tsx` | `/icon` | 32×32 tab icon, the bare glyph |
 | `apple-icon.tsx` | `/apple-icon` | 180×180 home-screen icon, on the ground rather than bleeding to the edge |
 | `opengraph-image.tsx` | `/opengraph-image` | the 1200×630 card, reused for `twitter:image` and by every page |
 | `robots.ts`, `sitemap.ts` | `/robots.txt`, `/sitemap.xml` | — |
 
-The mark is the Axio family's: the slate tile with a geometric single-storey
-`a` in the accent, whose source of truth is `tools/brand/marks/axio.svg` in
-the Axio workspace, the same file the desktop apps' icons are generated from.
-The site carries it twice, and both are copies of that file: `src/lib/mark.ts`
-holds the SVG as a string for the generated images, which satori loads from a
-data URI, and `src/components/Mark.tsx` draws the same geometry in JSX for the
-header and footer. The tab and home-screen icons bleed the tile to the edge
-because they have no room for the margin the app icons keep; the social card
-sets it beside the wordmark. Change the mark in the workspace first, then both
-copies here.
+The mark is the Axio family's: Peak, an open apex with a filled point inside
+it, in the accent. Its sources of truth are `tools/brand/marks/axio-glyph.svg`
+(the glyph alone) and `tools/brand/marks/axio.svg` (the glyph on the slate
+tile, which the desktop apps' icons are generated from) in the Axio workspace.
+The site shows the glyph bare in the header, the footer, the tab icon and the
+social card; only the home-screen icon keeps the tile, because a home screen
+needs a ground. `src/lib/mark.ts` holds both as strings for the generated
+images, which satori loads from a data URI, and `src/components/Mark.tsx`
+draws the glyph in JSX for the header and footer. `home.css` clears the accent
+square Tessera's header puts behind a mark. Change the mark in the workspace
+first, then the copies here.
 
 `brand.ts` holds the tokens the image renderer needs and loads the fonts. Three
 things there are easy to get wrong:

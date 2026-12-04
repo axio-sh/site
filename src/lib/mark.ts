@@ -1,13 +1,23 @@
-// The Axio mark as an SVG string, for the places that need an image rather
-// than JSX: the generated favicon, home-screen icon and social card, which
-// satori renders from a data URI.
+// The Axio mark, Peak, as SVG strings for the places that need an image
+// rather than JSX: the generated tab icon, home-screen icon and social card,
+// which satori renders from a data URI.
 //
-// This is a copy of brands/axio/tools/brand/marks/axio.svg, the source of
-// truth for every rendered icon in the family. Mark.tsx draws the same
-// geometry in JSX for the page. Change all three together.
+// glyphSvg() is a copy of brands/axio/tools/brand/marks/axio-glyph.svg and
+// markSvg() of marks/axio.svg, the sources of truth for every rendered icon in
+// the family. Mark.tsx draws the glyph in JSX for the page. Change them
+// together.
 
 export const MARK_COLOR = "#7ba0ff";
 
+/** Peak alone, with no tile: the tab icon and the social card. */
+export function glyphSvg(): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 20 12 4l8 16" stroke="${MARK_COLOR}" stroke-width="2.6"/>
+  <circle cx="12" cy="14.5" r="2" fill="${MARK_COLOR}"/>
+</svg>`;
+}
+
+/** Peak on its tile: the home-screen icon, which needs a ground. */
 export function markSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
@@ -28,13 +38,18 @@ export function markSvg(): string {
   <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#glow)"/>
   <rect x="68" y="68" width="888" height="888" rx="196" fill="none" stroke="url(#lit)" stroke-width="8"/>
   <svg x="248" y="248" width="528" height="528" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="11.6" cy="13" r="5.2" stroke="${MARK_COLOR}" stroke-width="3"/>
-    <path d="M16.8 7.8v10.4" stroke="${MARK_COLOR}" stroke-width="3"/>
+    <path d="M4 20 12 4l8 16" stroke="${MARK_COLOR}" stroke-width="2.6"/>
+    <circle cx="12" cy="14.5" r="2" fill="${MARK_COLOR}"/>
   </svg>
 </svg>`;
 }
 
-/** The mark as a data URI an <img> can load. */
+/** The tiled mark as a data URI an <img> can load. */
 export function markDataUri(): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(markSvg())}`;
+}
+
+/** The bare glyph as a data URI an <img> can load. */
+export function glyphDataUri(): string {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(glyphSvg())}`;
 }
