@@ -3,6 +3,29 @@ import LegalPage from "@/components/LegalPage";
 import { PRODUCT_LIST } from "@/lib/products";
 import { COMPANY, SOCIAL_IMAGE } from "@/lib/site";
 
+/** OpenCode's licence, for its mark (anomalyco/opencode, LICENSE). */
+const OPENCODE_LICENCE = `MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+
 export const metadata: Metadata = {
   title: "Licences and attributions",
   description:
@@ -102,9 +125,23 @@ export default function LicensesPage() {
         </li>
         <li>
           Every icon, illustration and generated image on the site is drawn in
-          the site’s own source. No stock imagery and no icon library.
+          the site’s own source or in Tessera, Umbra’s own design system. No
+          stock imagery and no third-party icon library.
+        </li>
+        <li>
+          The marks of the agents the Axio app runs are their makers’ own:
+          Claude’s and OpenAI’s from{" "}
+          <a href="https://simpleicons.org" rel="noopener">
+            Simple Icons
+          </a>{" "}
+          under CC0 1.0, and OpenCode’s from{" "}
+          <a href="https://github.com/anomalyco/opencode" rel="noopener">
+            its own repository
+          </a>{" "}
+          under the MIT licence below.
         </li>
       </ul>
+      <pre className="licence-text">{OPENCODE_LICENCE}</pre>
 
       <h2>Trademarks</h2>
       <p>
@@ -117,7 +154,7 @@ export default function LicensesPage() {
         not.
       </p>
       <p>
-        Anthropic and Claude, OpenAI and Codex, Ollama, Vector 35 and Binary
+        Anthropic and Claude, OpenAI and Codex, OpenCode, Ollama, Vector 35 and Binary
         Ninja, komorebi, ShareX, GitHub, Microsoft and Windows, Apple and macOS,
         and Linux are the names and marks of their respective owners. They
         appear on this site to describe what the products work with, and no

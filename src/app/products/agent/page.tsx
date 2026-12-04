@@ -6,9 +6,10 @@ import type { Metadata } from "next";
 import HeroTranscript from "@/components/HeroTranscript";
 import { IconArrowUpRight } from "@/components/Icons";
 import ProductHero from "@/components/ProductHero";
+import AppPoints from "@/components/AppPoints";
 import AppShot from "@/components/AppShot";
 import { WAYS } from "@/content/ways";
-import { APP_POINTS, APP_SHOTS } from "@/lib/app";
+import { APP_SHOTS } from "@/lib/app";
 import { AGENT_INSTALL_REPO, AXIO_RELEASE, AXIO_VERSION, PRODUCTS } from "@/lib/products";
 import { SOCIAL_IMAGE } from "@/lib/site";
 
@@ -153,11 +154,7 @@ $ axio -r            «pick a recent one»
                 A window for running the agent in several projects at once.
                 It is being built and cannot be downloaded yet.
               </p>
-              <ul>
-                {APP_POINTS.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <AppPoints />
               <div className="ts-split-hero__actions">
                 <Button asChild size="lg" variant="secondary">
                   <a href="/app">More about the app</a>

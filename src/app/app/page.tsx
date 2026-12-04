@@ -1,8 +1,10 @@
 import { longDate } from "@tessera/patterns/product-docs/content";
 import { Button, StatusBadge as Badge } from "@tessera/ui";
 import type { Metadata } from "next";
+import AgentLogos from "@/components/AgentLogos";
+import AppPoints from "@/components/AppPoints";
 import AppShot from "@/components/AppShot";
-import { APP_POINTS, APP_SHOTS, APP_SHOTS_TAKEN } from "@/lib/app";
+import { APP_SHOTS, APP_SHOTS_TAKEN } from "@/lib/app";
 import { SOCIAL_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -47,11 +49,8 @@ export default function AppPage() {
           <div className="ts-split">
             <div className="ts-split__text">
               <h2 className="ts-display" data-size="section">What it does.</h2>
-              <ul>
-                {APP_POINTS.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <AppPoints />
+              <AgentLogos />
             </div>
             <AppShot shot={APP_SHOTS.thread} />
           </div>

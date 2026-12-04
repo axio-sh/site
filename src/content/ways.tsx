@@ -1,3 +1,4 @@
+import { icons } from "@tessera/ui";
 import type { ReactNode } from "react";
 
 /**
@@ -5,9 +6,10 @@ import type { ReactNode } from "react";
  * kicker is what you type, or what the thing is called. The home page and the
  * agent's page both draw from here, so they cannot tell two stories.
  */
-export const WAYS: { kicker: string; title: ReactNode; body: ReactNode }[] = [
+export const WAYS: { kicker: string; icon: ReactNode; title: ReactNode; body: ReactNode }[] = [
   {
     kicker: "axio -p",
+    icon: <icons.ZapIcon />,
     title: <>One command.</>,
     body: (
       <>
@@ -20,6 +22,7 @@ export const WAYS: { kicker: string; title: ReactNode; body: ReactNode }[] = [
   },
   {
     kicker: "axio",
+    icon: <icons.TerminalIcon />,
     title: <>A session in your terminal.</>,
     body: (
       <>
@@ -32,6 +35,7 @@ export const WAYS: { kicker: string; title: ReactNode; body: ReactNode }[] = [
   },
   {
     kicker: "Axio.app · in development",
+    icon: <icons.MonitorIcon />,
     title: <>A desktop app.</>,
     body: (
       <>

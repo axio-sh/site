@@ -1,11 +1,12 @@
 import { CtaBand, FeatureGrid, Ledger, SectionHeader } from "@tessera/marketing";
-import { Button, StatusBadge as Badge } from "@tessera/ui";
+import { Button, StatusBadge as Badge, icons } from "@tessera/ui";
 import type { CSSProperties } from "react";
 import ApprovalTranscript from "@/components/ApprovalTranscript";
 import NetworkTable from "@/components/NetworkTable";
 import PolarisVideo from "@/components/PolarisVideo";
 import ProductRail from "@/components/ProductRail";
 import AppShot from "@/components/AppShot";
+import IconList from "@/components/IconList";
 import { WAYS } from "@/content/ways";
 import { APP_SHOTS } from "@/lib/app";
 import { FAMILY, PRODUCTS } from "@/lib/products";
@@ -116,20 +117,13 @@ export default function Page() {
                 brings every question it asks to one list. It is being built
                 and cannot be downloaded yet.
               </p>
-              <ul>
-                <li>
-                  Each turn leaves a checkpoint of the files, with a diff and
-                  a way back.
-                </li>
-                <li>
-                  A terminal sits beside each thread, and Git goes through to
-                  a pull request.
-                </li>
-                <li>
-                  It runs on your machine: one local database, and a server
-                  that listens on loopback only.
-                </li>
-              </ul>
+              <IconList
+                items={[
+                  { icon: <icons.HistoryIcon />, text: <>Each turn leaves a checkpoint of the files, with a diff and a way back.</> },
+                  { icon: <icons.GitPullRequestIcon />, text: <>A terminal sits beside each thread, and Git goes through to a pull request.</> },
+                  { icon: <icons.LockIcon />, text: <>It runs on your machine: one local database, and a server that listens on loopback only.</> },
+                ]}
+              />
               <div className="ts-split-hero__actions">
                 <Button asChild size="lg" variant="primary" tone="product">
 <a href="/app">
@@ -171,11 +165,13 @@ export default function Page() {
                 the notch, in one native app. Your notes, tasks and clipboard
                 stay on the Mac; there is no Polaris cloud.
               </p>
-              <ul>
-                <li>Signed and notarised for Apple Silicon, macOS 15 or newer.</li>
-                <li>A 14-day trial that starts when you ask it to. No card.</li>
-                <li>A$59 once, for two Macs. No subscription.</li>
-              </ul>
+              <IconList
+                items={[
+                  { icon: <icons.ShieldIcon />, text: <>Signed and notarised for Apple Silicon, macOS 15 or newer.</> },
+                  { icon: <icons.ClockIcon />, text: <>A 14-day trial that starts when you ask it to. No card.</> },
+                  { icon: <icons.WalletIcon />, text: <>A$59 once, for two Macs. No subscription.</> },
+                ]}
+              />
               <div className="ts-split-hero__actions">
                 <Button asChild size="lg" variant="primary" tone="product">
 <a href="/products/polaris">

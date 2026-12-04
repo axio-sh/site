@@ -636,3 +636,9 @@ code {
 .shot { margin: 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-lg); }
 .shot figcaption { margin-top: 0.75rem; color: var(--ts-text-muted); font-size: 0.875rem; text-wrap: pretty; }
+
+/* ---- the agents the app runs ------------------------------------------- */
+.agent-logos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.agent-logos li { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ts-text-secondary); font-size: var(--ts-font-size-sm); }
+.agent-logos svg { flex: none; }
+.licence-text { overflow-x: auto; padding: 1rem; border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-md); color: var(--ts-text-muted); font-size: 0.8125rem; white-space: pre-wrap; }
