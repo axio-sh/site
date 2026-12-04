@@ -642,3 +642,9 @@ code {
 .agent-logos li { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ts-text-secondary); font-size: var(--ts-font-size-sm); }
 .agent-logos svg { flex: none; }
 .licence-text { overflow-x: auto; padding: 1rem; border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-md); color: var(--ts-text-muted); font-size: 0.8125rem; white-space: pre-wrap; }
+
+/* Peak is the mark on its own: Tessera's header and footer would otherwise
+   set it on an accent square, the tile the mark no longer has. */
+.ts-site-header__brand .ts-shell__brand-mark {
+  background: none;
+}

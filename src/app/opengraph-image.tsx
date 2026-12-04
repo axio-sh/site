@@ -12,7 +12,7 @@ import {
   geistMono,
   geistSans,
 } from "./brand";
-import { markDataUri } from "@/lib/mark";
+import { glyphDataUri } from "@/lib/mark";
 
 // The card a pasted link unfurls into. It carries the same things the hero
 // does: the mark, the headline, the install command, and representative product
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <img alt="" src={markDataUri()} width={56} height={56} style={{ marginLeft: -4 }} />
+            <img alt="" src={glyphDataUri()} width={48} height={48} />
             <div
               style={{
                 marginLeft: 14,
