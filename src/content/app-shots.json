@@ -1,20 +1,20 @@
 {
   "source": "https://github.com/umbra-me/axio-desktop",
-  "commit": "3af1c8d77b12a3f89a58c3d5187a1b57c9b9f85b",
-  "committed": "2026-12-01",
+  "commit": "491b1febd2ced942dcac199ba77a75087d11e0d4",
+  "committed": "2026-12-05",
   "script": "scripts/shots.mjs",
   "files": {
     "question.webp": {
       "from": "question-dark.png",
       "width": 2000,
       "height": 1250,
-      "sha256": "ed2d6bdbf02f06c0e6f536b9bb45306240718b2f2a2486512165b0f16da9faab"
+      "sha256": "c24c5225e16961349130fd799ad8009f64d3b3fa260cb2ec2d8ead3d2fb153e5"
     },
     "thread.webp": {
       "from": "thread-dark.png",
       "width": 2000,
       "height": 1250,
-      "sha256": "0902dcc52109c53972d6e8411d899ce84d8d54eef243607f26ce289d046a219a"
+      "sha256": "03ead535df95b7ee496475b3d464f81673e4fb50f2f687695d2cf2a3f836c2c1"
     }
   }
 }

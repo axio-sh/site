@@ -40,9 +40,11 @@ export const APP_SHOTS = {
 export const APP_SHOTS_TAKEN = record.committed;
 
 /** What the app does, said once for every page that says it. */
+/** What the app does, each point with the name of the Tessera icon beside it. */
 export const APP_POINTS = [
-  "Threads side by side, each in its project’s folder or a Git worktree of its own, with the ones that need you standing out.",
-  "Approvals show the change or the command they are about. Each turn leaves a checkpoint of the files, with a diff and a way back.",
-  "A terminal beside each thread, and a Git panel that commits the files you pick, pushes and opens a pull request with your own GitHub command-line tool.",
-  "Everything stays on your machine: one local database, and a server that listens on loopback only.",
-];
+  { icon: "Layers", text: "Threads side by side, each in its project’s folder or a Git worktree of its own, with the ones that need you standing out." },
+  { icon: "Diff", text: "Approvals show the change or the command they are about. Each turn leaves a checkpoint of the files, with a diff and a way back." },
+  { icon: "Terminal", text: "A terminal beside each thread, and a Git panel that commits the files you pick, pushes and opens a pull request with your own GitHub command-line tool." },
+  { icon: "Bot", text: "Each thread runs the agent you pick: Axio, or Claude Code, Codex or OpenCode through the Agent Client Protocol." },
+  { icon: "Lock", text: "Everything stays on your machine: one local database, and a server that listens on loopback only." },
+] as const;

@@ -45,6 +45,13 @@ test('the app page shows the pictures and says the app cannot be downloaded', ()
   assert.match(page, /No\s+model\s+was\s+called/);
   assert.doesNotMatch(page, /href="[^"]*axio-desktop/, 'the app’s repository is private');
   assert.ok(APP_POINTS.length >= 3);
+  assert.match(page, /<AgentLogos \/>/, 'the page shows the agents the app runs');
+});
+
+test('each point about the app has an icon Tessera draws', async () => {
+  const { icons } = await import('@tessera/ui');
+  for (const point of APP_POINTS) assert.equal(typeof icons[`${point.icon}Icon`], 'function', point.text);
+  assert.equal(new Set(APP_POINTS.map((point) => point.icon)).size, APP_POINTS.length);
 });
 
 test('the pages that drew the app show it and lead to its page', () => {
