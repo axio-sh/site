@@ -648,3 +648,26 @@ code {
 .ts-site-header__brand .ts-shell__brand-mark {
   background: none;
 }
+
+/* ---- docs ----------------------------------------------------------------- */
+
+/* Every docs page listed beside the one being read, in Tessera's contents
+   box: a fold above the page on a narrow screen, a column that stays in view
+   on a wide one. The page keeps the document frame's narrow measure. */
+.docs-layout { display: grid; gap: var(--ts-size-12); align-items: start; }
+.docs-layout__page { min-width: 0; width: 100%; max-width: var(--_narrow); margin-inline: auto; }
+.docs-nav .ts-contents { margin: 0; }
+.docs-nav a[aria-current='page'] { color: var(--ts-text-primary); font-weight: var(--ts-font-weight-semibold); }
+.docs-nav__fold > summary { cursor: pointer; }
+.docs-nav__fold[open] > summary { margin-bottom: var(--ts-size-6); }
+.docs-nav__here { color: var(--ts-text-secondary); font-weight: var(--ts-font-weight-regular, 400); }
+.docs-nav__column { display: none; }
+@media (min-width: 64rem) {
+  .docs-layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .docs-nav__fold { display: none; }
+  /* Level with the page's first line, and below the sticky site header (its
+     60px bar and a gap) once scrolled, as Tessera's docs place theirs. */
+  .docs-nav { position: sticky; top: 5.25rem; margin-top: 4rem; }
+  .docs-nav__column { display: block; max-height: calc(100dvh - 6.75rem); overflow-y: auto; }
+  .docs-nav__column .ts-contents__list { grid-template-columns: minmax(0, 1fr); }
+}

@@ -156,3 +156,13 @@ test('a product has a feed when its newest release has a date', () => {
   }
   assert.deepEqual(family.filter(([, product]) => product.feed).map(([id]) => id), ['capture', 'analyst']);
 });
+
+test('every docs page lists all of them, with the one being read marked', () => {
+  for (const page of docs.DOC_PAGES) {
+    const nav = docs.docsNav(page.slug);
+    assert.equal(nav.length, docs.DOC_PAGES.length, 'the first page is in the list too');
+    assert.deepEqual(nav.filter((item) => item.current).map((item) => item.href), [docs.DOCS.href(page.slug)]);
+  }
+  assert.equal(docs.docsNav('permissions')[0].title, 'Getting started');
+  assert.equal(docs.docsNav('permissions')[0].href, '/docs');
+});
