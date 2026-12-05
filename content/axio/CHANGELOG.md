@@ -7,6 +7,56 @@ requests in `umbra-me/axio`. Versions follow
 
 ## Unreleased
 
+## [0.12.0] - 2026-12-05
+
+### Added
+
+- Each tool call's line starts with a mark of its kind in place of the
+  same dot for all: `$` for a command, `≡` a read, `+` a new file, `✎`
+  an edit, `⌕` a search, `↗` a fetch, `◆` a sub-agent, `☰` the plan and
+  `◇` an MCP tool (#150).
+- Shell mode. A line that starts with `!` runs the rest in your shell, in
+  the session's folder, without the model: no turn, no permission
+  question and no tokens. The output prints as it arrives, Esc stops the
+  command, and a failing one shows its exit code. The command and its
+  output go to the model with your next message, so it sees what you saw.
+  A hint under the input says when a line is in shell mode (#148).
+- Uninstalling. `curl -fsSL https://axio.sh/install | sh -s -- --uninstall`
+  removes axio and its short names from the install folder, and on Windows
+  `$env:AXIO_UNINSTALL = '1'` before the PowerShell line does the same. It
+  removes only what the installer put there, downloads nothing, names
+  another `axio` still on your `PATH`, and says where your keys, settings
+  and sessions stay (#147).
+- Web search, on by default. With a model on Anthropic's own API, the model
+  can search the web from inside a reply, up to five times a turn. A search
+  shows as a `WebSearch` call with the pages it found, and what an answer
+  cites goes back to the API with the conversation. Anthropic runs the
+  search and bills a cent for each on top of the tokens its results are
+  read as. Both are in the session's cost, which now counts a prompt as
+  often as the provider read it. It is the new `websearch` module, in the
+  `standard` and `full` profiles, and the `research` role has it. No tool
+  of axio's runs, so nothing asks before a search and hooks do not see it:
+  `"deny": ["WebSearch"]` turns it off. A provider that refuses the tool is
+  asked again without it (#146).
+
+### Fixed
+
+- The ChatGPT sign-in could end on its own when two axio sessions ran at
+  once, as the desktop app runs them: a session saving its MCP sign-ins,
+  or `/login`, could write back a refresh token another session had just
+  spent, or catch the file half-written and drop the ChatGPT sign-in
+  altogether; OpenAI then refuses the next refresh (`invalid_grant`).
+  Every change to `auth.json` is now made under the store's lock from
+  what the file holds at that moment, and written whole by renaming a
+  finished file into place. MCP sign-ins now refresh under the same lock
+  (#152).
+- A ChatGPT model's thinking summary comes in parts, each from its own
+  heading, and they ran together as one line ("**Comparing****Deciding**"
+  in the desktop app). Each part now starts on a line of its own (#151).
+- `axio update` no longer replaces a copy that Homebrew keeps, or the one
+  inside the desktop app, where it would have broken the app's signature.
+  It says what to run instead, and `--check` still looks (#147).
+
 ## [0.11.0] - 2026-12-03
 
 ### Changed

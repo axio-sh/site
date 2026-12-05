@@ -23,8 +23,7 @@ and `get.ps1` puts `axio.exe` in `%LOCALAPPDATA%\Programs\axio`
 (`AXIO_INSTALL_DIR` changes the folder, `AXIO_VERSION=X.Y.Z` picks a
 version). Neither changes your `PATH`: each says so when another `axio`
 comes first on it. Where no binary is published, `get.sh` builds from source
-with cargo. With Homebrew, upgrade with `brew upgrade axio` rather than
-`axio update`.
+with cargo.
 
 ```sh
 ./install.sh               # from a checkout: axio, ax, axio-full, axio-min
@@ -45,7 +44,27 @@ Release binaries for macOS, Linux and Windows are on the
 [releases page](https://github.com/umbra-me/axio/releases), each listed in
 `SHA256SUMS`. `axio update` downloads the one for your platform, checks its
 SHA-256 against that file and replaces the running binary; it only reads
-from GitHub when you run it.
+from GitHub when you run it. A copy that something else keeps is left
+alone, and `axio update` says what to run instead: `brew upgrade axio` for
+Homebrew's, and the app's own update for the copy inside the desktop app.
+
+To uninstall, run the installer again with one word more. It removes what
+it installed from the same folder and nothing else:
+
+```sh
+# macOS and Linux
+curl -fsSL https://axio.sh/install | sh -s -- --uninstall
+# Windows, in PowerShell
+$env:AXIO_UNINSTALL = '1'; irm https://axio.sh/install.ps1 | iex; $env:AXIO_UNINSTALL = $null
+# Homebrew, or cargo
+brew uninstall axio
+cargo uninstall axio
+```
+
+Your keys, settings and sessions are not the installer's to remove: they
+stay in `~/.axio/agent` (or `AXIO_HOME`), and the uninstaller says so.
+Delete that folder to erase them. A project's own `.axio/` folder stays
+with the project.
 
 Runs on macOS, Linux and Windows 11. On Windows it needs
 [Git for Windows](https://gitforwindows.org) for `Bash` and hooks
@@ -114,7 +133,7 @@ A profile picks built-in modules, which plugins load, and defaults.
 | Profile | Tools |
 |---|---|
 | `minimal` | Read, Write, Edit, Bash: the Pi-sized core |
-| `standard` (default) | the core plus the `search`, `plan`, `background` and `agents` modules |
+| `standard` (default) | the core plus the `search`, `plan`, `background`, `agents` and `websearch` modules |
 | `full` | `standard` plus `web` and `sandbox` |
 
 | Module | Adds |
@@ -124,6 +143,7 @@ A profile picks built-in modules, which plugins load, and defaults.
 | `background` | `Bash` with `run_in_background`: output goes to a log the model reads, `TaskStop` ends it, and the model hears when it exits. Tasks end when axio exits |
 | `agents` | `Agent`: sub-agents, below |
 | `web` | `WebFetch`: an http(s) GET, with HTML reduced to text and links kept. With a `prompt`, the fast model answers it from the page and only the answer enters the conversation |
+| `websearch` | Web search, with a model on Anthropic's own API (`api.anthropic.com`): the model searches from inside a reply, up to five times a turn, and each search shows as a `WebSearch` call with the pages it found. Anthropic runs it, and bills a cent a search on top of the tokens the results are read as; both are in the session's cost. No tool of axio's runs, so nothing asks first: `"deny": ["WebSearch"]` turns it off |
 | `sandbox` | Bash may write only in the project and temporary folders, and has no network unless `"sandboxNetwork": true`; Write and Edit follow the same limits. Seatbelt on macOS, bubblewrap on Linux; not available on Windows. Hooks and MCP servers are not sandboxed |
 
 Choose one with `--profile`, `AXIO_PROFILE` or `"profile"` in settings;
@@ -183,6 +203,10 @@ that runs other commands (`bash -c`, `eval`, `xargs`, `find -exec`, `trap`).
 Deny rules cannot see what a script or another program runs, so treat them as
 a guard against mistakes, and use the `sandbox` module or a container for a
 hard boundary.
+Web search (the `websearch` module) is the one thing nothing asks about:
+Anthropic runs each search inside a reply, so there is no call for axio to
+hold, and hooks do not see it. The deny rule `WebSearch` turns it off, in
+every mode.
 Sub-agents follow the same mode and rules, and their questions come to your
 terminal. Without a terminal (`-p`), a call that would ask is refused with a
 note on how to allow it. PreToolUse hooks can still allow, deny or ask.
@@ -203,7 +227,7 @@ work unchanged. `axio agents` lists them. Four are built in:
 | Role | Tools | Model, effort | Sees | Sandbox |
 |---|---|---|---|---|
 | `explore` | Read, Grep, Glob | the main agent's | brief | read-only |
-| `research` | WebFetch, Read | the main agent's | brief | read-only |
+| `research` | WebSearch, WebFetch, Read | the main agent's | brief | read-only |
 | `review` | Read, Grep, Glob, Bash | the main agent's, high | rules | read-only |
 | `code` | Read, Write, Edit, Bash, Grep, Glob | the main agent's | rules | the main agent's |
 
@@ -407,6 +431,7 @@ the `mcp` section of `~/.axio/agent/auth.json`.
 | Ctrl-C twice, or Ctrl-D, on an empty line | exit |
 | Ctrl-A / Ctrl-E, Alt-B / Alt-F, Ctrl-W, Ctrl-U, Ctrl-K | usual line editing |
 | `/` | open the command menu: type to filter, Up/Down to move, Enter runs, Tab completes, Esc closes |
+| `!` at the start of a line | shell mode: Enter runs the rest in your shell without the model, Esc stops it (see the commands below) |
 | Tab | complete a `/command`, or a path after `@` |
 | Ctrl-R | search prompt history (Enter takes the match, Esc cancels) |
 
@@ -445,7 +470,7 @@ Commands:
 - A dim status line under the prompt shows the model, how full the context
   is and what the session has cost so far: an estimate from each reply's
   token counts and the published prices of Claude models (fast mode, cache
-  reads and writes, side jobs and sub-agents included). On OpenRouter it
+  reads and writes, web searches, side jobs and sub-agents included). On OpenRouter it
   is what OpenRouter says each reply cost, whichever model answered. A
   ChatGPT sign-in shows "ChatGPT plan"; models without a known price show
   their tokens.
@@ -469,6 +494,13 @@ Commands:
   AGENTS.md.
 - Long tool output is collapsed to its end; Ctrl-O on an empty prompt (or
   `/output`) shows the last result in full.
+- `!command` runs the rest of the line in your shell, in the session's
+  folder, without the model and without asking: the output prints as it
+  arrives, Esc stops it, and a failing command shows its exit code. It gets
+  no keyboard input, so a program that waits for typing gets none. The
+  command and its output go to the model with your next message, shortened
+  the way tool output is, so it sees what you saw. These are your commands,
+  so the `sandbox` module does not apply to them.
 - `/mcp` lists MCP servers with their state (tools and transport, signed in,
   needs sign-in, or why one is not connected); choosing one shows its tools,
   and HTTP servers can be signed in to or out of from there.
@@ -546,7 +578,8 @@ before, in a terminal, or when the client starts `axio acp --trust`;
 - **What leaves your machine**: your conversation, the files and command
   output tools read, and AGENTS.md go to the model provider you chose. MCP
   servers get the calls the model makes to them, and WebFetch fetches the
-  addresses the model asks for. axio sends no telemetry. `axio update` is the
+  addresses the model asks for. With web search on, what the model searches
+  for goes to Anthropic's search; the sandbox does not limit it. axio sends no telemetry. `axio update` is the
   only time it contacts GitHub.
 - **What stays on it**: keys in `~/.axio/agent/auth.json`, sessions, prompt
   history and command logs under `~/.axio/agent/`. On macOS and Linux these
