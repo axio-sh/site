@@ -57,6 +57,16 @@ export const DOCS = productDocs({
   fileHref: (path) => `${DOCS_REPO}/blob/${DOCS_REF}/${path}`,
 });
 
+/** Every docs page as the list beside each one: the first page by its
+ * title here, and the page being read marked. */
+export function docsNav(slug: string): { title: string; href: string; current: boolean }[] {
+  return DOC_PAGES.map((page) => ({
+    title: page.title,
+    href: DOCS.href(page.slug),
+    current: page.slug === slug,
+  }));
+}
+
 /** Every release in the copied changelog, newest first, pull requests linked. */
 export const RELEASES = parseChangelog(read("CHANGELOG.md"), {
   pullRequestHref: (number) => `${DOCS_REPO}/pull/${number}`,
