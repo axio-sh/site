@@ -4,7 +4,8 @@
 
 Run all package commands through `node scripts/private-registry.mjs -- pnpm <command>` from this owning install root.
 
-Node >=24 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build` and `pnpm dev` from this repository. Read docs/development/README.md for authenticated private package setup. No parent install or sibling dist is needed. `pnpm release:check` rejects local fixture selections; hosted CI and production remain separate gates.
+Node >=24 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build` and `pnpm dev` from this repository. For authenticated private package setup, read
+`~/umbral/axio/docs/components/axio-sh/development/axio-sh-development.md`. No parent install or sibling dist is needed. `pnpm release:check` rejects local fixture selections; hosted CI and production remain separate gates.
 
 ## Architecture
 
@@ -30,8 +31,8 @@ separate. The control-plane guide is `docs/development/local-source.md`.
 
 ## Umbra CLI entry point
 
-Read [DEVELOPMENT.md](DEVELOPMENT.md) for this repository's exact Umbra CLI
-source actions and routed-preview availability. Use its stable component ID
+Read the [Umbra CLI development guide](https://github.com/axio-sh/docs/blob/main/components/axio-sh/axio-sh-umbra-cli-development.md)
+for this repository's exact Umbra CLI source actions and routed-preview availability. Use its stable component ID
 `axio/site`; installs remain in the owned recipe's install root. Preserve
 all existing native, provider, data, publication and production constraints.
 
