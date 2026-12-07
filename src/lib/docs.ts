@@ -86,26 +86,15 @@ export const feed = (site: string) =>
 // copies live in content/<product>/ beside a record of the commit they came
 // from (scripts/sync-docs.mjs). Their words are the product's own, unchanged.
 
-export type FamilyId = "capture" | "analyst" | "local" | "polaris" | "deck";
+export type FamilyId = "capture" | "analyst" | "local" | "deck";
 
 /** Repositories a visitor cannot open. A link to one leads nowhere, so it is written as its words. */
 export const PRIVATE_REPO = /^https:\/\/github\.com\/umbra-me\/axio-(desktop|atrium|deck|polaris|windows-rice)\b/;
-
-// Polaris heads a release with its version and build number, some with a
-// date after a dash, and keeps two headings that are history. All of them
-// are on the page, named as its changelog names them.
-const polarisHeading: ChangelogOptions["heading"] = (text) => {
-  if (/^unreleased$/i.test(text)) return null;
-  const date = / — (\d{4}-\d{2}-\d{2})$/.exec(text)?.[1];
-  const version = text.replace(/ — \d{4}-\d{2}-\d{2}$/, "").replace(/ \(.*\)$/, "").replace(/\s+/g, "-");
-  return { version, label: text, ...(date ? { date } : {}) };
-};
 
 const FAMILY: Record<FamilyId, { open: boolean; heading?: ChangelogOptions["heading"] }> = {
   capture: { open: true },
   analyst: { open: true },
   local: { open: true },
-  polaris: { open: false, heading: polarisHeading },
   deck: { open: false },
 };
 
@@ -187,6 +176,5 @@ export const FAMILY_DOCS: Record<FamilyId, FamilyDocs> = {
   capture: familyDocs("capture"),
   analyst: familyDocs("analyst"),
   local: familyDocs("local"),
-  polaris: familyDocs("polaris"),
   deck: familyDocs("deck"),
 };

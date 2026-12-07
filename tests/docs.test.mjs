@@ -6,7 +6,7 @@ import { loadSource } from './load-source.mjs';
 // The docs pages and the changelog are drawn from copies of the agent's
 // README and CHANGELOG, as the advertised release tagged them.
 const record = JSON.parse(readFileSync(new URL('../content/axio/source.json', import.meta.url), 'utf8'));
-const { AXIO_VERSION, AGENT_INSTALL_REPO, CAPTURE_VERSION, ANALYST_VERSION, POLARIS_VERSION, PRODUCT_LIST } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
+const { AXIO_VERSION, AGENT_INSTALL_REPO, CAPTURE_VERSION, ANALYST_VERSION, PRODUCT_LIST } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
 const docs = loadSource(new URL('../src/lib/docs.ts', import.meta.url));
 
 test('the docs describe the release the site advertises', () => {
@@ -140,9 +140,6 @@ test('the family\u2019s documents are the ones for the versions the site adverti
   assert.equal(docs.FAMILY_DOCS.capture.ref, `v${CAPTURE_VERSION}`);
   assert.equal(docs.FAMILY_DOCS.capture.releases[0].version, CAPTURE_VERSION);
   assert.equal(docs.FAMILY_DOCS.analyst.releases[0].version, ANALYST_VERSION);
-  // Polaris heads a release with its version and build, and has no dates.
-  assert.ok(docs.FAMILY_DOCS.polaris.releases[0].label.startsWith(`${POLARIS_VERSION} (`));
-  assert.equal(new Set(docs.FAMILY_DOCS.polaris.releases.map((release) => release.version)).size, docs.FAMILY_DOCS.polaris.releases.length, 'two releases share an address');
 });
 
 test('a product has a feed when its newest release has a date', () => {

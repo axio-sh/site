@@ -12,7 +12,7 @@ test('the legal pages name Umbral as the business that operates Umbra', () => {
   assert.match(site, /name: "Umbra",/);
   assert.match(site, /operator: "Umbral",/);
   assert.match(site, /operatorLocation: "Perth, Western Australia",/);
-  for (const page of ['legal/terms', 'legal/privacy', 'products/polaris/licence']) {
+  for (const page of ['legal/terms', 'legal/privacy']) {
     const text = source(`app/${page}/page.tsx`).replace(/\s+/g, ' ');
     assert.match(
       text,

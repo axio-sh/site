@@ -614,19 +614,6 @@ code {
   padding: calc(var(--section-y) * 1.2) 1.5rem;
 }
 
-/* The Polaris stories: one film beside its text, stacked with room between. */
-.stories { display: grid; gap: clamp(3rem, 6vw, 5rem); }
-.stories .ts-split__text .ts-note { margin-top: 1rem; }
-
-/* The Polaris hero: film-led and centred, on the split-hero classes. */
-.ts-split-hero[data-center] .ts-container { text-align: center; }
-.ts-split-hero[data-center] .ts-crumbs,
-.ts-split-hero[data-center] .ts-split-hero__meta,
-.ts-split-hero[data-center] .ts-split-hero__actions,
-.ts-split-hero[data-center] .ts-split-hero__facts { justify-content: center; }
-.ts-split-hero[data-center] .ts-split-hero__lede { margin-inline: auto; max-width: 34rem; }
-.ts-split-hero[data-center] .ts-split-hero__facts li + li::before { content: "·"; margin-right: 1.5rem; color: var(--ts-text-muted); }
-
 /* ---- page heads --------------------------------------------------------- */
 /* Tessera has no page head of this shape; without these the heading sits against the header. */
 .page-head { padding: clamp(3rem, 6vw, 5rem) 0 2.5rem; }

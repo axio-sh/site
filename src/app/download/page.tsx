@@ -10,8 +10,6 @@ import {
   CAPTURE_DOWNLOADS,
   CAPTURE_RELEASE,
   CAPTURE_VERSION,
-  POLARIS_DOWNLOAD,
-  POLARIS_VERSION,
   PRIVATE,
   PRODUCTS,
   listNames,
@@ -21,18 +19,18 @@ import { SOCIAL_IMAGE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Install the Axio tools: the agent, Capture, Analyst, Local and Polaris, and where Deck stands.",
+    "Install the Axio tools: the agent, Capture, Analyst and Local, and where Deck stands.",
   alternates: { canonical: "/download" },
   openGraph: {
     title: "Download",
-    description: "Install the Axio tools: the agent, Capture, Analyst, Local and Polaris, and where Deck stands.",
+    description: "Install the Axio tools: the agent, Capture, Analyst and Local, and where Deck stands.",
     url: "./",
     images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Download",
-    description: "Install the Axio tools: the agent, Capture, Analyst, Local and Polaris, and where Deck stands.",
+    description: "Install the Axio tools: the agent, Capture, Analyst and Local, and where Deck stands.",
     images: [SOCIAL_IMAGE],
   },
 };
@@ -43,7 +41,6 @@ export default function DownloadPage() {
   const analyst = PRODUCTS.analyst;
   const local = PRODUCTS.local;
   const deck = PRODUCTS.deck;
-  const polaris = PRODUCTS.polaris;
 
   return (
     <>
@@ -209,43 +206,6 @@ cargo install --git ${local.repo} --locked
 `}</Terminal>
           <p className="ts-text ts-note" data-tone="muted">
             <a href="/products/local">setup and model selection</a>
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="ts-section" data-tight=""
-        id="polaris"
-        style={{ "--ts-product-color": polaris.color } as CSSProperties}
-      >
-        <div className="ts-container">
-          <div className="site-head">
-            <div className="site-head__meta">
-              <h2 className="ts-display" data-size="section">
-                {polaris.name} {POLARIS_VERSION}
-              </h2>
-              <StatusBadge product={polaris} />
-            </div>
-            <p>
-              A signed, notarised Mac app for Apple Silicon on macOS 15 or
-              newer. The 14-day trial starts when you choose Start Trial and
-              needs no card; a personal licence is A$59 once, for two Macs.
-            </p>
-          </div>
-          <div className="dl">
-            <a className="dl__row" href={POLARIS_DOWNLOAD}>
-              <b>
-                macOS
-                <small>Apple Silicon</small>
-              </b>
-              <code>{POLARIS_DOWNLOAD.split("/").pop()}</code>
-              <IconDownload />
-            </a>
-          </div>
-          <p className="ts-text ts-note" data-tone="muted">
-            <a href="/products/polaris">about Axio Polaris</a> ·{" "}
-            <a href="/products/polaris#pricing">buy a licence</a> ·{" "}
-            <a href="/products/polaris/licence">licence and refund details</a>
           </p>
         </div>
       </section>

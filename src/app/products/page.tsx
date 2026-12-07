@@ -7,18 +7,18 @@ import { SOCIAL_IMAGE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The six Axio tools: a coding agent, Capture, Analyst, Deck, Local and the native Mac utility Axio Polaris.",
+    "The five Axio tools: a coding agent, Capture, Analyst, Deck and Local.",
   alternates: { canonical: "/products" },
   openGraph: {
     title: "Products",
-    description: "The six Axio tools: a coding agent, Capture, Analyst, Deck, Local and the native Mac utility Axio Polaris.",
+    description: "The five Axio tools: a coding agent, Capture, Analyst, Deck and Local.",
     url: "./",
     images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Products",
-    description: "The six Axio tools: a coding agent, Capture, Analyst, Deck, Local and the native Mac utility Axio Polaris.",
+    description: "The five Axio tools: a coding agent, Capture, Analyst, Deck and Local.",
     images: [SOCIAL_IMAGE],
   },
 };
@@ -48,7 +48,7 @@ export default function ProductsPage() {
       </section>
       <section className="ts-section">
         <div className="ts-container">
-          <SectionHeader size="section" scramble={false} reveal={false} title={<>Where each one runs, and what it costs you.</>} description={<>Licence and platform support are per product, because they are separate tools rather than one program with modules. Everything open source is free; Polaris is a paid personal licence.</>} />
+          <SectionHeader size="section" scramble={false} reveal={false} title={<>Where each one runs, and what it costs you.</>} description={<>Licence and platform support are per product, because they are separate tools rather than one program with modules. Everything open source is free.</>} />
           <div className="ledger-card">
             <table className="ledger">
               <thead>

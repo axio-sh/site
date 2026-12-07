@@ -67,12 +67,6 @@ export default function LicensesPage() {
               <th scope="row">{p.name}</th>
               <td>
                 {p.license ?? "Not distributed; no licence granted"}
-                {p.id === "polaris" ? (
-                  <>
-                    {" "}
-                    (<a href="/products/polaris/licence">terms</a>)
-                  </>
-                ) : null}
               </td>
               <td>
                 {p.repo ? (
