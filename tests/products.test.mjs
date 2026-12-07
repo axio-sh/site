@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { loadSource } from './load-source.mjs';
 const { AGENT_INSTALL_REPO, PRODUCT_LIST, productHref, CAPTURE_DOWNLOADS, CAPTURE_VERSION } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
@@ -33,16 +33,14 @@ test('public repositories are linked and private ones are not', () => {
   assert.equal(byId.analyst.repo, 'https://github.com/umbra-me/axio-analyst');
   assert.equal(byId.local.repo, 'https://github.com/umbra-me/axio-local');
   assert.equal(byId.deck.repo, null);
-  assert.equal(byId.polaris.repo, null);
   assert.equal(AGENT_INSTALL_REPO, byId.agent.repo);
 });
-test('Polaris customer release is listed while source remains private', () => {
-  const polaris = PRODUCT_LIST.find(product => product.id === 'polaris');
-  assert.ok(polaris);
-  assert.equal(polaris.status, 'released');
-  assert.equal(polaris.repo, null);
-  assert.equal(polaris.license, 'Personal commercial licence');
-  assert.match(polaris.platforms.join(' '), /macOS 15\+/);
+// Polaris was retired on 2026-12-07: no product, page, download or demo remains.
+test('Polaris is retired from the site', () => {
+  assert.equal(PRODUCT_LIST.find(product => product.id === 'polaris'), undefined);
+  for (const path of ['../src/app/products/polaris', '../public/demos/polaris', '../content/polaris', '../src/components/PolarisVideo.tsx']) {
+    assert.ok(!existsSync(new URL(path, import.meta.url)), `${path} still exists`);
+  }
 });
 test('Capture download links target named assets from the advertised release', () => {
   assert.ok(CAPTURE_DOWNLOADS.length > 0);
@@ -55,7 +53,6 @@ test('Capture download links target named assets from the advertised release', (
 test('availability is derived from the registry, so the pages cannot go stale', () => {
   const { AVAILABLE, PRIVATE, listNames } = loadSource(new URL('../src/lib/products.ts', import.meta.url));
   assert.equal(AVAILABLE.length + PRIVATE.length, PRODUCT_LIST.length);
-  assert.ok(AVAILABLE.some(product => product.id === 'polaris'), 'Polaris is on sale and must count as available');
   assert.deepEqual(PRIVATE.map(product => product.id), ['deck']);
   assert.equal(listNames(PRIVATE), 'Axio Deck');
   assert.equal(listNames(AVAILABLE.slice(0, 3)), 'Axio, Axio Capture and Axio Analyst');

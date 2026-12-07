@@ -299,62 +299,6 @@ export default function PrivacyPage() {
         </tbody>
       </table>
 
-      <h3 id="polaris">Axio Polaris</h3>
-      <table>
-        <tbody>
-          <tr>
-            <th scope="row">Utility data</th>
-            <td>
-              Notes, to-dos, clipboard history, shelf items, focus rules,
-              session history and user-selected audio stay on the Mac. Polaris
-              uses system stores such as Calendar and Reminders only for the
-              features and permissions you enable.
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Browser companion</th>
-            <td>
-              Blocklists, visits, budgets and optional daily usage totals stay
-              in Chromium’s local extension storage. Session transfer from the
-              Mac is an explicit file export and import, not live sync.
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Network</th>
-            <td>
-              Core utility and focus features require no backend. Requested
-              online features, licence activation and verification, and signed
-              update checks make network requests. The Chromium companion is
-              not included in the Mac download.
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Distribution</th>
-            <td>The signed Mac application is publicly downloadable; its source is private.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Polaris purchases and licensing</h3>
-      <p>
-        Stripe Managed Payments and Link handle payment details, receipts and
-        transaction support under <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>.
-        We do not receive or store your full card number. Our licence service in
-        Singapore stores your purchase email, Stripe order and payment identifiers,
-        licence-key hash, activation identifiers, activation status, and fulfilment
-        and refund records. These records issue and recover your key, enforce the
-        two-Mac limit and apply refunds. They do not contain your notes, clipboard
-        history or screen recordings.
-      </p>
-      <p>
-        Licence emails pass through our transactional mail service to your email
-        provider. The service processes network addresses for abuse prevention.
-        Licensing records and encrypted backups persist to support your perpetual
-        licence; they do not expire automatically. Contact
-        <a href={`mailto:${CONTACT.privacy}`}> {CONTACT.privacy}</a> for access,
-        correction or deletion requests. We will explain any records that must be
-        retained and how deletion affects activation or recovery.
-      </p>
       <h2 id="third">5. Third parties</h2>
       <p>
         We do not sell, rent or trade personal data. We do not run
@@ -362,9 +306,7 @@ export default function PrivacyPage() {
         crates.io, ollama.com, and any update provider named by a product,
         receive requests from software running on your machine at your
         instruction, under their own privacy policies, and we are not a party
-        to those requests. Stripe and Link process Polaris payments as
-        described in section 4; the licence service and the transactional mail
-        service that delivers keys are operated for {COMPANY.name}.
+        to those requests.
       </p>
       <p>
         If you email us, we keep the correspondence for as long as it is needed
@@ -374,12 +316,9 @@ export default function PrivacyPage() {
       <h2 id="rights">6. Your rights</h2>
       <p>
         Website page counts, Cloudflare analytics and connection logs are
-        described in section 3. We also hold the records section 4 describes
-        for a Polaris purchase, and any email you send us. You may ask what we hold
-        about you, ask for it to be corrected, or ask for it to be deleted, and
-        we will do so unless the law requires otherwise; for a Polaris licence
-        we will say which records must be kept for it to keep working and how
-        deletion affects activation and recovery.
+        described in section 3. We also hold any email you send us. You may ask
+        what we hold about you, ask for it to be corrected, or ask for it to be
+        deleted, and we will do so unless the law requires otherwise.
       </p>
       <p>
         {COMPANY.name} is based in Australia and handles any personal

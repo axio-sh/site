@@ -3,7 +3,6 @@ import { Button, StatusBadge as Badge, icons } from "@tessera/ui";
 import type { CSSProperties } from "react";
 import ApprovalTranscript from "@/components/ApprovalTranscript";
 import NetworkTable from "@/components/NetworkTable";
-import PolarisVideo from "@/components/PolarisVideo";
 import ProductRail from "@/components/ProductRail";
 import AppShot from "@/components/AppShot";
 import IconList from "@/components/IconList";
@@ -30,7 +29,7 @@ const RULES = [
   {
     key: "GET /releases/latest",
     title: "No telemetry, anywhere",
-    body: "None of the products reports usage. What leaves the machine is what you pointed the tool at: a model provider, an online feature, licensing, or an update check.",
+    body: "None of the products reports usage. What leaves the machine is what you pointed the tool at: a model provider, an online feature or an update check.",
   },
   {
     key: "not run:",
@@ -45,7 +44,7 @@ const RULES = [
   {
     key: "LICENSE",
     title: "Open where it ships",
-    body: "A product offered for download states its licence: Apache-2.0 for the agent and Capture, MIT for Analyst, a personal licence for Polaris. Deck has none because it is not distributed.",
+    body: "A product offered for download states its licence: Apache-2.0 for the agent and Capture, and MIT for Analyst. Deck has none because it is not distributed.",
   },
 ];
 
@@ -144,53 +143,8 @@ export default function Page() {
 
       <section className="ts-section" data-ruled="" id="products">
         <div className="ts-container">
-          <SectionHeader size="page" scramble={false} reveal={false} title={<>More from Axio.</>} description={<>Five more tools, each with its own repository, its own release and its own colour. What they share with the agent is how they behave.</>} />
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>More from Axio.</>} description={<>Four more tools, each with its own repository, its own release and its own colour. What they share with the agent is how they behave.</>} />
           <ProductRail products={FAMILY} />
-        </div>
-      </section>
-
-      <section
-        className="ts-section" data-ruled=""
-        id="polaris"
-        style={{ "--ts-product-color": PRODUCTS.polaris.color } as CSSProperties}
-      >
-        <div className="ts-container">
-          <div className="ts-split" data-reverse="">
-            <div className="ts-split__text">
-              <h2 className="ts-display" data-size="section">
-                A native Mac utility for the rest of your day.
-              </h2>
-              <p className="ts-lede">
-                Polaris puts a launcher, timers, notes and a place to focus at
-                the notch, in one native app. Your notes, tasks and clipboard
-                stay on the Mac; there is no Polaris cloud.
-              </p>
-              <IconList
-                items={[
-                  { icon: <icons.ShieldIcon />, text: <>Signed and notarised for Apple Silicon, macOS 15 or newer.</> },
-                  { icon: <icons.ClockIcon />, text: <>A 14-day trial that starts when you ask it to. No card.</> },
-                  { icon: <icons.WalletIcon />, text: <>A$59 once, for two Macs. No subscription.</> },
-                ]}
-              />
-              <div className="ts-split-hero__actions">
-                <Button asChild size="lg" variant="primary" tone="product">
-<a href="/products/polaris">
-                  About Polaris
-                </a>
-</Button>
-                <Button asChild size="lg" variant="secondary">
-<a href="/products/polaris#pricing">
-                  Pricing
-                </a>
-</Button>
-              </div>
-            </div>
-            <PolarisVideo
-              name="introduction"
-              label="Polaris introduction: start a timer, pause, save a note and return to it"
-              duration="20 seconds"
-            />
-          </div>
         </div>
       </section>
 

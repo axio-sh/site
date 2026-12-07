@@ -14,7 +14,7 @@ test('legal dates use the owner’s day, full month and year format', () => {
   assert.match(html, /Last updated 2 December 2026/);
   assert.doesNotMatch(html, /Last updated:/);
   assert.match(source('components/LegalPage.tsx'), /updated = LEGAL_UPDATED/);
-  for (const page of ['legal/terms', 'legal/licenses', 'products/polaris/licence']) {
+  for (const page of ['legal/terms', 'legal/licenses']) {
     const pageSource = source(`app/${page}/page.tsx`);
     assert.match(pageSource, /<LegalPage\b/);
     assert.doesNotMatch(pageSource, /updated=/, `${page} must use the shared date`);

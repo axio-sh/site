@@ -13,11 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    {
-      url: `${SITE}/products/polaris/licence`,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
     ...DOC_PAGES.map((page) => ({
       url: `${SITE}${DOCS.href(page.slug)}`,
       changeFrequency: "weekly" as const,

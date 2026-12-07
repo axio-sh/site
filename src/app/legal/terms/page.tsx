@@ -25,7 +25,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of use"
-      summary="These terms cover this website and the scripts it serves. Each product has its own software licence; Polaris uses a personal commercial licence."
+      summary="These terms cover this website and the scripts it serves. Each product has its own software licence."
       current="/legal/terms"
       contents={[{ id: "agreement", label: "Agreement" }, { id: "software", label: "The software is licensed separately" }, { id: "scripts", label: "Install scripts" }, { id: "use", label: "Acceptable use of the site" }, { id: "ai", label: "Software that acts on your behalf" }, { id: "ip", label: "Intellectual property and trademarks" }, { id: "warranty", label: "No warranty" }, { id: "liability", label: "Limitation of liability" }, { id: "consumer", label: "Australian Consumer Law" }, { id: "law", label: "Governing law" }, { id: "changes", label: "Changes" }, { id: "contact", label: "Contact" }]}
     >
@@ -61,10 +61,6 @@ export default function TermsPage() {
         </li>
         <li>
           <strong>Axio Deck:</strong>{" "}not distributed; no licence is granted.
-        </li>
-        <li>
-          <strong>Axio Polaris:</strong>{" "}<a href="/products/polaris/licence">personal commercial licence</a>;
-          third-party and previously MIT-licensed components retain their own terms.
         </li>
       </ul>
       <p>
@@ -118,9 +114,7 @@ export default function TermsPage() {
         agent you already have against a model server you chose, and that agent
         acts under its own permissions. Axio Analyst sends analysis context to
         a model provider you chose and returns that provider’s output. Axio
-        Deck makes changes to a Windows machine at your direction. Polaris
-        sends a request to an online provider only for an action you configured
-        to use one. In each case <strong>you decide what to approve and where to run it</strong>
+        Deck makes changes to a Windows machine at your direction. In each case <strong>you decide what to approve and where to run it</strong>
         . Model output can be wrong. The products show you what they are about
         to do so that you can judge it; the judgement is yours, and so is the
         responsibility for what you approve.

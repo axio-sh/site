@@ -64,15 +64,14 @@ products follow as the family. It has these routes:
 
 | Route | Is |
 | --- | --- |
-| `/` | The landing page: the hero with the agent's approval prompt, the three ways in, the desktop app in development, the other five products as a rail, Polaris's film, the network table, the rules ledger, and the Umbra attribution |
+| `/` | The landing page: the hero with the agent's approval prompt, the three ways in, the desktop app in development, the other four products as a rail, the network table, the rules ledger, and the Umbra attribution |
 | `/products` | The product index and a status table |
-| `/products/agent`, `/products/capture`, `/products/analyst`, `/products/deck`, `/products/local`, `/products/polaris` | One page per product: drawn interface, behaviours, verification ledger, install, download or private-development status |
+| `/products/agent`, `/products/capture`, `/products/analyst`, `/products/deck`, `/products/local` | One page per product: drawn interface, behaviours, verification ledger, install, download or private-development status |
 | `/app` | The desktop app: what it does and where it stands, with pictures of the app itself. In development, no download |
-| `/products/polaris/licence` | The paid product's licence, delivery and refund terms |
 | `/docs`, `/docs/<page>` | The agent's documentation: the README its release was tagged with, a section to a page |
 | `/changelog`, `/changelog/feed.xml` | Every release of the agent with its notes, and the same as an Atom feed |
-| `/products/<product>/docs` | Each other product's README on one page: Capture, Analyst, Local, Polaris and Deck |
-| `/products/<product>/changelog` | Capture's, Analyst's and Polaris's releases; Capture and Analyst also have `feed.xml` |
+| `/products/<product>/docs` | Each other product's README on one page: Capture, Analyst, Local and Deck |
+| `/products/<product>/changelog` | Capture's and Analyst's releases, each with `feed.xml` |
 | `/download` | Every product's install route on one page |
 | `/about` | What the brand is, the rules, licensing, how the site is operated, who builds it |
 | `/legal/privacy`, `/legal/terms`, `/legal/security`, `/legal/licenses` | The legal pages, written for what the products actually do |
@@ -97,11 +96,11 @@ only what is this site's. So the pages say what those documents say, which
 is the site's content rule kept by construction.
 
 The agent's README is long, so `DOC_PAGES` places each `##` section on a
-page under `/docs`. The other five products each get one page, at
+page under `/docs`. The other four products each get one page, at
 `/products/<product>/docs`, with the whole README on it. `FAMILY` in
 `src/lib/docs.ts` says which of them are open source. For an open product a
-link to a file leads to that file at the copied commit. Polaris and Deck are
-private, so a link into their repository becomes plain words.
+link to a file leads to that file at the copied commit. Deck is private, so
+a link into its repository becomes plain words.
 
 | Product | Copied at | Changelog |
 | --- | --- | --- |
@@ -109,7 +108,6 @@ private, so a link into their repository becomes plain words.
 | Capture | the tag of `CAPTURE_VERSION` | yes, with a feed |
 | Analyst | a commit of `main` | yes, with a feed |
 | Local | a commit of `main` | none: nothing of it is released |
-| Polaris | a commit of `main` | yes, read from `apps/macos/CHANGELOG.md`; no feed, because most entries carry no date |
 | Deck | a commit of `main` | none: it keeps no changelog file |
 
 After a release, with the product's version moved in `src/lib/products.ts`:
@@ -118,7 +116,7 @@ After a release, with the product's version moved in `src/lib/products.ts`:
 node scripts/sync-docs.mjs <path to a checkout of the product> <tag or commit> [product]
 ```
 
-The product is `axio` unless named: `capture`, `analyst`, `local`, `polaris`
+The product is `axio` unless named: `capture`, `analyst`, `local`
 or `deck`.
 
 `tests/docs.test.mjs` and `tests/docs-copies.test.mjs` fail when a copy is
@@ -165,7 +163,7 @@ a claim, not a measurement, and the privacy policy and each product page say
 what actually leaves the machine.
 
 **Every product owns a colour**, declared once as `--p-agent`, `--p-capture`,
-`--p-analyst`, `--p-deck`, `--p-local` and `--p-polaris` in `globals.css` and threaded through as `--pc` on
+`--p-analyst`, `--p-deck` and `--p-local` in `globals.css` and threaded through as `--pc` on
 whatever subtree belongs to that product: its badge, its icon tile, its card's
 tagline and bullets, its page's primary button and headline accent. Chrome
 never borrows a product colour. The site's own accent is the agent's periwinkle
@@ -195,11 +193,7 @@ and `tests/app.test.mjs` fails when a picture is not the recorded one.
 Capture, Analyst and Deck use responsive drawn interfaces (their `*Mock.tsx`
 components). These illustrations
 are `aria-hidden`, their labels are spans rather than headings, and their facts
-are stated in adjacent text. Polaris uses four real-app demos in the site's
-`.film` frame (`PolarisVideo.tsx`): separate landscape and portrait edits,
-click-to-play, static posters, the control in the top corner so it never covers
-a poster's caption. Its page is the one centred, film-led product page
-(`.phero--center`), on the same tokens, type and buttons as the rest.
+are stated in adjacent text.
 The icons are
 drawn too, on a 24-unit grid at a 1.6 stroke, in `Icons.tsx`, and the product
 glyphs there are the same shapes the products' app icons carry; the
@@ -339,9 +333,7 @@ the privacy policy's per-product tables were written from each product's
 dependencies and source (no telemetry anywhere; the agent talks to the
 provider you configure and to the MCP servers and addresses a turn uses; Capture's only outbound call is its signed updater;
 Analyst goes through the CLI you chose plus one catalogue call to ollama.com;
-Deck makes no network requests of its own; Polaris keeps core utility and focus
-state local while requested online features, licensing and future updates may
-use the network), and a change to any of that has to
+Deck makes no network requests of its own), and a change to any of that has to
 reach `legal/privacy/page.tsx` in the same change.
 
 The verification tables are the parts most likely to go stale, because they
@@ -391,8 +383,7 @@ Three things the policy depends on, each of which fails silently if it changes:
   Cloudflare feature that injects a third-party origin, Web Analytics among
   them, needs that host added or it is blocked with no visible error.
 
-Files nginx serves directly never reach this handler. The Polaris downloads set
-their own headers in the control plane's `infra/routing/polaris-locations.conf`.
+Files nginx serves directly never reach this handler.
 
 
 ## Test coverage
@@ -403,7 +394,7 @@ routes are unique, check downloads use the advertised release asset URLs, and
 assert the security headers keep the directives worth setting and stay in step
 with the collector the layout loads. They do not assert external assets exist or
 replace browser/runtime acceptance; the headers were separately confirmed on the
-standalone build with no console violations on the Polaris page. A missing suite fails instead of reporting
+standalone build with no console violations. A missing suite fails instead of reporting
 zero tests as success. The lockfile is this repository's `pnpm-lock.yaml`.
 `tests/visual/capture.mjs <outDir> [baseUrl]` takes full-page screenshots of
 every route at 390, 768 and 1440 px against a running build, with off-origin
@@ -412,23 +403,11 @@ requests blocked so two runs of one build are byte-identical.
 Frontend lint and standalone typecheck commands: [September 5 verification](https://github.com/axio-sh/docs/blob/main/receipts/2026-09/lint-verification-2026-09-05.md).
 
 
-## Polaris customer page and demos
-
-The [product page](https://axio.sh/products/polaris) advertises the notarized
-version selected by `POLARIS_VERSION` in `src/lib/products.ts` (0.3.5 / 215), an explicit 14-day trial and A$59 once for two Macs.
-The 0.3.5 release adds the Wallpaper Browser and thirteen QA repairs; native
-acceptance and remaining limits are recorded in the Polaris product repository.
-Stripe checkout is live. The page leads with the introduction, then timer,
-notes and launcher examples, local-data/permission details, pricing and FAQ.
-
-Eight silent H.264 edits and their posters live under `public/demos/polaris/launch`.
-Real sample-data footage comes from customer build 103 in the isolated macOS VM;
-the edit cards use the new 104 compass icon. `PolarisVideo.tsx` requests media
-only after Play and selects portrait edits on phones. The social preview and
-vector icon are alongside the demo directory. No synthetic app UI is used.
-
 The image must carry `public/` alongside Next.js standalone output; the
 workspace Dockerfile copies it.
-Verify the page and media separately after deployment. See
-[the redesign record](https://github.com/axio-sh/docs/blob/main/receipts/2026-09/polaris-page-redesign-2026-09-10.md) for current checks;
-[September 9 capture evidence](https://github.com/axio-sh/docs/blob/main/receipts/2026-09/polaris-real-demos-2026-09-09.md) is historical.
+
+## Retired: Axio Polaris
+
+Axio Polaris, the native Mac utility, was retired on 2026-12-07. Its product
+pages, licence page, demos, downloads and documentation copies were removed;
+its repository is archived at `umbral-archive/axio-polaris`.

@@ -1,7 +1,7 @@
 // Copies a product's README and changelog from a checkout of its repository,
 // as a commit holds them, and records where they came from and their digests:
 //   node scripts/sync-docs.mjs <path to the checkout> <tag or commit> [product]
-// The product is `axio` unless named: capture, analyst, local, polaris, deck.
+// The product is `axio` unless named: capture, analyst, local, deck.
 // The docs pages and the changelogs are drawn from these copies, so they say
 // what the product's own documents say and nothing else.
 import { execFileSync } from 'node:child_process';
@@ -15,7 +15,6 @@ const PRODUCTS = {
   analyst: { 'README.md': 'README.md', 'CHANGELOG.md': 'CHANGELOG.md' },
   // Nothing of Local is released yet, so its changelog has no release to show.
   local: { 'README.md': 'README.md' },
-  polaris: { 'README.md': 'README.md', 'CHANGELOG.md': 'apps/macos/CHANGELOG.md' },
   // Deck keeps no changelog.
   deck: { 'README.md': 'README.md' },
 };

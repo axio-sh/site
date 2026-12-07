@@ -12,8 +12,7 @@ export type ProductId =
   | "capture"
   | "analyst"
   | "deck"
-  | "local"
-  | "polaris";
+  | "local";
 
 export interface Product {
   id: ProductId;
@@ -52,13 +51,6 @@ export interface Product {
 export const AXIO_VERSION = "0.12.0";
 export const CAPTURE_VERSION = "0.1.0";
 export const ANALYST_VERSION = "0.9.0";
-export const POLARIS_VERSION = "0.3.5";
-
-/** The notarised Mac build, served by the deployment (404 under `next dev`). */
-export const POLARIS_DOWNLOAD = `/downloads/polaris/Axio-Polaris-${POLARIS_VERSION}.dmg`;
-/** Stripe checkout for the personal licence. Price and terms: /products/polaris/licence. */
-export const POLARIS_BUY = "https://buy.stripe.com/dRm8wQ6GA7MWfcF4V73gk00";
-export const POLARIS_PRICE = "A$59";
 
 /** The coding agent's public repository, and the remote its install commands name. */
 export const AGENT_INSTALL_REPO = "https://github.com/umbra-me/axio";
@@ -174,31 +166,6 @@ export const PRODUCTS: Record<ProductId, Product> = {
     network: "Makes no network requests of its own.",
     docs: "/products/deck/docs",
   },
-  polaris: {
-    id: "polaris",
-    name: "Axio Polaris",
-    short: "Polaris",
-    tagline: "A native Mac utility for the rest of your day",
-    description:
-      "Open tools from one launcher, keep useful things at the notch, and run local focus sessions that can hide selected apps. Polaris brings the small utilities around a Mac into one native place.",
-    status: "released",
-    statusLabel: `${POLARIS_VERSION} released`,
-    repo: null,
-    license: "Personal commercial licence",
-    platforms: ["macOS 15+ on Apple Silicon"],
-    stack: "Swift, SwiftUI and AppKit",
-    features: [
-      "Launcher, notch, shelf and quick notes",
-      "Music, timers, calendar and to-dos",
-      "Clipboard history and screen capture",
-      "Local focus sessions, blocklists and breaks",
-    ],
-    color: "var(--ts-product-polaris)",
-    network:
-      "Core utility and focus state stays local. Requested online features, licensing and update checks use the network; the current Chromium companion stores its rules and usage only in the browser.",
-    docs: "/products/polaris/docs",
-    changelog: "/products/polaris/changelog",
-  },
 };
 
 /** The agent's release page for the advertised version. */
@@ -210,7 +177,6 @@ export const PRODUCT_LIST: Product[] = [
   PRODUCTS.analyst,
   PRODUCTS.deck,
   PRODUCTS.local,
-  PRODUCTS.polaris,
 ];
 
 export const productHref = (id: ProductId) => `/products/${id}`;
@@ -221,13 +187,13 @@ export const FAMILY: Product[] = PRODUCT_LIST.filter((p) => p.id !== "agent");
 /**
  * The products a visitor can obtain today, and the ones still private. Pages
  * that state availability derive the sentence from these rather than writing
- * it out: the written version said "Deck and Polaris remain private" for two
- * weeks after Polaris went on sale.
+ * it out: a written version once said two products remained private for two
+ * weeks after one of them went on sale.
  */
 export const AVAILABLE: Product[] = PRODUCT_LIST.filter((p) => p.status !== "private");
 export const PRIVATE: Product[] = PRODUCT_LIST.filter((p) => p.status === "private");
 
-/** "Axio Deck", "Axio Deck and Axio Polaris", … for a sentence. */
+/** "Axio Deck", "Axio Deck and Axio Local", … for a sentence. */
 export const listNames = (products: Product[]) =>
   products.map((p) => p.name).reduce((sentence, name, i, all) => {
     if (i === 0) return name;

@@ -67,10 +67,9 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./node_modules/geist/dist/fonts/**/*"],
   },
   agentRules: false,
-  // The site sells a paid product and links to checkout, so it carries the
-  // same header set as the other Umbra surfaces. Files nginx serves itself,
-  // the Polaris downloads among them, never reach this handler and set their
-  // own headers in infra/routing/polaris-locations.conf in the control plane.
+  // The site carries the same header set as the other Umbra surfaces. Files
+  // nginx serves itself never reach this handler and set their own headers in
+  // the control plane.
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
