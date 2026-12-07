@@ -245,7 +245,7 @@ cargo install --git ${local.repo} --locked
           <p className="ts-text ts-note" data-tone="muted">
             <a href="/products/polaris">about Axio Polaris</a> ·{" "}
             <a href="/products/polaris#pricing">buy a licence</a> ·{" "}
-            <a href="/products/polaris/licence">licence and refund details</a>
+            <a href="https://umbral.au/legal/terms#polaris">licence and refund details</a>
           </p>
         </div>
       </section>

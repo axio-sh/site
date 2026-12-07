@@ -13,11 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    {
-      url: `${SITE}/products/polaris/licence`,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
     ...DOC_PAGES.map((page) => ({
       url: `${SITE}${DOCS.href(page.slug)}`,
       changeFrequency: "weekly" as const,
@@ -32,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE}/download`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.5 },
-    ...NAV.legal.map((item) => ({
+    ...NAV.legal.filter((item) => item.href.startsWith("/")).map((item) => ({
       url: `${SITE}${item.href}`,
       changeFrequency: "monthly" as const,
       priority: 0.3,

@@ -134,10 +134,10 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Read the{" "}
-        <a href="/products/polaris/licence">
+        <a href="https://umbral.au/legal/terms#polaris">
           personal licence, delivery and refund information
         </a>{" "}
-        and <a href="/legal/privacy#polaris">Polaris privacy details</a>.
+        and <a href="https://umbral.au/legal/privacy#polaris">Polaris privacy details</a>.
         Billing receipts and transaction support are provided through Stripe
         Managed Payments and Link.
       </>
@@ -287,7 +287,7 @@ export default function PolarisPage() {
 
       <section className="ts-section" data-ruled="">
         <div className="ts-container">
-          <SectionHeader size="page" scramble={false} reveal={false} title={<>Your tools. Your say.</>} description={<><a href="/legal/privacy#polaris">Read the privacy details</a>: what Polaris stores, what it sends, and for which action.</>} />
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>Your tools. Your say.</>} description={<><a href="https://umbral.au/legal/privacy#polaris">Read the privacy details</a>: what Polaris stores, what it sends, and for which action.</>} />
           <FeatureGrid variant="bordered" items={PRINCIPLES} />
         </div>
       </section>
@@ -335,7 +335,7 @@ export default function PolarisPage() {
                       Your free trial never automatically charges you. Your statement
                       shows this purchase as Link.com* Axio.sh, because Stripe handles
                       payment and tax for Axio.{" "}
-                      <a href="/products/polaris/licence">Licence and refund details</a>.
+                      <a href="https://umbral.au/legal/terms#polaris">Licence and refund details</a>.
                     </p>
                   </>
                 }

@@ -71,6 +71,14 @@ const nextConfig: NextConfig = {
   // same header set as the other Umbra surfaces. Files nginx serves itself,
   // the Polaris downloads among them, never reach this handler and set their
   // own headers in infra/routing/polaris-locations.conf in the control plane.
+  async redirects() {
+    return [
+      { source: "/legal", destination: "https://umbral.au/legal", permanent: true },
+      { source: "/legal/privacy", destination: "https://umbral.au/legal/privacy#axio", permanent: true },
+      { source: "/legal/terms", destination: "https://umbral.au/legal/terms#axio", permanent: true },
+      { source: "/products/polaris/licence", destination: "https://umbral.au/legal/terms#polaris", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

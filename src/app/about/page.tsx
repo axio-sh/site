@@ -92,7 +92,7 @@ export default function AboutPage() {
           <p>
             The agent, Axio Capture and Axio Local are Apache-2.0. Axio Analyst
             is MIT. Axio Polaris is distributed under a{" "}
-            <a href="/products/polaris/licence">personal commercial licence</a>,
+            <a href="https://umbral.au/legal/terms#polaris">personal commercial licence</a>,
             and Axio Deck is private with no published licence yet. The{" "}
             <a href="/legal/licenses">licences page</a>{" "}lists each one with the
             third-party attributions the products carry, and the trademark
@@ -111,7 +111,7 @@ export default function AboutPage() {
             The site counts page loads and presses on a few marked links as
             anonymous hourly totals through Umbra’s own collector, with no
             cookie and no visitor identifier. The{" "}
-            <a href="/legal/privacy">privacy policy</a>{" "}describes exactly what
+            <a href="https://umbral.au/legal/privacy#axio">privacy policy</a>{" "}describes exactly what
             that means.
           </p>
 
