@@ -9,7 +9,7 @@ Node >=24 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, 
 
 ## Architecture
 
-Preserve product behavior, package namespaces, analytics security headers and Polaris routes. All dependency resolution and production tracing stay inside this checkout. Tests are source acceptance; browser/native/production evidence is separate. Do not commit, push, publish, install native software or operate production without authorization. Use synthetic local fixtures; never copy .env or credentials.
+Preserve product behavior, package namespaces, and analytics security headers. All dependency resolution and production tracing stay inside this checkout. Tests are source acceptance; browser/native/production evidence is separate. Do not commit, push, publish, install native software or operate production without authorization. Use synthetic local fixtures; never copy .env or credentials.
 
 ## Private package access
 

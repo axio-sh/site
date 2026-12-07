@@ -5,7 +5,7 @@ import { LEGAL_UPDATED, NAV } from "@/lib/site";
 // The frame every legal page shares: heading, summary, the date the text last
 // changed, a contents box, and a row of links to the other legal pages with
 // the current one marked. A page that belongs to a product rather than to the
-// site (the Polaris licence) shows the way back to its product instead.
+// site shows the way back to its product instead.
 export default function LegalPage({
   title,
   summary,

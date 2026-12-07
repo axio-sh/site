@@ -46,7 +46,7 @@ export default function AboutPage() {
             desktop app, which is in development, is a Rust server with a web
             interface. Axio Local is a Rust launcher for the agent and the
             other agents you already run. Axio Capture and Deck are Rust behind Tauri. Analyst
-            is Python inside Binary Ninja. Polaris is native Swift for macOS.
+            is Python inside Binary Ninja.
             Nothing is shared at runtime; what is shared is a set of rules
             about behaviour, and the name.
           </p>
@@ -82,8 +82,7 @@ export default function AboutPage() {
             <li>
               <strong>Open where it ships.</strong>{" "}A product that is offered
               for download states its licence: the agent, Capture, Analyst and
-              Local are open source, and Polaris is sold under a personal
-              licence with its terms published. One that is not yet ready to
+              Local are open source. One that is not yet ready to
               be judged stays private until it is.
             </li>
           </ul>
@@ -91,9 +90,7 @@ export default function AboutPage() {
           <h2>How it is licensed</h2>
           <p>
             The agent, Axio Capture and Axio Local are Apache-2.0. Axio Analyst
-            is MIT. Axio Polaris is distributed under a{" "}
-            <a href="https://umbral.au/legal/terms#polaris">personal commercial licence</a>,
-            and Axio Deck is private with no published licence yet. The{" "}
+            is MIT, and Axio Deck is private with no published licence yet. The{" "}
             <a href="/legal/licenses">licences page</a>{" "}lists each one with the
             third-party attributions the products carry, and the trademark
             position: the open-source licences cover the code, not the Axio and

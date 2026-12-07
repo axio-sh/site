@@ -10,7 +10,7 @@ const content = new URL('../content/', import.meta.url);
 const products = readdirSync(content, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
 test('every product with pages here has its documents copied', () => {
-  assert.deepEqual(products.toSorted(), ['analyst', 'axio', 'capture', 'deck', 'local', 'polaris']);
+  assert.deepEqual(products.toSorted(), ['analyst', 'axio', 'capture', 'deck', 'local']);
 });
 
 for (const product of products) {

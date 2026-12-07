@@ -10,7 +10,6 @@ export const ROUTES = [
   "/products/capture",
   "/products/deck",
   "/products/local",
-  "/products/polaris",
   "/legal/security",
   "/legal/licenses",
   "/this-route-does-not-exist",

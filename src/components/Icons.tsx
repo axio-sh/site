@@ -61,22 +61,12 @@ export function IconDeck() {
   );
 }
 
-export function IconPolaris() {
-  return (
-    <svg {...base}>
-      <path d="M12 3 5 21l7-4 7 4L12 3Z" />
-      <path d="M12 3v14" />
-    </svg>
-  );
-}
-
 export const PRODUCT_ICONS: Record<ProductId, () => React.JSX.Element> = {
   agent: IconAgent,
   capture: IconCapture,
   analyst: IconAnalyst,
   deck: IconDeck,
   local: IconHome,
-  polaris: IconPolaris,
 };
 
 export function IconArrowUpRight() {

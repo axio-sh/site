@@ -67,16 +67,14 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./node_modules/geist/dist/fonts/**/*"],
   },
   agentRules: false,
-  // The site sells a paid product and links to checkout, so it carries the
-  // same header set as the other Umbra surfaces. Files nginx serves itself,
-  // the Polaris downloads among them, never reach this handler and set their
-  // own headers in infra/routing/polaris-locations.conf in the control plane.
+  // The site carries the same header set as the other Umbra surfaces. Files
+  // nginx serves itself never reach this handler and set their own headers in
+  // the control plane.
   async redirects() {
     return [
       { source: "/legal", destination: "https://umbral.au/legal", permanent: true },
       { source: "/legal/privacy", destination: "https://umbral.au/legal/privacy#axio", permanent: true },
       { source: "/legal/terms", destination: "https://umbral.au/legal/terms#axio", permanent: true },
-      { source: "/products/polaris/licence", destination: "https://umbral.au/legal/terms#polaris", permanent: true },
     ];
   },
   async headers() {

@@ -30,7 +30,7 @@ export default function SecurityPage() {
       summary="How to report a vulnerability, what each product does to protect you, and what it deliberately does not do. The second half matters as much as the first."
       updated="29 November 2026"
       current="/legal/security"
-      contents={[{ id: "report", label: "Reporting a vulnerability" }, { id: "supported", label: "Supported versions" }, { id: "agent", label: "The coding agent" }, { id: "capture", label: "Axio Capture" }, { id: "analyst", label: "Axio Analyst" }, { id: "deck", label: "Axio Deck" }, { id: "polaris", label: "Axio Polaris" }, { id: "site", label: "This website" }]}
+      contents={[{ id: "report", label: "Reporting a vulnerability" }, { id: "supported", label: "Supported versions" }, { id: "agent", label: "The coding agent" }, { id: "capture", label: "Axio Capture" }, { id: "analyst", label: "Axio Analyst" }, { id: "deck", label: "Axio Deck" }, { id: "site", label: "This website" }]}
     >
 
       <h2 id="report">1. Reporting a vulnerability</h2>
@@ -92,13 +92,6 @@ export default function SecurityPage() {
           <tr>
             <th scope="row">Axio Deck</th>
             <td>Private and not distributed.</td>
-          </tr>
-          <tr>
-            <th scope="row">Axio Polaris</th>
-            <td>
-              The latest notarised release. Installed copies update themselves
-              from signed builds.
-            </td>
           </tr>
         </tbody>
       </table>
@@ -265,30 +258,7 @@ export default function SecurityPage() {
         </li>
       </ul>
 
-      <h2 id="polaris">7. Axio Polaris</h2>
-      <ul>
-        <li>
-          The Mac app is signed and notarised, and updates are signed builds
-          checked before they are installed.
-        </li>
-        <li>
-          Notes, tasks and clipboard history are local files. The licence
-          service receives a purchase email, a key hash and activation
-          identifiers, and never the content of those stores.
-        </li>
-        <li>
-          Locked Focus sessions are a self-imposed control, not a security
-          boundary: they cannot stop force quit, uninstall or an administrator.
-          The product page says so where the feature is described.
-        </li>
-        <li>
-          A licence key is a credential. Seat release and key recovery are
-          served under this domain and ask for the key or the purchase email;
-          support never asks for card details.
-        </li>
-      </ul>
-
-      <h2 id="site">8. This website</h2>
+      <h2 id="site">7. This website</h2>
       <ul>
         <li>
           Static build, no database, no accounts, no cookies or local storage,

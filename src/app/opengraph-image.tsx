@@ -28,7 +28,6 @@ const PRODUCTS = [
   ["Analyst", VIOLET],
   ["Deck", AMBER],
   ["Local", "#7ed7b5"],
-  ["Polaris", "#7fb9f5"],
 ] as const;
 
 export default function OpengraphImage() {
