@@ -28,7 +28,7 @@ export default function SecurityPage() {
     <LegalPage
       title="Security"
       summary="How to report a vulnerability, what each product does to protect you, and what it deliberately does not do. The second half matters as much as the first."
-      updated="29 November 2026"
+      updated="9 December 2026"
       current="/legal/security"
       contents={[{ id: "report", label: "Reporting a vulnerability" }, { id: "supported", label: "Supported versions" }, { id: "agent", label: "The coding agent" }, { id: "capture", label: "Axio Capture" }, { id: "analyst", label: "Axio Analyst" }, { id: "deck", label: "Axio Deck" }, { id: "site", label: "This website" }]}
     >

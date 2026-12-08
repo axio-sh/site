@@ -342,8 +342,8 @@ meets its endpoint, a platform is exercised, or a release is cut. A page
 claiming a path is unverified after it has been verified is a smaller problem
 than the reverse, but both are wrong.
 
-The contact addresses in `site.ts` (`privacy@`, `legal@`, `security@umbra.me`)
-are the ones umbra.me publishes. The legal pages' date lives in `LEGAL_UPDATED`
+The contact addresses in `site.ts` (`privacy@`, `legal@`, `security@umbral.au`)
+are Umbral's, the same ones umbral.au and umbra.me publish. The legal pages' date lives in `LEGAL_UPDATED`
 and must move when their text does.
 
 ## Deployment

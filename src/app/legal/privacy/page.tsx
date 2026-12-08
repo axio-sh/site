@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       summary="The tools keep their core data on your machine. Purchases, licence activation and support use the limited personal information described below."
-      updated="2 December 2026"
+      updated="9 December 2026"
       current="/legal/privacy"
       contents={[{ id: "who", label: "Who we are" }, { id: "scope", label: "What this policy covers" }, { id: "site", label: "This website" }, { id: "software", label: "The software" }, { id: "third", label: "Third parties" }, { id: "rights", label: "Your rights" }, { id: "children", label: "Children" }, { id: "changes", label: "Changes" }, { id: "contact", label: "Contact" }]}
     >
