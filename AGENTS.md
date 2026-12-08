@@ -5,7 +5,7 @@
 Run all package commands through `node scripts/private-registry.mjs -- pnpm <command>` from this owning install root.
 
 Node >=24 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build` and `pnpm dev` from this repository. For authenticated private package setup, read
-`~/umbral/axio/docs/components/axio-sh/development/axio-sh-development.md`. No parent install or sibling dist is needed. `pnpm release:check` rejects local fixture selections; hosted CI and production remain separate gates.
+`~/umbral/vault/axio/components/axio-sh/development/axio-sh-development.md`. No parent install or sibling dist is needed. `pnpm release:check` rejects local fixture selections; hosted CI and production remain separate gates.
 
 ## Architecture
 
@@ -29,14 +29,28 @@ Installs/checks stay in this product's owning install root. No production
 credentials are rendered; databases, providers and native app acceptance remain
 separate. The control-plane guide is `docs/development/local-source.md`.
 
-## Umbra CLI entry point
+## Umbra CLI
 
 Read the [Umbra CLI development guide](https://github.com/axio-sh/docs/blob/main/components/axio-sh/axio-sh-umbra-cli-development.md)
 for this repository's exact Umbra CLI source actions and routed-preview availability. Use its stable component ID
-`axio/site`; installs remain in the owned recipe's install root. Preserve
+Check and build from this checkout with `umbra products --root . check axio/site`
+(and `build`). Its stable component ID is `axio/site`; installs remain in the owned recipe's install root. Preserve
 all existing native, provider, data, publication and production constraints.
 
 Managed previews declare local dependencies in `umbra.dev.yaml`. Inspect them
 with `umbra dev --plan` and `umbra dev --deps`; `umbra stop` releases shared
 leases and stops only unshared containers started by that workflow. Do not use
 broad Docker down/remove commands to stop a source preview.
+
+## Docs
+
+This repository's notes are in the Umbral vault (`~/umbral/vault`), not in
+this repository. Start at its component note, then the brand's home note:
+
+1. `~/umbral/vault/axio/components/axio-sh/Axio site.md`: what this
+   repository is, where it runs and how it's released.
+2. `~/umbral/vault/axio/Axio.md`: the brand and its other components.
+
+Without the vault on this machine, the same paths are in
+[axio-sh/docs](https://github.com/axio-sh/docs). Find any note with
+`python3 ~/umbral/vault/handbook/tools/find-note.py <component-id or name>`.
