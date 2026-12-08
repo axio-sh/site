@@ -33,3 +33,12 @@ test('the terms are governed by the law of Western Australia', () => {
   assert.match(terms, /governed by the laws of \{COMPANY\.jurisdiction\}/);
   assert.match(terms, /courts of \{COMPANY\.courts\}/);
 });
+
+// Umbral answers privacy, legal and security mail at its own domain.
+test('the contact addresses are Umbral\'s umbral.au ones', () => {
+  const site = source('lib/site.ts');
+  assert.match(site, /privacy: "privacy@umbral\.au",/);
+  assert.match(site, /legal: "legal@umbral\.au",/);
+  assert.match(site, /security: "security@umbral\.au",/);
+  assert.doesNotMatch(site, /@umbra\.me/);
+});

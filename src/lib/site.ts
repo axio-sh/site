@@ -37,13 +37,13 @@ export const COMPANY = {
 };
 
 export const CONTACT = {
-  privacy: "privacy@umbra.me",
-  legal: "legal@umbra.me",
-  security: "security@umbra.me",
+  privacy: "privacy@umbral.au",
+  legal: "legal@umbral.au",
+  security: "security@umbral.au",
 };
 
 /** Default visible legal date; pages with newer policy text override it. */
-export const LEGAL_UPDATED = "2 December 2026";
+export const LEGAL_UPDATED = "9 December 2026";
 
 export const NAV = {
   main: [
