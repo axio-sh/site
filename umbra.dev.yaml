@@ -6,7 +6,7 @@ hosts:
 - windows
 tools:
 - executable: pnpm
-  version: 26.8.1
+  version: 26.12.0
   arguments:
   - --config.verify-deps-before-run=false
   - exec
