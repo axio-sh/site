@@ -10,17 +10,17 @@ overrides:
   sharp: 0.35.5
   source-map-js: 1.2.2
   next: 16.4.6
-  '@tessera/token-build': 0.1.8
-  '@tessera/tokens': 0.1.8
-  '@tessera/contracts': 0.1.8
-  '@tessera/css': 0.1.8
-  '@tessera/themes': 0.1.8
-  '@tessera/ui': 0.1.8
-  '@tessera/marketing': 0.1.8
-  '@tessera/patterns': 0.1.8
-  '@tessera/shells': 0.1.8
-  '@tessera/mocks': 0.1.8
-  '@tessera/next': 0.1.8
+  '@tessera/token-build': 0.1.9
+  '@tessera/tokens': 0.1.9
+  '@tessera/contracts': 0.1.9
+  '@tessera/css': 0.1.9
+  '@tessera/themes': 0.1.9
+  '@tessera/ui': 0.1.9
+  '@tessera/marketing': 0.1.9
+  '@tessera/patterns': 0.1.9
+  '@tessera/shells': 0.1.9
+  '@tessera/mocks': 0.1.9
+  '@tessera/next': 0.1.9
 allowBuilds:
   esbuild: true
   sharp: true
