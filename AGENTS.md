@@ -2,7 +2,7 @@
 
 ## Commands
 
-Run all package commands through `node scripts/private-registry.mjs -- pnpm <command>` from this owning install root.
+Run all package commands through `umbra registry exec -- pnpm <command>` from this owning install root.
 
 Node >=24 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build` and `pnpm dev` from this repository. For authenticated private package setup, read
 `~/umbral/vault/axio/components/axio-sh/development/axio-sh-development.md`. No parent install or sibling dist is needed. `pnpm release:check` rejects local fixture selections; hosted CI and production remain separate gates.
@@ -13,7 +13,7 @@ Preserve product behavior, package namespaces, and analytics security headers. A
 
 ## Private package access
 
-Tessera dependencies select authenticated immutable `0.1.8` packages; other first-party dependencies retain their existing pins from `https://localhost:4874/`. The recipe uses the owning install root's `scripts/private-registry.mjs` runner to load dedicated reader configuration outside source, including when the CLI clears ambient environment variables. Preserve synthetic-data and native/production gates. No public fallback, credentials in source, parent installation or sibling dist is allowed.
+Tessera dependencies select authenticated immutable `0.1.8` packages; other first-party dependencies retain their existing pins from `https://localhost:4874/`. The recipe runs package commands through `umbra registry exec`, which loads dedicated reader configuration outside source, including when the CLI clears ambient environment variables. Preserve synthetic-data and native/production gates. No public fallback, credentials in source, parent installation or sibling dist is allowed.
 
 ## Managed local source development
 
