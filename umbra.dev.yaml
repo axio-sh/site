@@ -16,41 +16,46 @@ tools:
   version: 11.24.0
 actions:
   prepare:
-  - executable: node
+  - executable: umbra
     arguments:
-    - scripts/private-registry.mjs
+    - registry
+    - exec
     - --
     - pnpm
     - install
     - --frozen-lockfile
     cwd: .
   check:
-  - executable: node
+  - executable: umbra
     arguments:
-    - scripts/private-registry.mjs
+    - registry
+    - exec
     - --
     - pnpm
     - check
     cwd: .
-  - executable: node
+  - executable: umbra
     arguments:
-    - scripts/private-registry.mjs
+    - registry
+    - exec
     - --
     - pnpm
     - release:test
     cwd: .
   build:
-  - executable: node
+  - executable: umbra
     arguments:
-    - scripts/private-registry.mjs
+    - registry
+    - exec
     - --
     - pnpm
     - build
     cwd: .
   release:
-  - executable: node
+  - executable: umbra
     arguments:
-    - scripts/private-registry.mjs
+    - registry
+    - exec
     - --
     - pnpm
     - release:check
