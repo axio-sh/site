@@ -5,10 +5,10 @@
 Run from this checkout using the toolchain in `umbra.dev.yaml` and pnpm@11.24.0. This install root owns its manifest and lockfile. First-party packages select the exact private versions pinned in `package.json`; no parent install or sibling build is needed.
 
 ```sh
-node scripts/private-registry.mjs -- pnpm install --frozen-lockfile
-node scripts/private-registry.mjs -- pnpm check
-node scripts/private-registry.mjs -- pnpm build
-node scripts/private-registry.mjs -- pnpm release:check
+umbra registry exec -- pnpm install --frozen-lockfile
+umbra registry exec -- pnpm check
+umbra registry exec -- pnpm build
+umbra registry exec -- pnpm release:check
 ```
 
 The runner loads dedicated reader auth and per-process trust from `~/.local/share/umbra-next/npm-registry` for the loopback-only `https://localhost:4874` registry. Keep credentials outside source; global npm configuration and system trust are unchanged. See the [migration receipt](https://github.com/umbra-me/docs/blob/main/receipts/2026-10/private-registry-migration-2026-10-14.md) for verified local checks. Native, browser/provider, hosted CI and production acceptance remain separate gates.
@@ -23,9 +23,9 @@ edge pages, and plain CSS for the sections that are the site's own.
 
 ```sh
 # From this owning checkout.
-node scripts/private-registry.mjs -- pnpm install --frozen-lockfile
-node scripts/private-registry.mjs -- pnpm build
-node scripts/private-registry.mjs -- pnpm run dev   # http://localhost:3311
+umbra registry exec -- pnpm install --frozen-lockfile
+umbra registry exec -- pnpm build
+umbra registry exec -- pnpm run dev   # http://localhost:3311
 # and likewise: build, typecheck, lint, test
 ```
 
@@ -342,8 +342,8 @@ meets its endpoint, a platform is exercised, or a release is cut. A page
 claiming a path is unverified after it has been verified is a smaller problem
 than the reverse, but both are wrong.
 
-The contact addresses in `site.ts` (`privacy@`, `legal@`, `security@umbra.me`)
-are the ones umbra.me publishes. The legal pages' date lives in `LEGAL_UPDATED`
+The contact addresses in `site.ts` (`privacy@`, `legal@`, `security@umbral.au`)
+are Umbral's, the same ones umbral.au and umbra.me publish. The legal pages' date lives in `LEGAL_UPDATED`
 and must move when their text does.
 
 ## Deployment
