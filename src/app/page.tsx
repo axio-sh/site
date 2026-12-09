@@ -148,11 +148,10 @@ export default function Page() {
         </div>
       </section>
 
-      {/* What each tool sends, from the same registry field the privacy
-          policy is written from. */}
+      {/* What each tool sends, from the product registry. */}
       <section className="ts-section" data-ruled="" id="network">
         <div className="ts-container">
-          <SectionHeader size="page" scramble={false} reveal={false} title={<>What leaves your machine.</>} description={<>Nothing reports usage, so it is worth stating exactly what each tool does talk to. The{" "} <a href="/legal/privacy#software">privacy policy</a> has the same list with the endpoints named.</>} />
+          <SectionHeader size="page" scramble={false} reveal={false} title={<>What leaves your machine.</>} description={<>Nothing reports usage, so it is worth stating exactly what each tool does talk to. The{" "} <a href="/docs/security">security notes</a> go into detail for the agent, and the{" "} <a href="https://umbral.au/legal/privacy#axio">privacy policy</a> covers every product.</>} />
           <NetworkTable />
         </div>
       </section>
