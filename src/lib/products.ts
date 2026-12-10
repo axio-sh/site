@@ -48,7 +48,7 @@ export interface Product {
   changelog?: string;
 }
 
-export const AXIO_VERSION = "0.12.0";
+export const AXIO_VERSION = "0.13.0";
 export const CAPTURE_VERSION = "0.1.0";
 export const ANALYST_VERSION = "0.9.0";
 
