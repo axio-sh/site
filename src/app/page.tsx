@@ -8,7 +8,7 @@ import AppShot from "@/components/AppShot";
 import IconList from "@/components/IconList";
 import { WAYS } from "@/content/ways";
 import { APP_SHOTS } from "@/lib/app";
-import { FAMILY, PRODUCTS } from "@/lib/products";
+import { APP_VERSION, FAMILY, PRODUCTS } from "@/lib/products";
 import { UMBRA } from "@/lib/site";
 
 // The rules every product keeps, each keyed by something a product actually
@@ -39,7 +39,7 @@ const RULES = [
   {
     key: "0.x",
     title: "Honest about status",
-    body: "The agent is a public beta and its version says so. Its desktop app is in development and has no download. Each verification table records what has actually been run, including what has not.",
+    body: "The agent is a public beta and its version says so. Its desktop app is in development, with a first download for macOS. Each verification table records what has actually been run, including what has not.",
   },
   {
     key: "LICENSE",
@@ -113,8 +113,8 @@ export default function Page() {
               <h2 className="ts-display" data-size="section">Many threads. One place to answer.</h2>
               <p className="ts-lede">
                 The desktop app runs the agent in several projects at once and
-                brings every question it asks to one list. It is being built
-                and cannot be downloaded yet.
+                brings every question it asks to one list. It is still being
+                built; version {APP_VERSION} is out for macOS on Apple silicon.
               </p>
               <IconList
                 items={[

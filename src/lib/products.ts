@@ -62,7 +62,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     short: "Agent",
     tagline: "A minimal, fast coding agent in one Rust binary",
     description:
-      "No runtime and no daemon. It asks before it runs a command or changes a file, and keeps its sessions on your machine. Start it as one command in a script or as a session in your terminal; a desktop app is in development.",
+      "No runtime and no daemon. It asks before it runs a command or changes a file, and keeps its sessions on your machine. Start it as one command in a script, as a session in your terminal, or in the desktop app for macOS.",
     status: "prerelease",
     statusLabel: `${AXIO_VERSION} public beta`,
     repo: AGENT_INSTALL_REPO,
@@ -170,6 +170,18 @@ export const PRODUCTS: Record<ProductId, Product> = {
 
 /** The agent's release page for the advertised version. */
 export const AXIO_RELEASE = `${AGENT_INSTALL_REPO}/releases/tag/v${AXIO_VERSION}`;
+
+/**
+ * The desktop app's advertised download: the signed, notarized disk image in
+ * its public releases repository. Keep the version the update feed
+ * (public/app/update.json) names; a test holds them together.
+ */
+export const APP_VERSION = "0.2.0";
+export const APP_RELEASE = `https://github.com/axio-sh/desktop-releases/releases/tag/v${APP_VERSION}`;
+export const APP_DMG = `Axio-${APP_VERSION}-arm64.dmg`;
+export const APP_DOWNLOAD = `https://github.com/axio-sh/desktop-releases/releases/download/v${APP_VERSION}/${APP_DMG}`;
+/** The released 0.1.0 has no updater, so it reaches 0.2.0 only by hand. */
+export const APP_UPGRADE = "On 0.1.0? Download 0.2.0 once; after that, updates arrive automatically.";
 
 export const PRODUCT_LIST: Product[] = [
   PRODUCTS.agent,

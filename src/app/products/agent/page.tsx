@@ -10,7 +10,7 @@ import AppPoints from "@/components/AppPoints";
 import AppShot from "@/components/AppShot";
 import { WAYS } from "@/content/ways";
 import { APP_SHOTS } from "@/lib/app";
-import { AGENT_INSTALL_REPO, AXIO_RELEASE, AXIO_VERSION, PRODUCTS } from "@/lib/products";
+import { AGENT_INSTALL_REPO, APP_VERSION, AXIO_RELEASE, AXIO_VERSION, PRODUCTS } from "@/lib/products";
 import { SOCIAL_IMAGE } from "@/lib/site";
 
 const P = PRODUCTS.agent;
@@ -152,7 +152,7 @@ $ axio -r            «pick a recent one»
               <h2 className="ts-display" data-size="section">The desktop app.</h2>
               <p className="ts-lede">
                 A window for running the agent in several projects at once.
-                It is being built and cannot be downloaded yet.
+                It is still being built; version {APP_VERSION} is out for macOS.
               </p>
               <AppPoints />
               <div className="ts-split-hero__actions">
