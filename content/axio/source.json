@@ -1,16 +1,16 @@
 {
-  "source": "https://github.com/umbra-me/axio",
-  "ref": "v0.12.0",
-  "commit": "b234f50d8ad803cc2e6210dbdc4403a6e254e2ca",
-  "committed": "2026-12-05",
+  "source": "https://github.com/axio-sh/axio",
+  "ref": "v0.13.0",
+  "commit": "9723ea1ff67d6d3707f54c21787ca4156ea78be2",
+  "committed": "2026-12-10",
   "files": {
     "README.md": {
       "from": "README.md",
-      "sha256": "834694c360f951e9934547716630f92f1d4f82c78759c03e0745e021301d219e"
+      "sha256": "5efc69d572f0850ffa2111c26903c758e99dd579d1ac188b86362637758f9550"
     },
     "CHANGELOG.md": {
       "from": "CHANGELOG.md",
-      "sha256": "5815bbe90c4a3a94df252acc8a93470c6b61b4f95f2a48b98828fafaed7133f5"
+      "sha256": "46b441d6e51e0bf4c2de29b1825633ddebea4f97434edea1ddaa52fade260817"
     }
   }
 }
