@@ -53,8 +53,8 @@ export const NAV = {
     { name: "About", href: "/about" },
   ],
   legal: [
-    { name: "Privacy", href: "/legal/privacy" },
-    { name: "Terms", href: "/legal/terms" },
+    { name: "Privacy", href: "https://umbral.au/legal/privacy#axio" },
+    { name: "Terms", href: "https://umbral.au/legal/terms#axio" },
     { name: "Security", href: "/legal/security" },
     { name: "Licences", href: "/legal/licenses" },
   ],
@@ -91,6 +91,7 @@ export const FOOTER_COLUMNS = [
       // counted as an hourly total against this site and this link name, with
       // no visitor identifier.
       { label: "Umbra", href: UMBRA, attributes: { "data-umbra-link": "umbra-attribution" } as const },
+      { label: "Legal hub", href: "https://umbral.au/legal" },
       ...NAV.legal.map((item) => ({ label: item.name, href: item.href })),
     ],
   },

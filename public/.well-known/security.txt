@@ -1,0 +1,4 @@
+Contact: mailto:security@umbral.au
+Expires: 2027-12-06T00:00:00.000Z
+Policy: https://umbral.au/legal/security
+Preferred-Languages: en

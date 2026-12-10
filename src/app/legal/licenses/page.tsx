@@ -99,7 +99,7 @@ export default function LicensesPage() {
       <h2>This website</h2>
       <p>
         The site’s own source is public so that it can be read, and carries
-        no open-source licence; see the <a href="/legal/terms">terms</a>.
+        no open-source licence; see the <a href="https://umbral.au/legal/terms#axio">terms</a>.
       </p>
       <ul>
         <li>

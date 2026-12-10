@@ -108,7 +108,7 @@ export default function AboutPage() {
             The site counts page loads and presses on a few marked links as
             anonymous hourly totals through Umbra’s own collector, with no
             cookie and no visitor identifier. The{" "}
-            <a href="/legal/privacy">privacy policy</a>{" "}describes exactly what
+            <a href="https://umbral.au/legal/privacy#axio">privacy policy</a>{" "}describes exactly what
             that means.
           </p>
 

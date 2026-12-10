@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE}/download`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.5 },
-    ...NAV.legal.map((item) => ({
+    ...NAV.legal.filter((item) => item.href.startsWith("/")).map((item) => ({
       url: `${SITE}${item.href}`,
       changeFrequency: "monthly" as const,
       priority: 0.3,

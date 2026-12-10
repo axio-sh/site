@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3311";
-const routes = ["/", "/products/agent", "/legal/privacy", "/this-route-does-not-exist"];
+const routes = ["/", "/products/agent", "/legal/security", "/this-route-does-not-exist"];
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const browser = await chromium.launch();
 let violations = 0;

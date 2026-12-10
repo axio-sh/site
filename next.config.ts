@@ -70,6 +70,13 @@ const nextConfig: NextConfig = {
   // The site carries the same header set as the other Umbra surfaces. Files
   // nginx serves itself never reach this handler and set their own headers in
   // the control plane.
+  async redirects() {
+    return [
+      { source: "/legal", destination: "https://umbral.au/legal", permanent: true },
+      { source: "/legal/privacy", destination: "https://umbral.au/legal/privacy#axio", permanent: true },
+      { source: "/legal/terms", destination: "https://umbral.au/legal/terms#axio", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
