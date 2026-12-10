@@ -346,6 +346,32 @@ The contact addresses in `site.ts` (`privacy@`, `legal@`, `security@umbral.au`)
 are Umbral's, the same ones umbral.au and umbra.me publish. The legal pages' date lives in `LEGAL_UPDATED`
 and must move when their text does.
 
+## Releasing
+
+Versions follow [Semantic Versioning](https://semver.org) and stay on `0.x`
+until 1.0, where a breaking change raises the minor number. `CHANGELOG.md`
+is generated from pull request titles, which are Conventional Commits, with
+[git-cliff](https://git-cliff.org) (`cliff.toml`), then edited:
+
+1. Write the release's section from the pull requests merged since the last
+   tag:
+
+   ```sh
+   git cliff --unreleased --tag vX.Y.Z --strip all
+   ```
+
+   Put what it prints under `## Unreleased`, leaving that heading empty
+   above it, and set the date to the release's. Then edit it: reword a line
+   that reads badly, drop one a user would not notice, sort or drop any
+   under "Untitled pull requests", and fold in anything still written by
+   hand under Unreleased. Add nothing the pull requests do not say. Before
+   the first tag git-cliff counts from the start, which the Unreleased
+   section already covers.
+2. Set `version` in `package.json`.
+3. Merge that as `chore(release): X.Y.Z`, then tag the merge commit and push
+   the tag: `git tag -a vX.Y.Z -m "X.Y.Z" && git push origin vX.Y.Z`.
+   The site is deployed, not downloaded, so it has no GitHub release.
+
 ## Deployment
 
 Deployed by the Umbra control plane as the `axio-site` stack:
