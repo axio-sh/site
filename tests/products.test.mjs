@@ -28,7 +28,7 @@ test('public repositories are linked and private ones are not', () => {
   const byId = Object.fromEntries(PRODUCT_LIST.map(product => [product.id, product]));
   assert.equal(byId.agent.status, 'prerelease');
   assert.match(byId.agent.statusLabel, /^\d+\.\d+\.\d+ public beta$/);
-  assert.equal(byId.agent.repo, 'https://github.com/umbra-me/axio');
+  assert.equal(byId.agent.repo, 'https://github.com/axio-sh/axio');
   assert.equal(byId.capture.repo, 'https://github.com/umbra-me/axio-capture');
   assert.equal(byId.analyst.repo, 'https://github.com/umbra-me/axio-analyst');
   assert.equal(byId.local.repo, 'https://github.com/umbra-me/axio-local');
