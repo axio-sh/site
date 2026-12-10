@@ -16,7 +16,8 @@ test('every product with pages here has its documents copied', () => {
 for (const product of products) {
   test(`${product}: the docs are the copies recorded from its repository`, () => {
     const record = JSON.parse(readFileSync(new URL(`${product}/source.json`, content), 'utf8'));
-    assert.match(record.source, /^https:\/\/github\.com\/umbra-me\/[a-z-]+$/);
+    // Axio's own repositories: umbra-me, and axio-sh, where axio moved.
+    assert.match(record.source, /^https:\/\/github\.com\/(umbra-me|axio-sh)\/[a-z-]+$/);
     assert.match(record.commit, /^[0-9a-f]{40}$/);
     assert.match(record.committed, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok('README.md' in record.files, 'a product page needs its README');

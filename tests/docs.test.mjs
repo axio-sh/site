@@ -59,6 +59,11 @@ test('links in the README lead somewhere on the site or in the repository', () =
   assert.match(docs.DOCS.source('permissions'), /"Bash\(cargo test:\*\)"/);
 });
 
+// A pull request linked in the repository the docs were copied from, which
+// the copy records (axio moved from umbra-me to axio-sh).
+const pullLink = (flags = '') =>
+  new RegExp(`\\[#(\\d+)\\]\\(${docs.DOCS_REPO.replace(/[.\/]/g, '\\$&')}\\/pull\\/(\\d+)\\)`, flags);
+
 test('the changelog lists each release, newest first, with its pull requests linked', () => {
   const versions = docs.RELEASES.map((release) => release.version);
   assert.ok(versions.length >= 9, `only ${versions.length} releases`);
@@ -68,11 +73,11 @@ test('the changelog lists each release, newest first, with its pull requests lin
   // Every pull request a release names is a link to it, in every release.
   for (const release of docs.RELEASES) {
     assert.doesNotMatch(release.source, /(?<!\[)#\d+\b(?!\]\()/, `${release.version} names a pull request without linking it`);
-    for (const [, shown, linked] of release.source.matchAll(/\[#(\d+)\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/(\d+)\)/g)) {
+    for (const [, shown, linked] of release.source.matchAll(pullLink('g'))) {
       assert.equal(shown, linked, `${release.version}: #${shown} links pull request ${linked}`);
     }
   }
-  assert.match(docs.RELEASES[0].source, /\[#\d+\]\(https:\/\/github\.com\/umbra-me\/axio\/pull\/\d+\)/);
+  assert.match(docs.RELEASES[0].source, pullLink());
   assert.doesNotMatch(docs.RELEASES.map((r) => r.source).join('\n'), /^## /m);
 });
 
