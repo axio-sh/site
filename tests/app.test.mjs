@@ -37,11 +37,12 @@ test('each picture the pages show is recorded, sized and described', () => {
   assert.equal(new Set(shots.map((shot) => shot.alt)).size, shots.length);
 });
 
-test('the app page shows the pictures and says the app cannot be downloaded', () => {
+test('the app page shows the pictures and links the download', () => {
   const page = read('../src/app/app/page.tsx');
   assert.match(page, /canonical: "\/app"/);
   assert.match(page, /In development/);
-  assert.match(page, /cannot be downloaded yet/);
+  assert.match(page, /APP_DOWNLOAD/);
+  assert.match(page, /APP_UPGRADE/);
   for (const id of Object.keys(APP_SHOTS)) assert.match(page, new RegExp(`APP_SHOTS\\.${id}\\b`), `${id} is not on the page`);
   // The pictures are of a demo, and the page says so where a visitor reads it.
   assert.match(page, /No\s+model\s+was\s+called/);
@@ -82,5 +83,21 @@ test('the desktop update feed names a signed archive from the public releases re
     assert.ok(url.endsWith(`Axio-${feed.version}-${platform.split('-')[1]}.app.tar.gz`), `${platform}: ${url}`);
     // A minisign signature whose trusted comment carries the same version.
     assert.match(Buffer.from(signature, 'base64').toString('utf8'), new RegExp(`version:${feed.version.replaceAll('.', '\\.')}\\b`));
+  }
+});
+
+test('the app download is the public release the update feed names, and no page says there is none', () => {
+  const products = read('../src/lib/products.ts');
+  const version = products.match(/export const APP_VERSION = "([^"]+)"/)?.[1];
+  assert.ok(version, 'APP_VERSION');
+  assert.equal(version, JSON.parse(read('../public/app/update.json')).version, 'the download and the update feed name one version');
+  assert.match(products, /https:\/\/github\.com\/axio-sh\/desktop-releases\/releases\/download\/v\$\{APP_VERSION\}\/\$\{APP_DMG\}/);
+  assert.match(products, /Axio-\$\{APP_VERSION\}-arm64\.dmg/);
+  assert.match(products, /On 0\.1\.0\? Download 0\.2\.0 once; after that, updates arrive automatically\./);
+  const download = read('../src/app/download/page.tsx');
+  assert.match(download, /APP_DOWNLOAD/);
+  assert.match(download, /APP_UPGRADE/);
+  for (const file of ['app/page.tsx', 'app/app/page.tsx', 'app/download/page.tsx', 'app/products/agent/page.tsx', 'app/about/page.tsx', 'content/ways.tsx', 'lib/products.ts']) {
+    assert.doesNotMatch(read(`../src/${file}`), /cannot be downloaded|no download|has no download/i, file);
   }
 });

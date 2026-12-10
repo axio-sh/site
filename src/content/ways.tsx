@@ -1,4 +1,5 @@
 import { icons } from "@tessera/ui";
+import { APP_VERSION } from "@/lib/products";
 import type { ReactNode } from "react";
 
 /**
@@ -41,7 +42,7 @@ export const WAYS: { kicker: string; icon: ReactNode; title: ReactNode; body: Re
       <>
         Many threads at once across your projects, with the ones that need
         you standing out: a question waiting, a failed turn, a finished one.
-        It drives the same agent. There is no download yet.
+        It drives the same agent. Version {APP_VERSION} is out for macOS.
       </>
     ),
   },

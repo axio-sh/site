@@ -5,22 +5,25 @@ import AgentLogos from "@/components/AgentLogos";
 import AppPoints from "@/components/AppPoints";
 import AppShot from "@/components/AppShot";
 import { APP_SHOTS, APP_SHOTS_TAKEN } from "@/lib/app";
+import { APP_DMG, APP_DOWNLOAD, APP_RELEASE, APP_UPGRADE, APP_VERSION } from "@/lib/products";
 import { SOCIAL_IMAGE } from "@/lib/site";
+
+const DESCRIPTION = `A desktop app for running the Axio agent in several projects at once, with every question in one list. In development; version ${APP_VERSION} is out for macOS on Apple silicon.`;
 
 export const metadata: Metadata = {
   title: "The Axio app",
-  description: "A desktop app for running the Axio agent in several projects at once, with every question in one list. In development; it cannot be downloaded yet.",
+  description: DESCRIPTION,
   alternates: { canonical: "/app" },
   openGraph: {
     title: "The Axio app",
-    description: "A desktop app for running the Axio agent in several projects at once, with every question in one list. In development; it cannot be downloaded yet.",
+    description: DESCRIPTION,
     url: "./",
     images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Axio app",
-    description: "A desktop app for running the Axio agent in several projects at once, with every question in one list. In development; it cannot be downloaded yet.",
+    description: DESCRIPTION,
     images: [SOCIAL_IMAGE],
   },
 };
@@ -34,9 +37,19 @@ export default function AppPage() {
           <p>
             The Axio app is a window for running the agent in several
             projects at once. It brings every question the agent asks to one
-            list. It is being built and cannot be downloaded yet.
+            list. It is still being built; version {APP_VERSION} is out for
+            macOS on Apple silicon.
           </p>
           <p><Badge tone="private" dot>In development</Badge></p>
+          <div className="ts-split-hero__actions">
+            <Button asChild size="lg" variant="primary" tone="product">
+              <a href={APP_DOWNLOAD} rel="noopener">Download for macOS</a>
+            </Button>
+          </div>
+          <p className="ts-text" data-tone="muted">
+            <code>{APP_DMG}</code>, Apple silicon, signed and notarized ·{" "}
+            <a href={APP_RELEASE} rel="noopener">release notes</a>. {APP_UPGRADE}
+          </p>
         </div>
       </section>
 
@@ -62,10 +75,11 @@ export default function AppPage() {
           <div className="site-head">
             <h2 className="ts-display" data-size="section">Where it stands.</h2>
             <p>
-              The app is in development. There is no download, and this page
-              names no date for one. It runs the agent you install: the same
-              binary as the command and the terminal session, which you can
-              use today.
+              The app is in development, and {APP_VERSION} is its first
+              download, for macOS on Apple silicon. It keeps itself up to date
+              from signed releases. {APP_UPGRADE} It runs the agent you
+              install: the same binary as the command and the terminal
+              session.
             </p>
             <p>
               These are pictures of the app itself, not drawings, taken on{" "}

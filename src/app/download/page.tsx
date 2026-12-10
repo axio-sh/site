@@ -6,6 +6,11 @@ import { IconDownload } from "@/components/Icons";
 import StatusBadge from "@/components/StatusBadge";
 import {
   AGENT_INSTALL_REPO,
+  APP_DMG,
+  APP_DOWNLOAD,
+  APP_RELEASE,
+  APP_UPGRADE,
+  APP_VERSION,
   AVAILABLE,
   CAPTURE_DOWNLOADS,
   CAPTURE_RELEASE,
@@ -71,8 +76,7 @@ export default function DownloadPage() {
               Each release publishes a binary for macOS, Linux and Windows.
               The installer downloads the one for your machine and installs
               it only when its SHA-256 is the one in the release’s{" "}
-              <code>SHA256SUMS</code>. No Rust toolchain is needed. The desktop
-              app is in development and has no download yet.
+              <code>SHA256SUMS</code>. No Rust toolchain is needed.
             </p>
           </div>
           <div className="install">
@@ -108,6 +112,35 @@ cargo install --git ${AGENT_INSTALL_REPO} --locked axio
           <p className="ts-text ts-note" data-tone="muted">
             <a href="/install">install.sh</a> · <a href="/install.ps1">install.ps1</a>{" "}
             · <a href="/products/agent">about the agent</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="ts-section" data-tight="" id="app">
+        <div className="ts-container">
+          <div className="site-head">
+            <div className="site-head__meta">
+              <h2 className="ts-display" data-size="section">The Axio app {APP_VERSION}</h2>
+            </div>
+            <p>
+              The desktop app, for macOS on Apple silicon, from{" "}
+              <a href={APP_RELEASE} rel="noopener">its release</a>. The disk
+              image is signed and notarized, and the app keeps itself up to
+              date from signed releases. {APP_UPGRADE}
+            </p>
+          </div>
+          <div className="dl">
+            <a className="dl__row" href={APP_DOWNLOAD} rel="noopener">
+              <b>
+                macOS
+                <small>Apple silicon</small>
+              </b>
+              <code>{APP_DMG}</code>
+              <IconDownload />
+            </a>
+          </div>
+          <p className="ts-text ts-note" data-tone="muted">
+            <a href="/app">about the app</a>
           </p>
         </div>
       </section>
