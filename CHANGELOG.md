@@ -9,7 +9,15 @@ generated from pull request titles with [git-cliff](https://git-cliff.org)
 
 ## Unreleased
 
-Everything since the start: there is no release yet. The changes made
+## 0.2.0 - 2026-12-10
+
+### Added
+
+- Link the desktop app's 0.2.0 download from the download and app pages (#44).
+
+## 0.1.0 - 2026-12-10
+
+The first tagged release. The changes made
 before pull requests (2026-07-28 to 2026-10-17) are in the git history,
 `git log a7c054e`.
 
