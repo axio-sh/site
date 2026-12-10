@@ -12,7 +12,9 @@ test('the app’s pictures are the ones recorded from its repository', () => {
   assert.equal(record.source, 'https://github.com/umbra-me/axio-desktop');
   assert.match(record.commit, /^[0-9a-f]{40}$/);
   assert.match(record.committed, /^\d{4}-\d{2}-\d{2}$/);
-  assert.deepEqual(readdirSync(new URL('../public/app/', import.meta.url)).toSorted(), Object.keys(record.files).toSorted());
+  // Beside the pictures, public/app holds the desktop app's update feed (tested below).
+  const pictures = readdirSync(new URL('../public/app/', import.meta.url)).filter((name) => name !== 'update.json');
+  assert.deepEqual(pictures.toSorted(), Object.keys(record.files).toSorted());
   for (const [name, file] of Object.entries(record.files)) {
     const path = new URL(`../public/app/${name}`, import.meta.url);
     assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'), file.sha256, `public/app/${name} is not the recorded picture: take it again with scripts/app-shots.mjs`);
@@ -68,4 +70,17 @@ test('the pages that drew the app show it and lead to its page', () => {
 test('the sitemap lists the app page', () => {
   // Read as source: the sitemap imports through the bundler's aliases, which this loader does not resolve.
   assert.match(read('../src/app/sitemap.ts'), /url: `\$\{SITE\}\/app`/);
+});
+
+test('the desktop update feed names a signed archive from the public releases repository', () => {
+  const feed = JSON.parse(read('../public/app/update.json'));
+  assert.match(feed.version, /^\d+\.\d+\.\d+$/);
+  const platforms = Object.entries(feed.platforms);
+  assert.ok(platforms.length >= 1);
+  for (const [platform, { url, signature }] of platforms) {
+    assert.ok(url.startsWith(`https://github.com/axio-sh/desktop-releases/releases/download/v${feed.version}/`), `${platform}: ${url}`);
+    assert.ok(url.endsWith(`Axio-${feed.version}-${platform.split('-')[1]}.app.tar.gz`), `${platform}: ${url}`);
+    // A minisign signature whose trusted comment carries the same version.
+    assert.match(Buffer.from(signature, 'base64').toString('utf8'), new RegExp(`version:${feed.version.replaceAll('.', '\\.')}\\b`));
+  }
 });
