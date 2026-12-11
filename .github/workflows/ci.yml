@@ -5,7 +5,27 @@ name: hosted
 # the stylesheet budget and the install script's syntax. The full gate (lint,
 # every test, typecheck and the build) runs where the registry is: `pnpm
 # check` and `pnpm build`, as the README says.
-on: [push, pull_request]
+# Agent notes, the changelog config and templates don't change the site;
+# README.md and CHANGELOG.md do (they are rendered into pages).
+on:
+  push:
+    paths-ignore:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "cliff.toml"
+      - "LICENSE*"
+      - "NOTICE*"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+  pull_request:
+    paths-ignore:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "cliff.toml"
+      - "LICENSE*"
+      - "NOTICE*"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
 permissions:
   contents: read
 jobs:
